@@ -344,6 +344,7 @@ async function boot() {
   S.listFor = S.me.id;
   const saved = lsGet('dibs.tab');
   if (['mine', 'shop', 'shopping'].includes(saved)) S.tab = saved;
+  if (S.me.guest && S.tab === 'mine') S.tab = 'shop';   // guest shoppers have no list of their own
   await refresh();
   if (!lsGet('dibs.tour.' + S.me.id)) startTour();
   document.addEventListener('visibilitychange', () => { if (!document.hidden && !document.querySelector('.scrim')) refresh(true); });
@@ -352,12 +353,13 @@ async function boot() {
 async function loadMe() {
   const d = await rpc('wl_me');
   S.me = d.me; S.event = d.event; S.people = d.people; S.households = d.households;
+  if (S.me.guest && S.tab === 'mine') S.tab = 'shop';
 }
 async function refresh(quiet) {
   try {
     await loadMe();
     const jobs = [rpc('wl_shopping', { p_scope: S.shopScope }).then(d => S.shopping = d)];
-    if (S.tab === 'mine') jobs.push(rpc('wl_list', { p_owner: S.listFor }).then(d => S.list = d));
+    if (S.tab === 'mine' && !S.me.guest) jobs.push(rpc('wl_list', { p_owner: S.listFor }).then(d => S.list = d));
     if (S.tab === 'shop' && S.shopPerson) jobs.push(rpc('wl_list', { p_owner: S.shopPerson }).then(d => S.shopList = d));
     await Promise.all(jobs);
   } catch (e) { if (!quiet) toast(e.message, true); }
@@ -378,7 +380,7 @@ function render() {
       <button class="helpbtn" data-act="tour" aria-label="Show me how this works">?</button>
     </div></header>
     <nav class="tabs">
-      ${tab('mine', '📝', 'My List')}
+      ${S.me.guest ? '' : tab('mine', '📝', 'My List')}
       ${tab('shop', '🎁', 'Family Lists')}
       ${tab('shopping', '🛍️', 'My Shopping', S.flags)}
     </nav>
@@ -717,10 +719,15 @@ function homeScreenStep() {
 let tourStep = -1;
 function tourSteps() {
   const managed = S.people.filter(p => p.i_manage).map(p => p.name);
+  const guest = !!S.me.guest;
+  const names = S.people.map(p => String(p.name || '').split(' ')[0]);
+  const whose = names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] : (names[0] || 'the family');
   return [
     { title: `Hi ${esc(S.me.name)}! ${esc(S.me.emoji)}`,
-      text: `Welcome to Dibs, our family wish list. Here's a quick tour. It only takes a few seconds.` },
-    { tab: 'mine', title: '📝 My List',
+      text: guest
+        ? `Welcome to Dibs. This is where you can see what <strong>${esc(whose)}</strong> want for Christmas, and claim the gifts you'll buy so nobody doubles up. Here's a quick tour.`
+        : `Welcome to Dibs, our family wish list. Here's a quick tour. It only takes a few seconds.` },
+    guest ? null : { tab: 'mine', title: '📝 My List',
       text: `This is what <strong>you</strong> want for Christmas. Tap <strong>Add a wish</strong> for each thing.
         <ul class="tips">
           <li><strong>Paste a link</strong> from the store if you can.</li>
@@ -728,7 +735,7 @@ function tourSteps() {
           <li>Tap <strong>★ Really want it</strong> on your favorites. They go to the top with a gold star, so everyone knows.</li>
         </ul>${managed.length ? `You can also switch to ${esc(managed.join(' & '))}'s list here.<br><br>` : ''}🤫 You'll never see who's buying what for you.` },
     { tab: 'shop', title: '🎁 Family Lists',
-      text: `This is what <strong>everyone else</strong> wants. Tap a name to see their list.
+      text: `${guest ? 'These are their wish lists' : 'This is what <strong>everyone else</strong> wants'}. Tap a name to see ${guest ? 'what they want' : 'their list'}.
         <ul class="tips">
           <li>Found something you'll buy? Tap the red <strong>I'll get it</strong> button to claim it, so nobody else buys it too.</li>
           <li>Watch for the <strong>gold box</strong>. It shows the exact color or size they asked for.</li>
@@ -755,7 +762,7 @@ function startTour() {
 function endTour() {
   tourStep = -1;
   document.querySelectorAll('.tour').forEach(t => t.remove());
-  S.tab = 'mine'; S.shopPerson = null; lsSet('dibs.tab', 'mine');
+  S.tab = S.me.guest ? 'shop' : 'mine'; S.shopPerson = null; lsSet('dibs.tab', S.tab);
   render(); window.scrollTo(0, 0); refresh(true);
 }
 function showTourStep() {

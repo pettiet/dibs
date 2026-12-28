@@ -435,7 +435,8 @@ async function refresh(quiet) {
 function render() {
   if (!S.me) return;
   const y = window.scrollY;
-  S.flags = (S.shopping?.rows || []).filter(r => r.mine && (r.changed || (r.removed && r.status !== 'bought'))).length;
+  // still to buy, plus anything that changed after you claimed it
+  S.flags = (S.shopping?.rows || []).filter(r => r.mine && (r.status !== 'bought' || r.changed)).length;
   const tab = (id, ico, label, badge) =>
     `<button class="${S.tab === id ? 'on' : ''}" data-act="tab" data-tab="${id}"><span class="ico">${ico}</span><span>${label}</span>${badge ? `<span class="badge">${badge}</span>` : ''}</button>`;
   $app.innerHTML = `
@@ -816,7 +817,7 @@ function tourSteps() {
           <li>A gold <strong>★</strong> means they really want that one.</li>
         </ul>` },
     { tab: 'shopping', title: '🛍️ My Shopping',
-      text: `Everything you claimed, as a shopping checklist. Tap the <strong>circle</strong> once you've bought it.
+      text: `Everything you claimed, as a shopping checklist. Tap the <strong>circle</strong> once you've bought it. The <strong>red number</strong> is how many you still need to buy.
         <ul class="tips">
           <li><strong>Changed your mind?</strong> Tap the item, then <strong>Never mind</strong>. It goes back on their list for someone else.</li>
         </ul>` },
@@ -1976,7 +1977,10 @@ document.addEventListener('click', async e => {
       const what = b.dataset.do;
       if (what === 'release' && !confirm('Let this go so someone else can get it?')) return;
       const msg = { bought: 'Bought ✓', unbought: 'Moved back to To buy', release: 'Let go', ack: '' }[what];
-      try { await attempt(() => rpc('wl_claim_action', { p_claim: b.dataset.claim, p_action: what }), msg); } catch {}
+      try { await attempt(() => rpc('wl_claim_action', { p_claim: b.dataset.claim, p_action: what }), msg);
+        // buying it means they've seen any change, so the number can clear
+        if (what === 'bought' && S.shopping?.rows.find(r => r.claim_id === b.dataset.claim)?.changed) await rpc('wl_claim_action', { p_claim: b.dataset.claim, p_action: 'ack' });
+      } catch {}
       closeSheet(); await refresh(); break;
     }
     default: yearAct(act, b); break;

@@ -50,7 +50,8 @@ button, input, textarea, select { font: inherit; color: inherit; }
 
 /* ---------- header & tabs ---------- */
 header.top { background: var(--header); position: relative; color: #fff; padding: calc(12px + env(safe-area-inset-top)) 0 12px; }
-header.top::before { content: ""; position: absolute; inset: 0; opacity: .38; background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='68'><rect x='12' y='14' width='9' height='4' rx='1.5' fill='%23F2B632' transform='rotate(20 12 14)'/><rect x='46' y='50' width='9' height='4' rx='1.5' fill='%23FF8A65' transform='rotate(-30 46 50)'/><circle cx='84' cy='20' r='3' fill='%237FD8C3'/><rect x='120' y='54' width='9' height='4' rx='1.5' fill='%23F7A8C4' transform='rotate(10 120 54)'/><rect x='150' y='12' width='9' height='4' rx='1.5' fill='%23FF8A65' transform='rotate(70 150 12)'/><circle cx='188' cy='44' r='3' fill='%23F2B632'/><rect x='222' y='18' width='9' height='4' rx='1.5' fill='%239CC3FF' transform='rotate(35 222 18)'/><rect x='256' y='56' width='9' height='4' rx='1.5' fill='%237FD8C3' transform='rotate(-50 256 56)'/><circle cx='286' cy='26' r='3' fill='%23F7A8C4'/></svg>") 0 100% repeat-x; pointer-events: none; }
+header.top::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 60vh; background: var(--header); pointer-events: none; }   /* stays blue when you pull down */
+@media (max-width: 819px) { header.top { position: sticky; top: 0; z-index: 15; } }
 header.top .wrap { position: relative; display: flex; align-items: center; gap: 12px; }
 .brand { font-family: "Bricolage Grotesque", -apple-system, system-ui, sans-serif; font-weight: 800; font-size: 26px; line-height: 1; }
 .brand small { display: block; font: 600 13px/1.3 -apple-system, system-ui, sans-serif; opacity: .75; margin-top: 3px; }
@@ -281,10 +282,6 @@ ol.how li { margin-bottom: 10px; }
 .need { list-style: none; margin: 0; padding: 0; }
 .need li { background: var(--gold-soft); border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; font-weight: 700; }
 .need li small { display: block; font-weight: 500; font-size: 15px; color: var(--muted); }
-.tri.pick button { background: var(--surface-2); color: var(--ink); }
-.tri.pick button.on { background: var(--brand); color: #fff; }
-.tri.pick button.on[data-v="keep"] { background: var(--ink); }
-.tri.pick button.on[data-v="drop"] { background: var(--claim); }
 .iconcat { font-size: 14px; font-weight: 700; color: var(--muted); margin: 16px 0 6px; }
 .icongrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); gap: 6px; }
 .icongrid button { font-size: 27px; height: 50px; border-radius: 12px; border: 2.5px solid transparent; background: var(--surface-2); cursor: pointer; padding: 0; }
@@ -304,8 +301,10 @@ button.brand { cursor: pointer; flex: 0 1 auto; }
 .textbtn.mini { padding: 6px 0 2px; font-size: 14px; }
 .row.col { flex-direction: column; align-items: stretch; cursor: default; }
 .tri { display: flex; gap: 6px; }
-.tri button { flex: 1; min-height: 44px; border: 0; border-radius: 11px; background: var(--surface-2); font-weight: 700; font-size: 15px; padding: 8px 4px; cursor: pointer; }
-.tri:not(.pick) button:first-child { background: var(--brand); color: #fff; }
+.tri button { flex: 1; min-height: 44px; border: 1.5px solid #B9C4D9; border-radius: 11px; background: var(--surface); color: var(--ink); font-weight: 700; font-size: 15px; padding: 8px 4px; cursor: pointer; }
+.tri.pick button.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+.tri.pick button.on[data-v="drop"] { background: var(--claim); border-color: var(--claim); }
+.tri.pick button.on::before { content: "✓ "; }
 .thx { background: var(--gold-soft); border-radius: 14px; padding: 12px 14px; margin-bottom: 8px; word-break: break-word; }
 .qa { border-left: 4px solid var(--gold-line); background: var(--gold-soft); border-radius: 0 12px 12px 0; padding: 10px 12px; margin: 8px 0; word-break: break-word; }
 .qa .q { color: var(--muted); font-size: 15px; }
@@ -333,6 +332,13 @@ button.brand { cursor: pointer; flex: 0 1 auto; }
 .todo-row { display: flex; align-items: center; gap: 6px; margin-bottom: 10px; }
 .todo-row .inforow { margin-bottom: 0; flex: 1; min-width: 0; }
 .todo-skip { flex: 0 0 auto; padding: 14px 6px; color: var(--muted); }
+.heart { display: block; margin-top: 10px; min-height: 44px; padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font-weight: 700; font-size: 15px; cursor: pointer; }
+.heart.on { border-color: #E8476A; background: #FFE9EE; color: #A51E40; }
+.hearted { margin-top: 8px; font-weight: 700; font-size: 15px; color: #A51E40; }
+.anyamt { margin-top: 10px; min-height: 44px; }
+.anyamt[hidden] { display: none; }
+.tog.anyamt.on { border-color: var(--brand); background: var(--brand-soft); color: var(--brand); }
+.in:disabled { opacity: .65; background: var(--surface-2); }
 .stack { display: flex; flex-direction: column; gap: 10px; }
 .stack .btn { width: 100%; text-align: center; text-decoration: none; }
 .tour-btns { display: flex; gap: 10px; }
@@ -371,6 +377,9 @@ const money = n => (n === null || n === undefined || n === '') ? '' :
 const person = id => S.people.find(p => p.id === id);
 const first = s => esc(String(s || '').split(' ')[0]);
 const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
+// Gift cards can be any amount. That's stored as a price of 0, or no price at all on an older one.
+const GIFTCARD = /\b(gift\s?-?cards?|gift certificates?|e-?gift(\s?cards?)?)\b/i, CASHY = /\b(gc|cash|money|donations?|fund|venmo|visa|mastercard)\b/i;
+const anyPrice = it => !it.secret && (it.price == null ? GIFTCARD.test(it.title || '') : Number(it.price) === 0);
 const byStar = (a, b) => (b.starred === true) - (a.starred === true);
 
 async function rpc(fn, args) {
@@ -486,7 +495,8 @@ function thumb(it) {
 }
 function metaLine(it, opts = {}) {
   const bits = [];
-  if (it.price !== null && it.price !== undefined) bits.push(money(it.price));
+  if (anyPrice(it)) bits.push('Any amount');
+  else if (it.price !== null && it.price !== undefined) bits.push(money(it.price));
   if (it.size) bits.push('Size ' + esc(it.size));
   if (it.color) bits.push(esc(it.color));
   if (!opts.noQty) {
@@ -558,7 +568,7 @@ function viewMine() {
       let right = '<span class="chev">›</span>';
       if (!isMe && it.claims?.length) right = `<span class="pill taken">Taken</span>`;
       if (!it.secret && badName(it.title, it.url)) right = `<span class="pill warn">Needs a name</span>`;
-      else if (!it.secret && it.price == null) right = `<span class="pill warn">Needs a price</span>`;
+      else if (!it.secret && it.price == null && !anyPrice(it)) right = `<span class="pill warn">Needs a price</span>`;
       return rowShell(it, 'edit', right);
     }).join('')}</div>`;
   } else {
@@ -942,9 +952,10 @@ function itemForm(it, opts) {
       <label class="f">What is it? <span class="req">Required</span></label>
       <input class="in" name="title" maxlength="200" placeholder="e.g. Cozy robe" value="${esc(it.title || '')}">
       <div class="row2">
-        <div><label class="f">Price ${needPrice ? '<span class="req">Required</span>' : '<span class="opt">(about)</span>'}</label><input class="in" name="price" inputmode="decimal" placeholder="About how much?" value="${it.price ?? ''}"></div>
+        <div><label class="f">Price ${needPrice ? '<span class="req">Required</span>' : '<span class="opt">(about)</span>'}</label><input class="in" name="price" inputmode="decimal" placeholder="About how much?" value="${Number(it.price) ? it.price : ''}"></div>
         <div><label class="f">Size</label><input class="in" name="size" maxlength="80" placeholder="e.g. Large" value="${esc(it.size || '')}"></div>
       </div>
+      <button type="button" class="tog anyamt" id="anyamt" hidden>💳 Any amount is fine</button>
       <div class="row2">
         <div><label class="f">Color</label><input class="in" name="color" maxlength="80" placeholder="e.g. Black" value="${esc(it.color || '')}"></div>
         ${opts.secret ? '<div></div>' : `<div><label class="f">How many</label><select class="in" name="qty">${qtyOpts}</select></div>`}
@@ -967,6 +978,24 @@ function itemForm(it, opts) {
     togs[b.dataset.tog] = !togs[b.dataset.tog];
     b.classList.toggle('on', togs[b.dataset.tog]);
   });
+  // gift cards: any amount, unless they'd rather say
+  const amt = s.querySelector('#anyamt');
+  let anyOn = !!it.id && anyPrice(it), chose = !!it.id && !!Number(it.price);
+  const showAmt = () => {
+    amt.hidden = !needPrice || !(anyOn || GIFTCARD.test(f.title.value) || CASHY.test(f.title.value));
+    if (amt.hidden) anyOn = false;
+    amt.classList.toggle('on', anyOn); amt.setAttribute('aria-pressed', anyOn);
+    f.price.disabled = anyOn;
+    const req = f.price.parentNode.querySelector('.req'); if (req) req.hidden = anyOn;
+    f.price.placeholder = anyOn ? 'Any amount' : 'About how much?';
+    if (anyOn) { f.price.value = ''; f.price.classList.remove('miss'); }
+  };
+  f.title.addEventListener('input', () => {
+    if (!chose) anyOn = GIFTCARD.test(f.title.value) && !f.price.value.trim();
+    showAmt();
+  });
+  amt.onclick = () => { chose = true; anyOn = !anyOn; showAmt(); if (!anyOn) f.price.focus(); };
+  showAmt();
   const lookup = () => linkLookup(f.url.value, f, s.querySelector('#lookup'));
   f.url.addEventListener('paste', () => setTimeout(lookup, 50));
   f.url.addEventListener('change', lookup);
@@ -977,7 +1006,8 @@ function itemForm(it, opts) {
     const missing = [], price = f.price.value.replace(/[$,\s]/g, '');
     if (!f.title.value.trim()) missing.push([f.title, 'What it is', 'Type a short name, like "Cozy robe".']);
     else if (badName(f.title.value, f.url.value)) missing.push([f.title, 'A real name', `"${esc(f.title.value.trim().slice(0, 40))}" is just the store or a link. Type what the item is.`]);
-    if (needPrice && !price) missing.push([f.price, 'The price', 'A close guess is fine.']);
+    if (anyOn) {}
+    else if (needPrice && !price) missing.push([f.price, 'The price', 'A close guess is fine.']);
     else if (price && !(Number(price) > 0)) missing.push([f.price, 'The price', 'Just a number, like 25.']);
     f.querySelectorAll('.miss').forEach(x => x.classList.remove('miss'));
     if (missing.length) {
@@ -999,7 +1029,7 @@ function itemForm(it, opts) {
     btn.disabled = true;
     const payload = {
       id: it.id || null, owner_id: opts.ownerId, secret: !!opts.secret,
-      title: f.title.value, url: f.url.value, price: f.price.value, size: f.size.value,
+      title: f.title.value, url: f.url.value, price: anyOn ? '0' : f.price.value, size: f.size.value,
       color: f.color.value, notes: f.notes.value, image_url: f.image_url.value,
       starred: opts.secret ? !!it.starred : togs.starred,
       flexible: opts.secret ? !!it.flexible : togs.flexible,
@@ -1042,10 +1072,10 @@ let lookupSeq = 0;
 function fillFrom(d, u, f, el) {
   const filled = [];
   const name = d.title && !badName(d.title, u) ? d.title : nameFromLink(u);
-  if (!f.title.value.trim() && name && !badName(name, u)) { f.title.value = name.slice(0, 200); filled.push('name'); }
-  if (d.price && !f.price.value.trim()) { f.price.value = d.price; filled.push('price'); }
+  if (!f.title.value.trim() && name && !badName(name, u)) { f.title.value = name.slice(0, 200); f.title.dispatchEvent(new Event('input')); filled.push('name'); }
+  if (d.price && !f.price.value.trim() && !f.price.disabled) { f.price.value = d.price; filled.push('price'); }
   if (d.image && !f.image_url.value.trim()) { f.image_url.value = d.image; filled.push('picture'); }
-  const still = [f.title.value.trim() ? '' : 'the name', f.price.value.trim() ? '' : 'the price'].filter(Boolean).join(' and ');
+  const still = [f.title.value.trim() ? '' : 'the name', f.price.value.trim() || f.price.disabled ? '' : 'the price'].filter(Boolean).join(' and ');
   el.textContent = (filled.length ? `✓ Filled in the ${filled.join(', ')}. ` : '') + (still ? `Please type in ${still} below.` : 'Check it looks right.');
   el.classList.toggle('hit', !still);
   f.querySelectorAll('.miss').forEach(x => x.value.trim() && x.classList.remove('miss'));
@@ -1058,7 +1088,7 @@ async function linkLookup(raw, f, el) {
   if (shared && shared[1].trim()) {
     u = shared[2]; f.url.value = u;
     const words = shared[1].replace(/^(check (this|it) out|take a look at this|i found this|look at this)[^:!]*[:!]?/i, '').replace(/["“”]/g, '').trim();
-    if (words.length > 3 && !badName(words, u) && !f.title.value.trim()) f.title.value = words.slice(0, 200);
+    if (words.length > 3 && !badName(words, u) && !f.title.value.trim()) { f.title.value = words.slice(0, 200); f.title.dispatchEvent(new Event('input')); }
   }
   if (!/^https?:\/\//i.test(u) && /^[^\s/:]+\.[^\s]+/.test(u)) u = 'https://' + u;
   if (!safeUrl(u) || !PREVIEW_FUNCTION) return;
@@ -1079,7 +1109,8 @@ async function linkLookup(raw, f, el) {
 function detailSheet({ it, ownerName, mine, others, open, removed, changed, claimId, canAct }) {
   const img = safeUrl(it.image_url), url = safeUrl(it.url);
   const facts = [];
-  if (it.price !== null && it.price !== undefined) facts.push(['Price', money(it.price)]);
+  if (anyPrice(it)) facts.push(['Amount', 'Any amount you like']);
+  else if (it.price !== null && it.price !== undefined) facts.push(['Price', money(it.price)]);
   if (it.qty === null) facts.push(['How many', 'Any number']);
   else if (it.qty > 1) facts.push(['How many', it.qty + (typeof it.remaining === 'number' ? (it.remaining > 0 ? ` (${it.remaining} still needed)` : ' (all taken)') : '')]);
   const sp = specifics(it);
@@ -1324,9 +1355,9 @@ async function wrapupSheet(pid) {
   const pick = new Map(items.map(i => [i.id, 'keep']));
   const s = openSheet({
     title: w ? `What did ${mine ? 'you' : esc(nameOf(pid))} get?` : `Clean up ${mine ? 'my' : 'the'} list`,
-    body: `<p class="sub" style="margin:0 0 10px">Tap one for each. Anything you skip stays on the list.</p>
+    body: `<p class="sub" style="margin:0 0 10px">Tap one for each. If you skip one, it just stays on the list.</p>
       <div class="list">${items.map(i => `<div class="row col"><div style="display:flex;gap:12px;align-items:center">${thumb(i)}<div class="rt"><div class="r1">${esc(i.title)}</div></div></div>
-        <div class="tri pick" data-for="${i.id}"><button type="button" data-v="got">Got it</button><button type="button" data-v="keep" class="on">Still want</button><button type="button" data-v="drop">Remove</button></div></div>`).join('')}</div>`,
+        <div class="tri pick" data-for="${i.id}"><button type="button" data-v="got" aria-pressed="false">Got it</button><button type="button" data-v="keep" aria-pressed="false">Still want</button><button type="button" data-v="drop" aria-pressed="false">Don't want</button></div></div>`).join('')}</div>`,
     foot: `<button class="btn ghost" data-act="close">Later</button><button class="btn primary wide" id="wrapgo">Done</button>`,
   });
   const go = s.querySelector('#wrapgo');
@@ -1337,7 +1368,7 @@ async function wrapupSheet(pid) {
   });
   go.onclick = async () => {
     const of = v => [...pick].filter(([, x]) => x === v).map(([id]) => id), got = of('got'), drop = of('drop');
-    if (drop.length && !confirm(`Remove ${drop.length === 1 ? 'that item' : `those ${drop.length} items`} from the list?`)) return;
+    if (drop.length && !confirm(`You picked "Don't want" for:\n\n${drop.map(id => '• ' + items.find(i => i.id === id).title).join('\n')}\n\nTake ${drop.length === 1 ? 'it' : 'them'} off the list? If you got ${drop.length === 1 ? 'it' : 'one'} as a gift, tap Cancel and pick "Got it" instead.`)) return;
     go.disabled = true;
     try {
       await attempt(async () => {
@@ -1402,6 +1433,30 @@ function thankSheet(pid, item, back, first_) {
   };
 }
 
+/* ----- a shopper marked these given, so they came off the list ----- */
+function arrivedSheet(pid) {
+  const mine = isMeId(pid), L = (S.messages?.arrived || []).filter(a => a.owner_id === pid);
+  if (!L.length) { closeSheet(); return toast('All caught up ✓'); }
+  const s = openSheet({
+    title: `🎁 ${mine ? 'You' : esc(nameOf(pid))} got ${L.length === 1 ? 'a gift' : L.length + ' gifts'}!`,
+    body: `<p class="sub" style="margin:0 0 10px">${L.length === 1 ? 'This was' : 'These were'} marked given, so ${L.length === 1 ? 'it' : 'they'} came off ${mine ? 'your' : 'the'} list. Want to say thanks?</p>
+      <div class="list">${L.map(i => `<div class="row" style="cursor:default">${thumb(i)}<div class="rt"><div class="r1">${esc(i.title)}</div>
+        <button type="button" class="textbtn mini" data-no="${i.id}">I don't have this</button></div>
+        <button type="button" class="gotbtn" data-ty="${i.id}">Say thanks</button></div>`).join('')}</div>`,
+    foot: `<button class="btn ghost" data-act="close">Later</button><button class="btn primary wide" id="arrok">${L.length === 1 ? 'Got it' : 'Got them all'}</button>`,
+  });
+  const again = async () => { await refresh(true); arrivedSheet(pid); };
+  s.querySelectorAll('[data-ty]').forEach(b => b.onclick = () => thankSheet(pid, L.find(i => i.id === b.dataset.ty), again));
+  s.querySelectorAll('[data-no]').forEach(b => b.onclick = async () => {
+    try { await attempt(() => rpc('wl_got', { p_item: b.dataset.no, p_got: false }), 'Back on the list ✓'); await again(); } catch {}
+  });
+  s.querySelector('#arrok').onclick = async ev => {
+    ev.target.disabled = true;
+    try { await attempt(async () => { for (const i of L) await rpc('wl_got', { p_item: i.id, p_got: true }); }, 'All set ✓'); closeSheet(); refresh(true); }
+    catch { ev.target.disabled = false; }
+  };
+}
+
 /* ----- gifts given ----- */
 async function gaveSheet() {
   let H;
@@ -1426,6 +1481,8 @@ function todos() {
   for (const q of openQuestions().filter(q => inMyCare(q.owner_id)))
     out.push({ ico: '🙋', act: 'answer', id: q.id, title: `Answer a question about ${q.title}`, sub: `“${q.q}”` });
   for (const e of S.home.editable.filter(e => inMyCare(e.id))) {
+    const came = (S.messages?.arrived || []).filter(a => a.owner_id === e.id);
+    if (came.length) out.push({ ico: '💛', act: 'arrived', id: e.id, title: n(came.length, `Say thanks for ${came[0].title}`, `Say thanks for # gifts`), sub: `${came.length === 1 ? 'It was' : 'They were'} marked given, so ${came.length === 1 ? 'it' : 'they'} came off ${isMeId(e.id) ? 'your' : nameOf(e.id) + "'s"} list` });
     const me = isMeId(e.id), nm = nameOf(e.id);
     if (e.wrapup) out.push({ ico: '🎁', act: 'wrapup', id: e.id, title: me ? 'What did you get?' : `What did ${nm} get?`, sub: 'Clear gifts off the list and say thank you' });
     const bad = (S.own[e.id]?.items || []).filter(needsFix);
@@ -1439,7 +1496,7 @@ function todos() {
     out.push({ ico: '🔔', act: 'bell', skip: 'push', title: 'Turn on reminders', sub: 'Know when a birthday is coming up' });
   return out;
 }
-const needsFix = i => !i.secret && !i.removed && (badName(i.title, i.url) || i.price == null);
+const needsFix = i => !i.secret && !i.removed && (badName(i.title, i.url) || (i.price == null && !anyPrice(i)));
 function todoBar() {
   if (tourStep >= 0) return '';
   const T = todos();
@@ -1460,7 +1517,8 @@ function todoSheet() {
 
 /* ----- Messages tab ----- */
 const openQuestions = () => (S.home?.questions || []).filter(x => x.to_answer);
-const unreadCount = () => (S.messages?.inbox || []).filter(m => !m.read).length + openQuestions().length;
+const newHearts = () => (S.messages?.sent || []).filter(m => m.heart_new);
+const unreadCount = () => (S.messages?.inbox || []).filter(m => !m.read).length + newHearts().length + openQuestions().length;
 function appBadge() {                    // the red number on the Home Screen icon
   if (!S.messages) return;
   const n = unreadCount();
@@ -1471,12 +1529,23 @@ function appBadge() {                    // the red number on the Home Screen ic
 }
 function markRead() {                    // opening the tab is what counts as reading, not closing a pop-up
   const un = (S.messages?.inbox || []).filter(m => !m.read);
-  if (!un.length || tourStep >= 0 || document.hidden) return;
+  const hearts = newHearts();
+  if (!(un.length + hearts.length) || tourStep >= 0 || document.hidden) return;
   un.forEach(m => { m.read = true; S.fresh.add(m.id); });
-  rpc('wl_messages_read', { p_ids: un.map(m => m.id) }).catch(() => {});
+  hearts.forEach(m => { m.heart_new = false; S.fresh.add('h' + m.id); });
+  rpc('wl_messages_read', { p_ids: [...un, ...hearts].map(m => m.id) }).catch(() => {});
   setTimeout(render, 1200);              // let them see the number, then clear it
 }
 const shortDay = d => { const [y, m, n] = d.split('-').map(Number); return new Date(y, m - 1, n).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); };
+const heartBtn = m => `<button type="button" class="heart ${m.heart ? 'on' : ''}" data-act="heart" data-id="${m.id}" aria-pressed="${!!m.heart}" aria-label="${m.heart ? 'Take back your heart' : 'Send a heart'}">${m.heart ? '❤️ Loved it' : '🤍 Love it'}</button>`;
+async function heartTap(id) {
+  const m = S.messages?.inbox.find(x => x.id === id);
+  if (!m) return;
+  const paint = () => document.querySelectorAll(`.heart[data-id="${id}"]`).forEach(b => b.outerHTML = heartBtn(m));
+  m.heart = !m.heart; paint();
+  try { await attempt(() => rpc('wl_heart', { p_message: id, p_on: m.heart }), m.heart ? `${m.from} will see your ❤️` : ''); }
+  catch { m.heart = !m.heart; paint(); }
+}
 function messageCard(m) {
   const forOther = !isMeId(m.to_id), who = esc(m.from), to = esc(m.to);
   const head = m.kind === 'birthday' ? `${who} says happy birthday${forOther ? ' to ' + to : ''}` : m.kind === 'answer' ? `${who} answered your question` : `${who} says thank you${forOther ? ' to ' + to : ''}`;
@@ -1484,16 +1553,18 @@ function messageCard(m) {
     <div class="msg-h"><span class="msg-e">${esc(m.emoji)}</span><strong>${head}</strong><span class="msg-d">${S.fresh.has(m.id) || !m.read ? '<span class="newtag">New</span>' : shortDay(m.day)}</span></div>
     ${m.title ? `<div class="msg-t">${esc(m.title)}</div>` : ''}${m.question ? `<div class="msg-t">You asked: ${esc(m.question)}</div>` : ''}
     <div class="msg-b">${esc(m.note || (m.kind === 'birthday' ? 'Happy birthday!' : 'Thank you!'))}</div>
-    ${m.kind === 'birthday' && editable(m.to_id) ? `<button type="button" class="textbtn mini" data-act="thankback" data-id="${m.from_id}" data-pid="${m.to_id}">Say thanks</button>` : ''}</div>`;
+    ${m.kind === 'birthday' && editable(m.to_id) ? `<button type="button" class="textbtn mini" data-act="thankback" data-id="${m.from_id}" data-pid="${m.to_id}">Say thanks</button>` : ''}${'heart' in m && m.kind !== 'answer' ? heartBtn(m) : ''}</div>`;
 }
 function viewMessages() {
   const qs = openQuestions(), { inbox, sent } = S.messages;
   let html = `<h2>Messages</h2><p class="sub">Thank-yous, birthday messages and answers. They stay here, so you can come back any time.</p>`;
   html += qs.map(x => infoRow('answer', '🙋', `Someone asked about ${isMeId(x.owner_id) ? '' : esc(nameOf(x.owner_id)) + "'s "}${esc(x.title)}`, `“${esc(x.q)}” Tap to answer.`, x.id, 'gold')).join('');
-  html += inbox.map(messageCard).join('');
-  if (!qs.length && !inbox.length) html += empty('💬', 'No messages yet', 'Thank-yous and birthday messages from the family will show up here.');
-  if (sent.length) html += `<div class="section-label">Sent</div>` + sent.map(m => `<div class="msg sent"><div class="msg-h"><span class="msg-e">${esc(m.emoji)}</span><strong>${isMeId(m.from_id) ? 'To' : esc(m.from) + ' to'} ${esc(m.to)}</strong><span class="msg-d">${shortDay(m.day)}</span></div>
+  html += sent.filter(m => m.heart_new || S.fresh.has('h' + m.id)).map(m => `<div class="msg new"><div class="msg-h"><span class="msg-e">❤️</span><strong>${esc(m.to)} loved ${isMeId(m.from_id) ? 'your' : esc(m.from) + "'s"} message</strong><span class="newtag">New</span></div>
     ${m.title ? `<div class="msg-t">${esc(m.title)}</div>` : ''}<div class="msg-b">${esc(m.note || 'Thank you!')}</div></div>`).join('');
+  html += inbox.map(messageCard).join('');
+  if (!qs.length && !inbox.length && !sent.some(m => S.fresh.has('h' + m.id))) html += empty('💬', 'No messages yet', 'Thank-yous and birthday messages from the family will show up here.');
+  if (sent.length) html += `<div class="section-label">Sent</div>` + sent.map(m => `<div class="msg sent"><div class="msg-h"><span class="msg-e">${esc(m.emoji)}</span><strong>${isMeId(m.from_id) ? 'To' : esc(m.from) + ' to'} ${esc(m.to)}</strong><span class="msg-d">${shortDay(m.day)}</span></div>
+    ${m.title ? `<div class="msg-t">${esc(m.title)}</div>` : ''}<div class="msg-b">${esc(m.note || 'Thank you!')}</div>${m.heart ? `<div class="hearted">❤️ ${esc(m.to)} loved this</div>` : ''}</div>`).join('');
   return html;
 }
 
@@ -1600,7 +1671,7 @@ function checkSheet(rows) {
   const given = rows.every(r => r.ask === 'given'), bought = rows.every(r => r.ask === 'bought'), these = rows.length === 1 ? 'this' : 'these';
   const s = openSheet({
     title: given ? `Did you give ${these}?` : bought ? `Did you buy ${these}?` : "Let's catch up",
-    body: `<p class="sub" style="margin:0 0 10px">Changed your mind on one? Put it back so someone else can get it.</p>
+    body: `<p class="sub" style="margin:0 0 10px">${rows.some(r => r.ask === 'given') ? "Once you say you gave it, it comes off their list. " : ''}Changed your mind on one? Put it back so someone else can get it.</p>
       ${rows.length > 2 && (given || bought) ? `<button type="button" class="btn outline block" id="allofem" style="margin-bottom:12px">✓ I ${given ? 'gave' : 'bought'} all ${rows.length} of these</button>` : ''}
       <div class="list">${rows.map(r => `<div class="row col" data-row="${r.claim_id}" data-ask="${r.ask}"><div class="rt"><div class="r1">${esc(r.item.title)}</div><div class="r2">For ${esc(r.recipient.name)}${r.item.size ? ' · Size ' + esc(r.item.size) : ''}${r.item.color ? ' · ' + esc(r.item.color) : ''}</div></div>
         <div class="tri"><button data-buy="yes">${r.ask === 'given' ? 'Gave it' : 'Bought it'}</button><button data-buy="later">Not yet</button><button data-buy="release">Put it back</button></div></div>`).join('')}</div>`,
@@ -1654,13 +1725,20 @@ function runPrompts() {
   const pop = (o, wire) => { promptedAt = Date.now(); const s = popOver(o); wire?.(s); };
   const seen = ns => rpc('wl_seen', { p_ids: ns.map(n => n.id) }).catch(() => {});
 
+  const used = new Set(), heartFor = n => {      // match the pop-up to its message, so it can be hearted right here
+    const m = S.messages?.inbox.find(m => 'heart' in m && !used.has(m.id) && m.kind === (n.kind === 'wish' ? 'birthday' : 'thanks') && n.title.includes(` ${m.from} says`)
+      && (!m.title || n.body.includes(m.title.slice(0, 120))) && (!m.note || n.body.includes(`“${m.note}”`)));
+    if (!m) return '';
+    used.add(m.id); return heartBtn(m);
+  };
+
   // birthdays come first
   if (bdayAgo(S.me.id) === 0 && !lsGet(bdayFlag(S.me.id))) {
     const w = H.notices.filter(n => n.kind === 'wish');
     lsSet(bdayFlag(S.me.id), '1');
     confetti();
     return pop({ title: `🎉 Happy birthday, ${esc(first(S.me.name))}!`,
-      body: w.length ? w.map(n => `<div class="thx"><strong>${esc(n.title.replace('🎂 ', ''))}</strong><div style="white-space:pre-line">${esc(n.body)}</div></div>`).join('') : '<p style="margin:0">Hope it\'s a great one. Messages from the family will show up here today.</p>',
+      body: w.length ? w.map(n => `<div class="thx"><strong>${esc(n.title.replace('🎂 ', ''))}</strong><div style="white-space:pre-line">${esc(n.body)}</div>${heartFor(n)}</div>`).join('') : '<p style="margin:0">Hope it\'s a great one. Messages from the family will show up here today.</p>',
       foot: '<button class="btn primary" data-over-close>Thanks!</button>' }, () => w.length && seen(w));
   }
   const cake = S.people.find(p => !isMeId(p.id) && bdayAgo(p.id) === 0 && !lsGet(bdayFlag(p.id)));
@@ -1674,7 +1752,7 @@ function runPrompts() {
   const thanks = H.notices.filter(n => n.kind === 'thanks' || n.kind === 'wish');
   if (thanks.length) return pop({
     title: thanks.length > 1 ? `💛 ${thanks.length} messages for you!` : esc(thanks[0].title),
-    body: thanks.map(n => `<div class="thx">${thanks.length > 1 ? `<strong>${esc(n.title.replace(/^(💛|🎂) /u, ''))}</strong>` : ''}<div style="white-space:pre-line">${esc(n.body || 'Thank you!')}</div></div>`).join(''),
+    body: thanks.map(n => `<div class="thx">${thanks.length > 1 ? `<strong>${esc(n.title.replace(/^(💛|🎂) /u, ''))}</strong>` : ''}<div style="white-space:pre-line">${esc(n.body || 'Thank you!')}</div>${heartFor(n)}</div>`).join(''),
     foot: S.messages ? `<button class="btn ghost" data-over-close>Close</button><button class="btn primary wide" data-over-close id="pgo">Open Messages</button>` : `<button class="btn primary" data-over-close>Close</button>`,
   }, s => { seen(thanks); const o = s.querySelector('#pgo'); if (o) o.onclick = () => setTimeout(() => goTo({ history: true }), 20); });
 
@@ -1885,6 +1963,8 @@ async function yearAct(act, b) {         // taps on any of the buttons above
       return itemForm(it, { ownerId: pid, ownerName: nameOf(pid) });
     }
     case 'thankback': return thankSheet(b.dataset.pid, null, null, id);
+    case 'heart': return heartTap(id);
+    case 'arrived': return arrivedSheet(id);
     case 'messages': return goTo({ history: true });
     case 'answer': return answerSheet(id);
     case 'wish': return wishSheet(id);
@@ -1910,7 +1990,14 @@ async function yearAct(act, b) {         // taps on any of the buttons above
       try { await attempt(() => rpc('wl_got', { p_item: id, p_got: true }), 'Moved to gifts received 🎁'); closeSheet(); await refresh(); thankSheet(pid, it); } catch {}
       return;
     }
-    case 'give': try { await attempt(() => rpc('wl_give', { p_claim: b.dataset.claim, p_given: true }), 'Moved to Gifts I gave 💛'); closeSheet(); await refresh(); } catch {} return;
+    case 'give': if (!b.dataset.sure) {
+      const r = S.shopping?.rows.find(x => x.claim_id === b.dataset.claim), it = r?.item || S.shopList?.items.find(i => i.claims?.some(c => c.id === b.dataset.claim)), who = r ? r.recipient.name : nameOf(it?.owner_id);
+      popOver({ title: `💛 Does ${esc(who || 'the person')} have it?`, body: `<p style="margin:0 0 6px"><strong>${esc(it?.title || '')}</strong></p><p style="margin:0">${it?.qty === null ? 'This moves it to Gifts I gave.' : `This takes it off ${esc(who || 'the')}${who ? "'s" : ''} list, so wait until it's been opened.`}</p>`,
+        foot: `<button class="btn ghost" data-over-close>Not yet</button><button class="btn primary wide" data-over-close id="gaveit">Yes, I gave it</button>` })
+        .querySelector('#gaveit').onclick = () => yearAct('give', { dataset: { claim: b.dataset.claim, sure: '1' } });
+      return;
+    }
+      try { await attempt(() => rpc('wl_give', { p_claim: b.dataset.claim, p_given: true }), 'Moved to Gifts I gave 💛'); closeSheet(); await refresh(); } catch {} return;
     case 'ungive': try { await attempt(() => rpc('wl_give', { p_claim: b.dataset.claim, p_given: false }), 'Back in My Shopping'); await gaveSheet(); refresh(true); } catch {} return;
   }
 }

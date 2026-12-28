@@ -8,32 +8,33 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Dibs">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#1F4D3A">
+<meta name="theme-color" content="#1D4E9E">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <style>
 :root {
-  --bg: #F7F3EC; --surface: #FFFFFF; --surface-2: #F1ECE3;
-  --ink: #1E2421; --muted: #6B746F; --line: #ECE5D9;
-  --green: #1F4D3A; --green-soft: #E4EEE8;
-  --red: #B3263E; --red-soft: #F9E5E8;
-  --gold: #A87A1F; --gold-soft: #F7EDD6;
-  --header: #1F4D3A;
+  --bg: #F3F6FB; --surface: #FFFFFF; --surface-2: #E8EDF6;
+  --ink: #18223A; --muted: #5A6580; --line: #DBE2EE;
+  --brand: #1F56B3; --brand-soft: #E1EBFB;
+  --claim: #C9421B; --claim-soft: #FDE8E0;
+  --gold: #8A5B00; --gold-line: #F2B632; --gold-soft: #FFF3CE;
+  --header: #1D4E9E;
   --radius: 18px;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #111814; --surface: #1A231E; --surface-2: #243029;
-    --ink: #EEF2EF; --muted: #9DA9A2; --line: #2B362F;
-    --green: #7FC4A0; --green-soft: #1F3329;
-    --red: #F07A8C; --red-soft: #3A1E24;
-    --gold: #E2B65A; --gold-soft: #3A3020;
-    --header: #18392B;
+    --bg: #101624; --surface: #1A2235; --surface-2: #26304A;
+    --ink: #EDF1FA; --muted: #A0ABC4; --line: #2C3753;
+    --brand: #8DB4F5; --brand-soft: #213456;
+    --claim: #F58E6D; --claim-soft: #42241B;
+    --gold: #F2C55E; --gold-line: #B98A24; --gold-soft: #3B3019;
+    --header: #1A3B74;
     color-scheme: dark;
   }
 }
@@ -48,9 +49,10 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .wrap { max-width: 680px; margin: 0 auto; padding: 0 16px; }
 
 /* ---------- header & tabs ---------- */
-header.top { background: var(--header); color: #fff; padding: calc(12px + env(safe-area-inset-top)) 0 12px; }
-header.top .wrap { display: flex; align-items: center; gap: 12px; }
-.brand { font-family: "Fraunces", Georgia, serif; font-weight: 800; font-size: 26px; line-height: 1; }
+header.top { background: var(--header); position: relative; color: #fff; padding: calc(12px + env(safe-area-inset-top)) 0 12px; }
+header.top::before { content: ""; position: absolute; inset: 0; opacity: .38; background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='68'><rect x='12' y='14' width='9' height='4' rx='1.5' fill='%23F2B632' transform='rotate(20 12 14)'/><rect x='46' y='50' width='9' height='4' rx='1.5' fill='%23FF8A65' transform='rotate(-30 46 50)'/><circle cx='84' cy='20' r='3' fill='%237FD8C3'/><rect x='120' y='54' width='9' height='4' rx='1.5' fill='%23F7A8C4' transform='rotate(10 120 54)'/><rect x='150' y='12' width='9' height='4' rx='1.5' fill='%23FF8A65' transform='rotate(70 150 12)'/><circle cx='188' cy='44' r='3' fill='%23F2B632'/><rect x='222' y='18' width='9' height='4' rx='1.5' fill='%239CC3FF' transform='rotate(35 222 18)'/><rect x='256' y='56' width='9' height='4' rx='1.5' fill='%237FD8C3' transform='rotate(-50 256 56)'/><circle cx='286' cy='26' r='3' fill='%23F7A8C4'/></svg>") 0 100% repeat-x; pointer-events: none; }
+header.top .wrap { position: relative; display: flex; align-items: center; gap: 12px; }
+.brand { font-family: "Bricolage Grotesque", -apple-system, system-ui, sans-serif; font-weight: 800; font-size: 26px; line-height: 1; }
 .brand small { display: block; font: 600 13px/1.3 -apple-system, system-ui, sans-serif; opacity: .75; margin-top: 3px; }
 .helpbtn { width: 38px; height: 38px; border-radius: 50%; border: 0; background: #fff; color: var(--header); font-size: 20px; font-weight: 900; cursor: pointer; flex: 0 0 auto; }
 .me-chip { margin-left: auto; background: rgba(255,255,255,.14); border-radius: 999px; padding: 6px 12px; font-weight: 600; font-size: 15px; white-space: nowrap; }
@@ -66,8 +68,8 @@ nav.tabs button {
   font-size: 13px; font-weight: 700; color: var(--muted); position: relative;
 }
 nav.tabs .ico { font-size: 24px; line-height: 1.15; }
-nav.tabs button.on { color: var(--green); background: var(--green-soft); }
-.badge { position: absolute; top: 1px; left: 56%; background: var(--red); color: #fff; border-radius: 999px; font-size: 11px; min-width: 18px; height: 18px; line-height: 18px; padding: 0 5px; }
+nav.tabs button.on { color: var(--brand); background: var(--brand-soft); }
+.badge { position: absolute; top: 1px; left: 56%; background: var(--claim); color: #fff; border-radius: 999px; font-size: 11px; min-width: 18px; height: 18px; line-height: 18px; padding: 0 5px; }
 @media (min-width: 820px) {
   body { padding-bottom: 40px; }
   nav.tabs { position: sticky; top: 0; bottom: auto; border-top: 0; border-bottom: 1px solid var(--line); justify-content: center; gap: 8px; padding: 8px; }
@@ -77,7 +79,7 @@ nav.tabs button.on { color: var(--green); background: var(--green-soft); }
 }
 
 main { padding-top: 16px; }
-h2 { font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 26px; margin: 2px 0 2px; }
+h2 { font-family: "Bricolage Grotesque", -apple-system, system-ui, sans-serif; font-weight: 800; font-size: 26px; letter-spacing: -.01em; margin: 2px 0 2px; }
 .sub { color: var(--muted); margin: 0 0 14px; font-size: 16px; }
 .section-label { font-size: 14px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin: 22px 4px 8px; display: flex; align-items: center; gap: 8px; }
 .section-label .sum { margin-left: auto; text-transform: none; letter-spacing: 0; }
@@ -89,14 +91,14 @@ h2 { font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 26px;
   font-weight: 700; font-size: 17px; cursor: pointer; text-decoration: none;
 }
 .btn:active { transform: scale(.98); }
-.btn.primary { background: var(--green); color: #fff; }
-.btn.claim { background: var(--red); color: #fff; }
+.btn.primary { background: var(--brand); color: #fff; }
+.btn.claim { background: var(--claim); color: #fff; }
 .btn.ghost { background: var(--surface-2); color: var(--ink); }
 .btn.outline { background: transparent; border: 1.5px solid var(--line); color: var(--ink); }
 .btn.block { width: 100%; }
 .btn[disabled] { opacity: .5; pointer-events: none; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn.primary, :root:not([data-theme="light"]) .btn.claim { color: #111814; } }
-.textbtn { background: none; border: 0; color: var(--green); font-weight: 700; padding: 10px 4px; cursor: pointer; font-size: 16px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn.primary, :root:not([data-theme="light"]) .btn.claim { color: #101624; } }
+.textbtn { background: none; border: 0; color: var(--brand); font-weight: 700; padding: 10px 4px; cursor: pointer; font-size: 16px; }
 
 .seg { display: flex; gap: 4px; background: var(--surface-2); padding: 4px; border-radius: 14px; margin: 0 0 14px; overflow-x: auto; }
 .seg button { flex: 1; border: 0; background: none; padding: 10px 12px; border-radius: 11px; font-weight: 700; white-space: nowrap; cursor: pointer; color: var(--muted); }
@@ -120,21 +122,21 @@ h2 { font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 26px;
 .chev { color: var(--muted); font-size: 22px; flex: 0 0 auto; }
 .pill { flex: 0 0 auto; font-size: 14px; font-weight: 700; padding: 6px 10px; border-radius: 999px; white-space: nowrap; }
 .pill.taken { background: var(--surface-2); color: var(--muted); }
-.pill.mine { background: var(--red-soft); color: var(--red); }
-.pill.bought { background: var(--green-soft); color: var(--green); }
+.pill.mine { background: var(--claim-soft); color: var(--claim); }
+.pill.bought { background: var(--brand-soft); color: var(--brand); }
 .pill.warn { background: var(--gold-soft); color: var(--gold); }
-.getbtn { flex: 0 0 auto; background: var(--red); color: #fff; border: 0; border-radius: 12px; font-weight: 800; font-size: 15px; padding: 10px 14px; cursor: pointer; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .getbtn { color: #111814; } }
+.getbtn { flex: 0 0 auto; background: var(--claim); color: #fff; border: 0; border-radius: 12px; font-weight: 800; font-size: 15px; padding: 10px 14px; cursor: pointer; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .getbtn { color: #101624; } }
 .check {
   flex: 0 0 34px; height: 34px; border-radius: 50%; border: 2.5px solid var(--line); background: var(--surface);
   display: grid; place-items: center; font-size: 18px; font-weight: 900; color: transparent; cursor: pointer;
 }
-.check.on { background: var(--green); border-color: var(--green); color: #fff; }
+.check.on { background: var(--brand); border-color: var(--brand); color: #fff; }
 .row.done .r1 { text-decoration: line-through; color: var(--muted); }
 .row.dim { opacity: .6; }
 
-.addrow { display: flex; align-items: center; gap: 12px; padding: 14px; width: 100%; border: 2px dashed var(--line); border-radius: var(--radius); background: transparent; color: var(--green); font-weight: 800; font-size: 17px; cursor: pointer; margin-bottom: 12px; }
-.addrow .plus { width: 52px; height: 52px; border-radius: 12px; background: var(--green-soft); display: grid; place-items: center; font-size: 26px; }
+.addrow { display: flex; align-items: center; gap: 12px; padding: 14px; width: 100%; border: 2px dashed var(--line); border-radius: var(--radius); background: transparent; color: var(--brand); font-weight: 800; font-size: 17px; cursor: pointer; margin-bottom: 12px; }
+.addrow .plus { width: 52px; height: 52px; border-radius: 12px; background: var(--brand-soft); display: grid; place-items: center; font-size: 26px; }
 .inforow { display: flex; align-items: center; gap: 12px; padding: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); cursor: pointer; margin-bottom: 12px; width: 100%; text-align: left; }
 .inforow .rt .r2 { display: block; overflow: visible; }   /* helper rows always show their full text */
 .morebtn { display: block; width: 100%; margin-top: 12px; padding: 14px; border: 0; border-radius: var(--radius); background: var(--surface-2); color: var(--ink); font-weight: 700; cursor: pointer; text-align: center; }
@@ -152,12 +154,12 @@ h2 { font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 26px;
 .empty { text-align: center; color: var(--muted); padding: 30px 16px; }
 .empty .big { font-size: 44px; }
 .back { margin: -6px 0 2px -4px; }
-.spinner { width: 32px; height: 32px; border: 4px solid var(--line); border-top-color: var(--green); border-radius: 50%; animation: spin .8s linear infinite; margin: 30px auto; }
+.spinner { width: 32px; height: 32px; border: 4px solid var(--line); border-top-color: var(--brand); border-radius: 50%; animation: spin .8s linear infinite; margin: 30px auto; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .center { min-height: 70vh; display: grid; place-items: center; text-align: center; padding: 30px 20px; }
 
 /* ---------- sheets: header, scrolling body, pinned footer ---------- */
-.scrim { position: fixed; left: 0; right: 0; top: 0; height: 100%; background: rgba(10,15,12,.45); z-index: 40; display: flex; align-items: flex-end; justify-content: center; }
+.scrim { position: fixed; left: 0; right: 0; top: 0; height: 100%; background: rgba(14,22,42,.45); z-index: 40; display: flex; align-items: flex-end; justify-content: center; }
 .sheet {
   background: var(--surface); width: 100%; max-width: 560px; max-height: calc(100% - 10px);
   border-radius: 22px 22px 0 0; display: flex; flex-direction: column; animation: up .2s ease-out; margin: 0;
@@ -176,17 +178,17 @@ h2 { font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 26px;
 label.f { display: block; font-weight: 700; font-size: 15px; margin: 12px 0 5px; }
 label.f .opt { color: var(--muted); font-weight: 500; }
 .in { width: 100%; border: 1.5px solid var(--line); background: var(--bg); border-radius: 12px; padding: 11px 13px; font-size: 17px; min-height: 50px; }
-.in:focus { outline: none; border-color: var(--green); }
+.in:focus { outline: none; border-color: var(--brand); }
 textarea.in { min-height: 70px; resize: vertical; }
 select.in { appearance: none; -webkit-appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 20px) 22px, calc(100% - 14px) 22px; background-size: 6px 6px; background-repeat: no-repeat; }
 .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .togs { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
 .tog { border: 1.5px solid var(--line); background: var(--surface); border-radius: 999px; padding: 9px 14px; font-weight: 700; font-size: 15px; cursor: pointer; }
-.tog.on { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); }
+.tog.on { background: var(--gold-soft); border-color: var(--gold-line); color: var(--gold); }
 .lookup { font-size: 14px; color: var(--muted); margin-top: 5px; min-height: 0; }
-.lookup.hit { color: var(--green); font-weight: 700; }
+.lookup.hit { color: var(--brand); font-weight: 700; }
 .lookup:empty { display: none; }
-.remove { display: block; margin: 18px auto 0; color: var(--red); }
+.remove { display: block; margin: 18px auto 0; color: var(--claim); }
 
 /* detail view */
 .hero { width: 100%; max-height: 220px; object-fit: contain; border-radius: 14px; background: var(--surface-2); margin-bottom: 12px; }
@@ -197,9 +199,9 @@ select.in { appearance: none; -webkit-appearance: none; background-image: linear
 .notes { background: var(--surface-2); border-radius: 12px; padding: 10px 12px; margin: 10px 0; white-space: pre-wrap; word-break: break-word; }
 .banner { border-radius: 12px; padding: 10px 12px; font-size: 15px; font-weight: 600; margin: 10px 0; }
 .banner.warn { background: var(--gold-soft); color: var(--gold); }
-.banner.secret { background: var(--green-soft); color: var(--green); }
-.banner.gone { background: var(--red-soft); color: var(--red); }
-.wants { border: 2px solid var(--gold); background: var(--gold-soft); border-radius: 14px; padding: 12px 14px; margin: 0 0 12px; }
+.banner.secret { background: var(--brand-soft); color: var(--brand); }
+.banner.gone { background: var(--claim-soft); color: var(--claim); }
+.wants { border: 2px solid var(--gold-line); background: var(--gold-soft); border-radius: 14px; padding: 12px 14px; margin: 0 0 12px; }
 .wants-h { font-weight: 800; font-size: 17px; color: var(--gold); margin-bottom: 8px; }
 .wants dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; margin: 0; font-size: 17px; }
 .wants dt { color: var(--muted); }
@@ -210,37 +212,35 @@ select.in { appearance: none; -webkit-appearance: none; background-image: linear
 .scrim.over .sheet { border-radius: 22px; }
 .scrim.over .sh-foot { border-radius: 0 0 22px 22px; padding-bottom: 12px; }
 .who { font-weight: 700; margin: 10px 0; }
-.who.mine { color: var(--red); }
-.who.bought { color: var(--green); }
+.who.mine { color: var(--claim); }
+.who.bought { color: var(--brand); }
 .who.taken { color: var(--muted); }
 .linkout { margin: 8px 0 4px; }
 .stepper { display: flex; align-items: center; justify-content: center; gap: 22px; margin: 18px 0; }
 .stepper .num { font-size: 34px; font-weight: 800; min-width: 44px; text-align: center; }
 .stepper button { width: 56px; height: 56px; border-radius: 50%; border: 0; background: var(--surface-2); font-size: 26px; font-weight: 700; cursor: pointer; }
-.emojis { display: flex; flex-wrap: wrap; gap: 6px; }
-.emojis button { font-size: 24px; width: 46px; height: 46px; border-radius: 12px; border: 2px solid transparent; background: var(--surface-2); cursor: pointer; }
-.emojis button.on { border-color: var(--green); }
 ol.how { padding-left: 22px; margin: 6px 0 12px; }
 ol.how li { margin-bottom: 10px; }
 
 .toast { position: fixed; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom)); transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 12px 18px; border-radius: 14px; font-weight: 700; z-index: 60; max-width: 90vw; text-align: center; box-shadow: 0 6px 24px rgba(0,0,0,.25); }
-.toast.err { background: var(--red); color: #fff; }
+.toast.err { background: var(--claim); color: #fff; }
 @media (min-width: 820px) { .toast { bottom: 30px; } }
 
 /* ---------- guided tour ---------- */
 .tour { position: fixed; inset: 0; z-index: 70; }
-.tour.plain { background: rgba(10,15,12,.6); }
-.tour-ring { position: fixed; border-radius: 18px; box-shadow: 0 0 0 4px #fff, 0 0 0 9999px rgba(10,15,12,.6); pointer-events: none; transition: all .25s ease; }
+.tour.plain { background: rgba(14,22,42,.6); }
+.tour-ring { position: fixed; border-radius: 18px; box-shadow: 0 0 0 4px #fff, 0 0 0 9999px rgba(14,22,42,.6); pointer-events: none; transition: all .25s ease; }
 .tour-arrow { position: fixed; width: 40px; height: 54px; animation: bob 1s ease-in-out infinite; pointer-events: none; filter: drop-shadow(0 2px 4px rgba(0,0,0,.4)); }
+.tour-arrow.big { width: 68px; height: 92px; }
 .tour-arrow.up { transform: rotate(180deg); animation-name: bobup; }
 @keyframes bob { 50% { translate: 0 8px; } }
 @keyframes bobup { 50% { translate: 0 -8px; } }
 .tour-bubble { position: fixed; background: var(--surface); color: var(--ink); border-radius: 20px; padding: 20px; box-shadow: 0 10px 40px rgba(0,0,0,.35); }
-.tour-title { font-family: "Fraunces", Georgia, serif; font-size: 23px; font-weight: 600; margin-bottom: 8px; }
+.tour-title { font-family: "Bricolage Grotesque", -apple-system, system-ui, sans-serif; font-size: 23px; font-weight: 600; margin-bottom: 8px; }
 .tour-text { font-size: 17px; line-height: 1.45; }
 .tour-dots { display: flex; gap: 6px; justify-content: center; margin: 16px 0 12px; }
 .tour-dots span { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
-.tour-dots span.on { background: var(--green); width: 22px; border-radius: 4px; }
+.tour-dots span.on { background: var(--brand); width: 22px; border-radius: 4px; }
 .tour-bubble { max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); display: flex; flex-direction: column; }
 .tour-title, .tour-dots, .tour-btns { flex: 0 0 auto; }
 .tour-text { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; }
@@ -248,7 +248,7 @@ ol.how li { margin-bottom: 10px; }
 .tips li { margin-bottom: 6px; }
 .hs { list-style: none; margin: 4px 0 0; padding: 0; counter-reset: hs; }
 .hs li { counter-increment: hs; position: relative; padding: 0 0 10px 40px; }
-.hs li::before { content: counter(hs); position: absolute; left: 0; top: 0; width: 29px; height: 29px; border-radius: 50%; background: var(--green); color: #fff; font-weight: 800; font-size: 16px; display: flex; align-items: center; justify-content: center; }
+.hs li::before { content: counter(hs); position: absolute; left: 0; top: 0; width: 29px; height: 29px; border-radius: 50%; background: var(--brand); color: #fff; font-weight: 800; font-size: 16px; display: flex; align-items: center; justify-content: center; }
 .hs .say { font-size: 17px; line-height: 1.35; }
 .hs .tip { font-size: 14px; color: var(--muted); margin-top: 6px; }
 /* little look-alike pictures of the phone's own buttons and menus */
@@ -259,7 +259,7 @@ ol.how li { margin-bottom: 10px; }
 .pic .dots.v { letter-spacing: 0; font-size: 20px; line-height: 1; }
 .pic .mrow { flex: 1; min-width: 0; background: #fff; border-radius: 10px; padding: 9px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-weight: 500; }
 .pic .then { flex: 0 0 auto; color: #777; font-weight: 800; }
-.pic .tap { box-shadow: 0 0 0 3px var(--red); }
+.pic .tap { box-shadow: 0 0 0 3px var(--claim); }
 .pic .bar { flex: 1; display: flex; align-items: center; justify-content: space-between; background: #fff; border-radius: 10px; padding: 8px 10px; font-size: 14px; }
 .pic .bar b { font-weight: 700; }
 .pic .bar .go { color: #0A7AFF; font-weight: 700; padding: 3px 9px; border-radius: 8px; }
@@ -273,6 +273,47 @@ ol.how li { margin-bottom: 10px; }
 @media (max-width: 300px) { .brand { font-size: 22px; } .brand small { display: none; } header.top .wrap { gap: 8px; } .me-chip { padding: 6px 9px; font-size: 14px; } .me-chip .lk { display: none; } }
 .me-chip .lk { font-size: 13px; opacity: .85; margin-left: 2px; }
 .linkbox { width: 100%; margin: 12px 0; padding: 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); font-size: 14px; color: var(--ink); }
+/* year-round pieces */
+.bellbtn { position: relative; width: 38px; height: 38px; border-radius: 50%; border: 0; background: rgba(255,255,255,.16); font-size: 19px; line-height: 1; cursor: pointer; flex: 0 0 auto; margin-left: -4px; }
+.bellbtn.off::after { content: ""; position: absolute; top: -1px; right: -1px; width: 13px; height: 13px; border-radius: 50%; background: var(--gold-line); border: 2px solid var(--header); }
+.req { color: var(--claim); font-weight: 700; font-size: 13px; }
+.in.miss { border-color: var(--claim); background: var(--claim-soft); }
+.need { list-style: none; margin: 0; padding: 0; }
+.need li { background: var(--gold-soft); border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; font-weight: 700; }
+.need li small { display: block; font-weight: 500; font-size: 15px; color: var(--muted); }
+.tri.pick button { background: var(--surface-2); color: var(--ink); }
+.tri.pick button.on { background: var(--brand); color: #fff; }
+.tri.pick button.on[data-v="keep"] { background: var(--ink); }
+.tri.pick button.on[data-v="drop"] { background: var(--claim); }
+.iconcat { font-size: 14px; font-weight: 700; color: var(--muted); margin: 16px 0 6px; }
+.icongrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); gap: 6px; }
+.icongrid button { font-size: 27px; height: 50px; border-radius: 12px; border: 2.5px solid transparent; background: var(--surface-2); cursor: pointer; padding: 0; }
+.icongrid button.on { border-color: var(--brand); background: var(--brand-soft); }
+.iconnow { display: flex; align-items: center; gap: 14px; }
+.iconnow .big { font-size: 46px; line-height: 1; }
+@media (max-width: 359px) { .me-chip .lk { display: none; } .me-chip { padding: 6px 9px; } header.top .wrap { gap: 8px; } }
+.inforow.gold { background: var(--gold-soft); border-color: var(--gold-line); }
+.inforow.gold .thumb { background: var(--surface); }
+.brand { background: none; border: 0; color: #fff; text-align: left; padding: 0; min-width: 0; }
+button.brand { cursor: pointer; flex: 0 1 auto; }
+.brand small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.me-chip { flex: 0 0 auto; max-width: 55%; }
+.gotbtn { flex: 0 0 auto; background: var(--surface); color: var(--brand); border: 2px solid var(--brand); border-radius: 12px; font-weight: 800; font-size: 15px; padding: 10px 12px; min-height: 44px; cursor: pointer; }
+.gotbtn.on { background: var(--brand); color: #fff; }
+.gotbtn.quiet { background: var(--surface-2); border-color: transparent; color: var(--muted); }
+.textbtn.mini { padding: 6px 0 2px; font-size: 14px; }
+.row.col { flex-direction: column; align-items: stretch; cursor: default; }
+.tri { display: flex; gap: 6px; }
+.tri button { flex: 1; min-height: 44px; border: 0; border-radius: 11px; background: var(--surface-2); font-weight: 700; font-size: 15px; padding: 8px 4px; cursor: pointer; }
+.tri:not(.pick) button:first-child { background: var(--brand); color: #fff; }
+.thx { background: var(--gold-soft); border-radius: 14px; padding: 12px 14px; margin-bottom: 8px; word-break: break-word; }
+.qa { border-left: 4px solid var(--gold-line); background: var(--gold-soft); border-radius: 0 12px 12px 0; padding: 10px 12px; margin: 8px 0; word-break: break-word; }
+.qa .q { color: var(--muted); font-size: 15px; }
+.qa .a { font-weight: 700; }
+.confetti { position: fixed; inset: 0; z-index: 80; pointer-events: none; overflow: hidden; }
+.confetti i { position: absolute; top: -24px; width: 10px; height: 16px; border-radius: 2px; animation: fall linear forwards; }
+@keyframes fall { to { transform: translate(var(--dx), 108vh) rotate(var(--r)); } }
+@media (prefers-reduced-motion: reduce) { .confetti { display: none; } }
 .stack { display: flex; flex-direction: column; gap: 10px; }
 .stack .btn { width: 100%; text-align: center; text-decoration: none; }
 .tour-btns { display: flex; gap: 10px; }
@@ -300,6 +341,7 @@ const S = {
   tab: 'mine', listFor: null, list: null,
   shopPerson: null, shopList: null, showTaken: false,
   shopScope: 'me', shopping: null, flags: 0,
+  home: null, pushOn: false, received: null,
 };
 
 /* ---------------- helpers ---------------- */
@@ -340,15 +382,22 @@ async function boot() {
   S.key = params.get('key') || lsGet('dibs.key');
   if (!S.key) return renderNoKey();
   if (params.get('key')) lsSet('dibs.key', S.key);
+  // keep the personal link in the address, so "Add to Home Screen" always saves the right one
+  let go = null;
+  try { go = JSON.parse(params.get('go')); } catch {}
+  try { history.replaceState(null, '', myLink()); } catch {}
   try { await loadMe(); } catch (e) { return renderNoKey(e.message); }
   S.listFor = S.me.id;
   const saved = lsGet('dibs.tab');
   if (['mine', 'shop', 'shopping'].includes(saved)) S.tab = saved;
   if (S.me.guest && S.tab === 'mine') S.tab = 'shop';   // guest shoppers have no list of their own
   await refresh();
+  await Promise.race([initPush(), new Promise(r => setTimeout(r, 2500))]);     // so we know if reminders are already on
   if (!lsGet('dibs.tour.' + S.me.id)) startTour();
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && !document.querySelector('.scrim')) refresh(true); });
-  setInterval(() => { if (!document.hidden && !document.querySelector('.scrim') && tourStep < 0) refresh(true); }, 60000);
+  else if (go) { promptedAt = Date.now(); goTo(go); }
+  else if (!welcomeBack()) runPrompts();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !document.querySelector('.scrim')) refresh(true).then(runPrompts); });
+  setInterval(() => { if (!document.hidden && !document.querySelector('.scrim, .tour') && tourStep < 0) refresh(true); }, 60000);
 }
 async function loadMe() {
   const d = await rpc('wl_me');
@@ -358,10 +407,12 @@ async function loadMe() {
 async function refresh(quiet) {
   try {
     await loadMe();
-    const jobs = [rpc('wl_shopping', { p_scope: S.shopScope }).then(d => S.shopping = d)];
+    const jobs = [rpc('wl_home').then(d => S.home = d, () => {}),   // quietly skipped if not installed
+      rpc('wl_shopping', { p_scope: S.shopScope }).then(d => S.shopping = d)];
     if (S.tab === 'mine' && !S.me.guest) jobs.push(rpc('wl_list', { p_owner: S.listFor }).then(d => S.list = d));
     if (S.tab === 'shop' && S.shopPerson) jobs.push(rpc('wl_list', { p_owner: S.shopPerson }).then(d => S.shopList = d));
     await Promise.all(jobs);
+    if (S.shopping && S.home?.given?.length) S.shopping.rows = S.shopping.rows.filter(r => !S.home.given.includes(r.claim_id));
   } catch (e) { if (!quiet) toast(e.message, true); }
   render();
 }
@@ -375,8 +426,9 @@ function render() {
     `<button class="${S.tab === id ? 'on' : ''}" data-act="tab" data-tab="${id}"><span class="ico">${ico}</span><span>${label}</span>${badge ? `<span class="badge">${badge}</span>` : ''}</button>`;
   $app.innerHTML = `
     <header class="top"><div class="wrap">
-      <div class="brand">Dibs<small>${esc(S.event?.name || 'Family wish list')}</small></div>
+      <button class="brand" ${S.home ? 'data-act="coming"' : ''} aria-label="Dibs. See what's coming up">Dibs<small>${nextUp() ? `${nextUp().emoji} ${esc(nextUp().mine ? 'You' : nextUp().kind === 'birthday' ? nextUp().label.replace(/'s birthday$/, '') : nextUp().label)}: ${nextUp().days === 0 ? 'today!' : nextUp().days === 1 ? 'tomorrow' : nextUp().days + ' days'}` : esc(S.home ? 'Family wish list' : S.event?.name || 'Family wish list')}</small></button>
       <button class="me-chip" data-act="mylink" aria-label="${esc(S.me.name)}: get my personal link">${esc(S.me.emoji)} ${esc(S.me.name)} <span class="lk">🔗</span></button>
+      ${S.home ? `<button class="bellbtn ${S.pushOn ? '' : 'off'}" data-act="bell" aria-label="Reminders are ${S.pushOn ? 'on' : 'off'}">🔔</button>` : ''}
       <button class="helpbtn" data-act="tour" aria-label="Show me how this works">?</button>
     </div></header>
     <nav class="tabs">
@@ -384,7 +436,7 @@ function render() {
       ${tab('shop', '🎁', 'Family Lists')}
       ${tab('shopping', '🛍️', 'My Shopping', S.flags)}
     </nav>
-    <main class="wrap">${!S.event ? empty('🎄', 'No wish list is open right now', 'Check back soon.')
+    <main class="wrap">${!S.event ? empty('🎁', 'No wish list is open right now', 'Check back soon.')
       : S.tab === 'mine' ? viewMine() : S.tab === 'shop' ? viewShop() : viewShopping()}</main>`;
   window.scrollTo(0, y);
   if (tourStep >= 0) requestAnimationFrame(placeTour);
@@ -471,19 +523,22 @@ function viewMine() {
   const L = S.list;
   if (!L || L.person.id !== S.listFor) return html + `<div class="spinner"></div>`;
 
+  html += questionRows(S.listFor) + wrapRow(S.listFor);
   html += `<button class="addrow" data-act="add"><span class="plus">＋</span> Add a wish</button>`;
   const items = L.items.slice().sort(byStar);
   if (items.length) {
     html += `<div class="list">${items.map(it => {
       let right = '<span class="chev">›</span>';
       if (!isMe && it.claims?.length) right = `<span class="pill taken">Taken</span>`;
+      if (!it.secret && badName(it.title, it.url)) right = `<span class="pill warn">Needs a name</span>`;
+      else if (!it.secret && it.price == null) right = `<span class="pill warn">Needs a price</span>`;
       return rowShell(it, 'edit', right);
     }).join('')}</div>`;
   } else {
     html += empty('✨', 'Nothing here yet', 'Tap "Add a wish" to start.');
   }
   html += `<div class="section-label">${isMe ? 'About me' : 'About ' + esc(owner.name)}</div>`;
-  html += sizesRow(L.person, true);
+  html += sizesRow(L.person, true) + yearRows(S.listFor);
   return html;
 }
 
@@ -506,7 +561,7 @@ function sizesRow(p, editable) {
 /* ---------------- Shop ---------------- */
 function viewShop() {
   if (S.shopPerson) return viewShopPerson();
-  let html = `<h2>Family lists</h2><p class="sub">Tap a name to see what they want.</p>`;
+  let html = `<h2>Family lists</h2><p class="sub">Tap a name to see what they want.</p>${nextRow()}`;
   const groups = S.households.map(h => ({ name: h.name, people: S.people.filter(p => p.household_id === h.id) }));
   const loose = S.people.filter(p => !p.household_id);
   if (loose.length) groups.push({ name: 'Everyone else', people: loose });
@@ -517,6 +572,7 @@ function viewShop() {
       const self = p.id === S.me.id;
       html += `<button class="person ${self ? 'self' : ''}" data-act="${self ? 'tab' : 'shopperson'}" data-tab="mine" data-id="${p.id}">
         <div class="em">${esc(p.emoji)}</div><div class="nm">${esc(p.name)}</div>
+        ${S.home?.birthdays?.[p.id] ? `<div class="ct">🎂 ${MONTHS[S.home.birthdays[p.id].split('-')[0] - 1].slice(0, 3)} ${S.home.birthdays[p.id].split('-')[1]}</div>` : ''}
         <div class="ct">${self ? "That's you" : !p.count ? 'No wishes yet' : p.open ? `${p.open} still open` : 'All taken'}</div>
       </button>`;
     }
@@ -536,6 +592,7 @@ function viewShopPerson() {
   const p = person(S.shopPerson);
   let html = `<button class="textbtn back" data-act="shopback">‹ Everyone</button>
     <h2>${esc(p?.emoji || '')} ${esc(p?.name || '')}</h2>`;
+  if (p && bdayAgo(p.id) !== null) html += infoRow('wish', '🎂', bdayAgo(p.id) ? `${esc(p.name)} just had a birthday` : `It's ${esc(p.name)}'s birthday!`, 'Send a birthday message', p.id, 'gold');
   const L = S.shopList;
   if (!L || L.person.id !== S.shopPerson) return html + `<div class="spinner"></div>`;
   if (p.managers?.length && !p.has_link) html += `<p class="sub">${esc(p.managers.join(' & '))} manage this list.</p>`;
@@ -591,7 +648,7 @@ function viewShopping() {
   }
   if (!D) return html + `<div class="spinner"></div>`;
   const rows = D.rows;
-  if (!rows.length) return html + empty('🛍️', 'Nothing yet', 'In Family Lists, tap "I\'ll get it" on something.');
+  if (!rows.length) return html + empty('🛍️', 'Nothing yet', 'In Family Lists, tap "I\'ll get it" on something.') + shoppingRows();
   const live = rows.filter(r => !(r.removed && r.status !== 'bought'));
   const toBuy = rows.filter(r => r.status === 'claimed').length;
   const total = live.reduce((a, r) => a + (r.item.price ? Number(r.item.price) * r.qty : 0), 0);
@@ -617,7 +674,7 @@ function viewShopping() {
     }).join('');
     html += `</div>`;
   }
-  return html;
+  return html + shoppingRows();
 }
 
 /* ---------------- sheets ---------------- */
@@ -725,10 +782,10 @@ function tourSteps() {
   return [
     { title: `Hi ${esc(S.me.name)}! ${esc(S.me.emoji)}`,
       text: guest
-        ? `Welcome to Dibs. This is where you can see what <strong>${esc(whose)}</strong> want for Christmas, and claim the gifts you'll buy so nobody doubles up. Here's a quick tour.`
+        ? `Welcome to Dibs. This is where you can see what <strong>${esc(whose)}</strong> would like, and claim the gifts you'll buy so nobody doubles up. Here's a quick tour.`
         : `Welcome to Dibs, our family wish list. Here's a quick tour. It only takes a few seconds.` },
     guest ? null : { tab: 'mine', title: '📝 My List',
-      text: `This is what <strong>you</strong> want for Christmas. Tap <strong>Add a wish</strong> for each thing.
+      text: `This is what <strong>you'd</strong> like, for Christmas, your birthday or any time. Tap <strong>Add a wish</strong> for each thing.
         <ul class="tips">
           <li><strong>Paste a link</strong> from the store if you can.</li>
           <li><strong>Add the details</strong>, like color and size, so you get the right one.</li>
@@ -737,7 +794,7 @@ function tourSteps() {
     { tab: 'shop', title: '🎁 Family Lists',
       text: `${guest ? 'These are their wish lists' : 'This is what <strong>everyone else</strong> wants'}. Tap a name to see ${guest ? 'what they want' : 'their list'}.
         <ul class="tips">
-          <li>Found something you'll buy? Tap the red <strong>I'll get it</strong> button to claim it, so nobody else buys it too.</li>
+          <li>Found something you'll buy? Tap the orange <strong>I'll get it</strong> button to claim it, so nobody else buys it too.</li>
           <li>Watch for the <strong>gold box</strong>. It shows the exact color or size they asked for.</li>
           <li>A gold <strong>★</strong> means they really want that one.</li>
         </ul>` },
@@ -763,7 +820,7 @@ function endTour() {
   tourStep = -1;
   document.querySelectorAll('.tour').forEach(t => t.remove());
   S.tab = S.me.guest ? 'shop' : 'mine'; S.shopPerson = null; lsSet('dibs.tab', S.tab);
-  render(); window.scrollTo(0, 0); refresh(true);
+  render(); window.scrollTo(0, 0); refresh(true).then(() => welcomeBack());
 }
 function showTourStep() {
   const steps = tourSteps();
@@ -839,6 +896,7 @@ window.addEventListener('resize', () => tourStep >= 0 && placeTour());
 /* ----- add / edit form ----- */
 function itemForm(it, opts) {
   it = it || { qty: 1 };
+  const needPrice = !opts.secret && !it.secret;      // a surprise you add yourself doesn't need one
   const title = opts.secret ? `Surprise for ${esc(opts.ownerName)}` : it.id ? 'Edit wish'
     : opts.ownerId === S.me.id ? 'Add a wish' : `Add for ${esc(opts.ownerName)}`;
   const qtyOpts = [1, 2, 3, 4, 5, 6, 8, 10].map(n => `<option value="${n}" ${it.qty === n ? 'selected' : ''}>${n}</option>`).join('')
@@ -851,10 +909,10 @@ function itemForm(it, opts) {
       <label class="f">🔗 Got a link? Paste it here <span class="opt">(optional)</span></label>
       <input class="in" name="url" type="text" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="From any store" value="${esc(it.url || '')}">
       <div class="lookup" id="lookup">${it.id ? '' : 'We\'ll try to fill in the rest for you.'}</div>
-      <label class="f">What is it?</label>
+      <label class="f">What is it? <span class="req">Required</span></label>
       <input class="in" name="title" maxlength="200" placeholder="e.g. Cozy robe" value="${esc(it.title || '')}">
       <div class="row2">
-        <div><label class="f">Price <span class="opt">(about)</span></label><input class="in" name="price" inputmode="decimal" placeholder="$" value="${it.price ?? ''}"></div>
+        <div><label class="f">Price ${needPrice ? '<span class="req">Required</span>' : '<span class="opt">(about)</span>'}</label><input class="in" name="price" inputmode="decimal" placeholder="About how much?" value="${it.price ?? ''}"></div>
         <div><label class="f">Size</label><input class="in" name="size" maxlength="80" placeholder="e.g. Large" value="${esc(it.size || '')}"></div>
       </div>
       <div class="row2">
@@ -868,6 +926,7 @@ function itemForm(it, opts) {
         <button type="button" class="tog ${it.flexible ? 'on' : ''}" data-tog="flexible">Similar is fine</button>
       </div>`}
       <input type="hidden" name="image_url" value="${esc(it.image_url || '')}">
+      ${it.id && S.home && !opts.secret && !it.secret ? `<button type="button" class="btn outline block" style="margin-top:18px" data-act="gotitem" data-id="${it.id}">🎁 I got this</button>` : ''}
       ${it.id ? `<button type="button" class="textbtn remove" data-act="removeitem" data-id="${it.id}">Remove from list</button>` : ''}`,
     foot: `<button type="button" class="btn ghost" data-act="close">Cancel</button>
            <button type="submit" class="btn primary wide">${it.id ? 'Save' : 'Add to list'}</button>`,
@@ -885,7 +944,27 @@ function itemForm(it, opts) {
 
   f.onsubmit = async e => {
     e.preventDefault();
-    if (!f.title.value.trim()) { toast('Give it a name first.', true); f.title.focus(); return; }
+    const missing = [], price = f.price.value.replace(/[$,\s]/g, '');
+    if (!f.title.value.trim()) missing.push([f.title, 'What it is', 'Type a short name, like "Cozy robe".']);
+    else if (badName(f.title.value, f.url.value)) missing.push([f.title, 'A real name', `"${esc(f.title.value.trim().slice(0, 40))}" is just the store or a link. Type what the item is.`]);
+    if (needPrice && !price) missing.push([f.price, 'The price', 'A close guess is fine.']);
+    else if (price && !(Number(price) > 0)) missing.push([f.price, 'The price', 'Just a number, like 25.']);
+    f.querySelectorAll('.miss').forEach(x => x.classList.remove('miss'));
+    if (missing.length) {
+      missing.forEach(([el]) => { el.classList.add('miss'); el.addEventListener('input', () => el.classList.remove('miss'), { once: true }); });
+      const pop = popOver({ title: '✋ Almost there!', body: `<p style="margin:0 0 10px">Please fill in:</p><ul class="need">${missing.map(m => `<li>${m[1]}<small>${m[2]}</small></li>`).join('')}</ul>`,
+        foot: '<button type="button" class="btn primary" data-over-close>OK, I\'ll add it</button>' });
+      pop.querySelector('[data-over-close]').onclick = () => { missing[0][0].focus(); missing[0][0].scrollIntoView({ block: 'center' }); };
+      return;
+    }
+    if (!it.id && !f.size.value.trim() && !f.dataset.sized && WEARABLE.test(f.title.value)) {
+      f.dataset.sized = '1';
+      const pop = popOver({ title: '📏 What size?', body: '<p style="margin:0">Adding a size helps people get the right one the first time.</p>',
+        foot: '<button type="button" class="btn ghost" data-over-close id="nosize">Skip</button><button type="button" class="btn primary wide" data-over-close id="addsize">Add a size</button>' });
+      pop.querySelector('#addsize').onclick = () => { f.size.focus(); f.size.scrollIntoView({ block: 'center' }); };
+      pop.querySelector('#nosize').onclick = () => setTimeout(() => f.requestSubmit(), 20);
+      return;
+    }
     const btn = f.querySelector('[type=submit]');
     btn.disabled = true;
     const payload = {
@@ -904,10 +983,53 @@ function itemForm(it, opts) {
   };
 }
 
+const WEARABLE = /\b(t-?shirts?|shirts?|tee|hoodies?|sweatshirts?|sweatpants|sweaters?|jackets?|coats?|jeans|pants|shorts|dress|skirts?|leggings|pajamas|pjs|shoes|boots|sneakers|sandals|slippers|socks|robe|belt|gloves|polo|vest|jersey|cleats)\b/i;
+/* ----- item names: never accept a store name or a link as the name ----- */
+function badName(name, url) {
+  const n = String(name || '').trim().toLowerCase();
+  if (!n) return true;
+  if (/^https?:|^www\./.test(n) || /^[a-z0-9-]+(\.[a-z0-9-]+)*\.(com|net|org|co|shop|store|us|io|ca|uk)(\/\S*)?$/.test(n)) return true;
+  const squash = x => x.replace(/&/g, 'and').replace(/[^a-z0-9]/g, '');
+  const h = (host(url) || '').toLowerCase().replace(/^www\./, '').split('.');
+  if (h.length > 1 && [h[0], h[h.length - 2]].some(x => x && squash(n) === squash(x))) return true;
+  return /^(amazon|walmart|target|etsy|ebay|best buy|home depot|lowe'?s|kohl'?s|macy'?s|costco|nordstrom|old navy)$/.test(n)
+    || /^(home|homepage|shop|store|product|product page|item|untitled|just a moment.*|robot or human.*|access denied.*|page not found.*|sorry.*)$/.test(n);
+}
+// Many store links have the name in them: /Traeger-Drip-Tray-Liners/dp/B0..  ->  Traeger Drip Tray Liners
+function nameFromLink(u) {
+  try {
+    let best = [];
+    for (const seg of new URL(u).pathname.split('/')) {
+      const w = decodeURIComponent(seg).replace(/\.(html?|aspx?|php)$/i, '').split(/[-_+ ]+/).filter(Boolean);
+      while (w.length && /\d/.test(w[w.length - 1]) && w[w.length - 1].length > 4) w.pop();      // product codes
+      if (w.filter(x => /^[a-z']{2,}$/i.test(x)).length >= 2 && w.length > best.length) best = w;
+    }
+    const name = best.join(' ');
+    return name === name.toLowerCase() ? name.replace(/(^|\s)[a-z]/g, c => c.toUpperCase()) : name;
+  } catch { return ''; }
+}
 let lookupSeq = 0;
+function fillFrom(d, u, f, el) {
+  const filled = [];
+  const name = d.title && !badName(d.title, u) ? d.title : nameFromLink(u);
+  if (!f.title.value.trim() && name && !badName(name, u)) { f.title.value = name.slice(0, 200); filled.push('name'); }
+  if (d.price && !f.price.value.trim()) { f.price.value = d.price; filled.push('price'); }
+  if (d.image && !f.image_url.value.trim()) { f.image_url.value = d.image; filled.push('picture'); }
+  const still = [f.title.value.trim() ? '' : 'the name', f.price.value.trim() ? '' : 'the price'].filter(Boolean).join(' and ');
+  el.textContent = (filled.length ? `✓ Filled in the ${filled.join(', ')}. ` : '') + (still ? `Please type in ${still} below.` : 'Check it looks right.');
+  el.classList.toggle('hit', !still);
+  f.querySelectorAll('.miss').forEach(x => x.value.trim() && x.classList.remove('miss'));
+}
 async function linkLookup(raw, f, el) {
   let u = (raw || '').trim();
   if (!u) return;
+  // "Share" in a store's app often copies the name and the link together
+  const shared = u.match(/^([\s\S]*?)(https?:\/\/\S+)/i);
+  if (shared && shared[1].trim()) {
+    u = shared[2]; f.url.value = u;
+    const words = shared[1].replace(/^(check (this|it) out|take a look at this|i found this|look at this)[^:!]*[:!]?/i, '').replace(/["“”]/g, '').trim();
+    if (words.length > 3 && !badName(words, u) && !f.title.value.trim()) f.title.value = words.slice(0, 200);
+  }
   if (!/^https?:\/\//i.test(u) && /^[^\s/:]+\.[^\s]+/.test(u)) u = 'https://' + u;
   if (!safeUrl(u) || !PREVIEW_FUNCTION) return;
   const seq = ++lookupSeq;
@@ -919,14 +1041,8 @@ async function linkLookup(raw, f, el) {
     });
     if (seq !== lookupSeq) return;
     if (!r.ok) throw 0;
-    const d = await r.json();
-    const filled = [];
-    if (d.title && !f.title.value.trim()) { f.title.value = d.title.slice(0, 200); filled.push('name'); }
-    if (d.price && !f.price.value.trim()) { f.price.value = d.price; filled.push('price'); }
-    if (d.image && !f.image_url.value.trim()) { f.image_url.value = d.image; filled.push('picture'); }
-    el.textContent = filled.length ? `✓ Filled in the ${filled.join(', ')}. Check it looks right.` : 'Couldn\'t read that store. Just type it in below.';
-    el.classList.toggle('hit', filled.length > 0);
-  } catch { if (seq === lookupSeq) el.textContent = ''; }
+    fillFrom(await r.json(), u, f, el);
+  } catch { if (seq === lookupSeq) fillFrom({}, u, f, el); }
 }
 
 /* ----- detail view (Shop and My Shopping) ----- */
@@ -953,6 +1069,12 @@ function detailSheet({ it, ownerName, mine, others, open, removed, changed, clai
   if (mine) body += `<p class="who ${mine.status === 'bought' ? 'bought' : 'mine'}">${mine.status === 'bought' ? '✅ Bought' : "🎁 You're getting this"}${mine.qty > 1 ? ` (×${mine.qty})` : ''}${mine.label ? ' · ' + mine.label : ''}</p>`;
   (others || []).forEach(c => body += `<p class="who taken">${c.status === 'bought' ? '✅ Bought by' : '🎁 Getting it:'} ${esc(c.name)}${c.qty > 1 ? ` (×${c.qty})` : ''}</p>`);
 
+  if (S.home && !it.secret && !removed) {
+    body += qaBox(it.id);
+    body += `<button type="button" class="btn outline block" id="askbtn" style="margin-bottom:8px">🤫 Ask ${esc(first(ownerName))} a secret question</button>`;
+  }
+  if (mine?.status === 'bought' && S.home && claimId) body += `<button type="button" class="btn outline block" data-act="give" data-claim="${claimId}">💛 I gave this</button>`;
+
   let foot = '';
   if (mine && canAct !== false) {
     if (changed && !removed) foot += `<button class="btn ghost" data-act="claimact" data-claim="${claimId}" data-do="ack">OK, got it</button>`;
@@ -966,6 +1088,10 @@ function detailSheet({ it, ownerName, mine, others, open, removed, changed, clai
   if (!foot) foot = `<button class="btn ghost" data-act="close">Close</button>`;
   const sheet = openSheet({ title: 'Details', body, foot });
   // Going to the store? Remind them what to pick first.
+  const ask = sheet.querySelector('#askbtn');
+  if (ask) ask.onclick = () => askSheet(it, ownerName);
+  const back = () => askAfterStore({ it, mine, open, claimId });
+  sheet.querySelector('a.linkout')?.addEventListener('click', back);
   const go = sheet.querySelector('[data-act="golink"]');
   if (go) go.onclick = e => {
     e.stopPropagation();
@@ -974,7 +1100,7 @@ function detailSheet({ it, ownerName, mine, others, open, removed, changed, clai
       body: wantsBox(it, ownerName),
       foot: `<button type="button" class="btn ghost" data-over-close>Back</button>
              <a class="btn primary wide" data-over-close href="${esc(url)}" target="_blank" rel="noopener noreferrer">Continue to store ↗</a>`,
-    });
+    }).querySelector('a').addEventListener('click', back);
   };
 }
 
@@ -995,21 +1121,13 @@ function openShoppingDetail(claimId) {
 /* ----- sizes card ----- */
 function cardForm(p) {
   const card = p.card || {};
-  const EMOJIS = ['🎄','⭐','🦌','🔔','☃️','🍪','🦄','🚀','🎅','🧦','❄️','🌻','⛳','🏈','🏀','⚽','🎣','🎸','📚','🐶','🐱','🦖','☕','🎮'];
   const s = openSheet({
     form: true,
     title: p.id === S.me.id ? 'My sizes & favorites' : `${esc(p.name)}'s sizes`,
     body: `<p class="sub" style="margin:0">Fill in whatever helps. Skip the rest.</p>
       <div class="row2">${CARD_FIELDS.slice(0, 6).map(([k, l]) => `<div><label class="f">${l}</label><input class="in" name="${k}" maxlength="120" value="${esc(card[k] || '')}"></div>`).join('')}</div>
-      ${CARD_FIELDS.slice(6).map(([k, l]) => `<label class="f">${l}</label><input class="in" name="${k}" maxlength="200" value="${esc(card[k] || '')}">`).join('')}
-      <label class="f">Your picture</label>
-      <div class="emojis">${EMOJIS.map(e => `<button type="button" data-emoji="${e}" class="${e === p.emoji ? 'on' : ''}">${e}</button>`).join('')}</div>`,
+      ${CARD_FIELDS.slice(6).map(([k, l]) => `<label class="f">${l}</label><input class="in" name="${k}" maxlength="200" value="${esc(card[k] || '')}">`).join('')}`,
     foot: `<button type="button" class="btn ghost" data-act="close">Cancel</button><button type="submit" class="btn primary wide">Save</button>`,
-  });
-  let emoji = p.emoji;
-  s.querySelectorAll('[data-emoji]').forEach(b => b.onclick = () => {
-    emoji = b.dataset.emoji;
-    s.querySelectorAll('[data-emoji]').forEach(x => x.classList.toggle('on', x === b));
   });
   const f = s.querySelector('#sheetform');
   f.onsubmit = async e => {
@@ -1017,7 +1135,7 @@ function cardForm(p) {
     const c = {};
     CARD_FIELDS.forEach(([k]) => { const v = f[k].value.trim(); if (v) c[k] = v; });
     try {
-      await attempt(() => rpc('wl_save_profile', { p_person: p.id, p_card: c, p_emoji: emoji }), 'Saved ✓');
+      await attempt(() => rpc('wl_save_profile', { p_person: p.id, p_card: c, p_emoji: null }), 'Saved ✓');
       closeSheet(); await refresh();
     } catch {}
   };
@@ -1055,6 +1173,7 @@ function linkSheet() {
         <button type="button" class="btn primary" id="lcopy">Copy my link</button>
         ${navigator.share ? `<button type="button" class="btn outline" id="lshare">Email or text it to myself</button>`
                           : `<a class="btn outline" id="lmail" href="${esc(mail)}">Email it to myself</a>`}
+        <button type="button" class="btn outline" data-act="icon">${esc(S.me.emoji)} Change my icon</button>
       </div>
       <p class="sub" style="margin:14px 0 0">🔒 Keep it to yourself. Anyone with this link can use Dibs as you.</p>`,
     foot: `<button type="button" class="btn ghost" data-act="close">Done</button>`,
@@ -1070,6 +1189,606 @@ function linkSheet() {
     try { await navigator.share({ title: 'My Dibs link', text: 'My private Dibs link (just for me):', url }); }
     catch (e) { if (e && e.name !== 'AbortError') location.href = mail; }
   };
+}
+
+/* ================================================================
+   YEAR-ROUND: countdown, birthdays, received gifts, thank-yous, reminders
+   (If the database update isn't installed, S.home stays empty and all of this hides.)
+   ================================================================ */
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const editable = id => S.home?.editable?.find(e => e.id === id);
+const inDays = d => d <= 0 ? 'today!' : d === 1 ? 'tomorrow' : `in ${d} days`;
+const niceDay = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('en-US', { weekday: 'short', month: 'long', day: 'numeric' }); };
+const nextUp = () => S.home?.coming?.[0];
+const whatFor = c => c.mine ? 'Your birthday' : c.label;
+const snoozed = k => Number(lsGet('dibs.snooze.' + k) || 0) > Date.now();
+const snooze = (k, days) => lsSet('dibs.snooze.' + k, String(Date.now() + days * 864e5));
+const isMeId = id => id === S.me.id;
+const nameOf = id => person(id)?.name || '';
+
+function infoRow(act, ico, title, sub, id = '', cls = '') {
+  return `<button class="inforow ${cls}" data-act="${act}" data-id="${id}"><div class="thumb">${ico}</div>
+    <div class="rt"><div class="r1">${title}</div><div class="r2">${sub}</div></div><span class="chev">›</span></button>`;
+}
+function nextRow() {
+  const c = nextUp();
+  if (!c) return '';
+  return infoRow('coming', c.emoji, `${esc(whatFor(c))} ${c.days === 0 ? 'is ' : ''}${inDays(c.days)}`, 'See everything coming up', '', 'gold');
+}
+function wrapRow(pid) {
+  const w = editable(pid)?.wrapup;
+  if (!w) return '';
+  return infoRow('wrapup', '🎁', `What did ${isMeId(pid) ? 'you' : esc(nameOf(pid))} get?`, 'Clear gifts off the list and say thank you', pid, 'gold');
+}
+function yearRows(pid) {                 // bottom of My List
+  const e = editable(pid);
+  if (!e) return '';
+  const mine = isMeId(pid);
+  const extra = [e.mom ? "Mother's Day" : '', e.dad ? "Father's Day" : ''].filter(Boolean).join(' · ');
+  return infoRow('birthday', '🎂', e.month ? `Birthday: ${MONTHS[e.month - 1]} ${e.day}` : mine ? 'Add your birthday' : `Add ${esc(nameOf(pid))}'s birthday`,
+      extra || (e.month ? 'Tap to change' : 'So everyone gets a reminder'), pid)
+    + infoRow('received', '🎁', mine ? 'Gifts I got' : `Gifts ${esc(nameOf(pid))} got`, e.received ? `${e.received} so far. Say thank you here.` : 'Nothing here yet', pid)
+    + infoRow('wrapup', '🧹', mine ? 'Clean up my list' : 'Clean up this list', 'Clear out gifts received and things not wanted anymore', pid)
+    + infoRow('icon', esc(person(pid)?.emoji || S.me.emoji), mine ? 'Change my icon' : `Change ${esc(nameOf(pid))}'s icon`, 'Lots of new ones to pick from', pid)
+    + (mine ? remindRow() : '');
+}
+function remindRow() {
+  if (!S.home) return '';
+  return infoRow('reminders', '🔔', 'Reminders on this phone', S.pushOn ? 'On ✓' : 'Off. Tap to turn on.');
+}
+function shoppingRows() {                // bottom of My Shopping
+  if (!S.home) return '';
+  return `<div class="section-label">More</div>` + infoRow('gave', '💛', 'Gifts I gave & messages', S.home.thanks ? `${S.home.thanks} message${S.home.thanks === 1 ? '' : 's'} for you` : 'And messages from the family')
+    + (S.me.guest ? remindRow() : '');
+}
+
+/* ----- everything coming up ----- */
+function comingSheet() {
+  const list = S.home?.coming || [];
+  openSheet({
+    title: 'Coming up',
+    body: list.length ? `<div class="list">${list.map(c => {
+      const one = c.people?.length === 1 && !c.mine ? c.people[0] : '';
+      return `<div class="row" ${one ? `data-act="goperson" data-id="${one}" role="button" tabindex="0"` : 'style="cursor:default"'}>
+        <div class="thumb">${c.emoji}</div><div class="rt"><div class="r1">${esc(whatFor(c))}</div><div class="r2">${niceDay(c.day)}</div></div>
+        <span class="pill ${c.days <= 14 ? 'mine' : 'taken'}">${c.days <= 1 ? (c.days ? 'Tomorrow' : 'Today!') : c.days + ' days'}</span></div>`;
+    }).join('')}</div>
+    ${S.me.guest ? '' : '<p class="sub" style="margin:12px 4px 0">Someone missing? They can add their birthday at the bottom of My List.</p>'}` : empty('📅', 'Nothing yet', 'Add birthdays at the bottom of My List.'),
+    foot: `<button class="btn ghost" data-act="close">Close</button>`,
+  });
+}
+
+/* ----- birthday ----- */
+function birthdayForm(pid) {
+  const e = editable(pid);
+  if (!e) return;
+  const mine = isMeId(pid), who = mine ? 'your' : esc(nameOf(pid)) + "'s";
+  const s = openSheet({
+    form: true, title: mine ? '🎂 Your birthday' : `🎂 ${esc(nameOf(pid))}'s birthday`,
+    body: `<p class="sub" style="margin:0">Everyone gets a reminder two weeks before, so there's time to shop. No year needed.</p>
+      <div class="row2"><div><label class="f">Month</label><select class="in" name="m"><option value="">Pick one</option>${MONTHS.map((m, i) => `<option value="${i + 1}" ${e.month === i + 1 ? 'selected' : ''}>${m}</option>`).join('')}</select></div>
+      <div><label class="f">Day</label><select class="in" name="d"><option value="">Pick one</option>${Array.from({ length: 31 }, (_, i) => `<option ${e.day === i + 1 ? 'selected' : ''}>${i + 1}</option>`).join('')}</select></div></div>
+      <label class="f">Remind everyone about ${who} list on these days too?</label>
+      <div class="togs" style="margin-top:4px"><button type="button" class="tog ${e.mom ? 'on' : ''}" data-tog="mom">💐 Mother's Day</button><button type="button" class="tog ${e.dad ? 'on' : ''}" data-tog="dad">👔 Father's Day</button></div>`,
+    foot: `<button type="button" class="btn ghost" data-act="close">Cancel</button><button type="submit" class="btn primary wide">Save</button>`,
+  });
+  const t = { mom: e.mom, dad: e.dad }, f = s.querySelector('#sheetform');
+  f.querySelectorAll('[data-tog]').forEach(b => b.onclick = () => { t[b.dataset.tog] = !t[b.dataset.tog]; b.classList.toggle('on', t[b.dataset.tog]); });
+  f.onsubmit = async ev => {
+    ev.preventDefault();
+    const btn = f.querySelector('[type=submit]'); btn.disabled = true;
+    try {
+      await attempt(() => rpc('wl_set_dates', { p_person: pid, p_month: f.m.value ? +f.m.value : null, p_day: f.d.value ? +f.d.value : null, p_mom: t.mom, p_dad: t.dad }), 'Saved ✓');
+      closeSheet(); await refresh();
+    } catch { btn.disabled = false; }
+  };
+}
+
+/* ----- what did you get? ----- */
+async function wrapupSheet(pid) {
+  const mine = isMeId(pid), w = editable(pid)?.wrapup;
+  let L;
+  try { L = await attempt(() => rpc('wl_list', { p_owner: pid })); } catch { return; }
+  const items = L.items.filter(i => !i.secret && !i.removed).sort(byStar);
+  if (!items.length) { toast('The list is already clear ✓'); return receivedSheet(pid); }
+  const pick = new Map(items.map(i => [i.id, 'keep']));
+  const s = openSheet({
+    title: w ? `What did ${mine ? 'you' : esc(nameOf(pid))} get?` : `Clean up ${mine ? 'my' : 'the'} list`,
+    body: `<p class="sub" style="margin:0 0 10px">Tap one for each. Anything you skip stays on the list.</p>
+      <div class="list">${items.map(i => `<div class="row col"><div style="display:flex;gap:12px;align-items:center">${thumb(i)}<div class="rt"><div class="r1">${esc(i.title)}</div></div></div>
+        <div class="tri pick" data-for="${i.id}"><button type="button" data-v="got">Got it</button><button type="button" data-v="keep" class="on">Still want</button><button type="button" data-v="drop">Remove</button></div></div>`).join('')}</div>`,
+    foot: `<button class="btn ghost" data-act="close">Later</button><button class="btn primary wide" id="wrapgo">Done</button>`,
+  });
+  const go = s.querySelector('#wrapgo');
+  s.querySelectorAll('[data-for] button').forEach(b => b.onclick = () => {
+    const box = b.parentNode;
+    pick.set(box.dataset.for, b.dataset.v);
+    box.querySelectorAll('button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+  });
+  go.onclick = async () => {
+    const of = v => [...pick].filter(([, x]) => x === v).map(([id]) => id), got = of('got'), drop = of('drop');
+    if (drop.length && !confirm(`Remove ${drop.length === 1 ? 'that item' : `those ${drop.length} items`} from the list?`)) return;
+    go.disabled = true;
+    try {
+      await attempt(async () => {
+        for (const id of got) await rpc('wl_got', { p_item: id, p_got: true });
+        for (const id of drop) await rpc('wl_remove_item', { p_item: id });
+        if (w) await rpc('wl_wrapup_done', { p_person: pid, p_occasion: w.key });
+      });
+      closeSheet(); await refresh();
+      if (got.length) receivedSheet(pid, true); else toast('List is all set ✓');
+    } catch { go.disabled = false; }
+  };
+}
+
+/* ----- gifts received, and thank-yous ----- */
+async function receivedSheet(pid, fresh) {
+  const mine = isMeId(pid);
+  let H;
+  try { H = await attempt(() => rpc('wl_history', { p_person: pid })); } catch { return; }
+  S.received = { pid, items: H.received };
+  const s = openSheet({
+    title: fresh ? '💛 Say thank you' : mine ? '🎁 Gifts I got' : `🎁 Gifts ${esc(nameOf(pid))} got`,
+    body: (fresh ? `<p class="sub" style="margin:0 0 10px">Send a quick note. It pops up in their Dibs.</p>` : '')
+      + (H.received.length ? `<div class="list">${H.received.map(i => `<div class="row" style="cursor:default">${thumb(i)}
+        <div class="rt"><div class="r1">${esc(i.title)}</div><div class="r2">${i.thanked.length ? 'Thanked ' + esc(i.thanked.join(' & ')) + ' ✓' : esc(i.for || '')}</div>
+        ${fresh ? '' : `<button type="button" class="textbtn mini" data-act="ungot" data-id="${i.id}">Put back on the list</button>`}</div>
+        <button type="button" class="${i.thanked.length ? 'gotbtn quiet' : 'gotbtn'}" data-act="thank" data-id="${i.id}">${i.thanked.length ? 'Again' : 'Say thanks'}</button></div>`).join('')}</div>`
+        : empty('🎁', 'Nothing here yet', 'When a gift arrives, tap it on the list, then "I got this".'))
+      + `<button type="button" class="morebtn" data-act="thank" data-id="">Say thanks for something else</button>`,
+    foot: `<button class="btn ${fresh ? 'primary' : 'ghost'}" data-act="close">${fresh ? 'Done' : 'Close'}</button>`,
+  });
+  s.dataset.fresh = fresh ? '1' : '';
+}
+function thankSheet(pid, item, back) {
+  const e = editable(pid);
+  if (!e) return;
+  const mine = isMeId(pid), to = new Set();
+  const QUICK = ['Thank you so much!', 'I love it!', "It's perfect!"];
+  const s = openSheet({
+    title: '💛 Say thank you',
+    body: `${item ? `<p class="d-title" style="font-size:18px">${esc(item.title)}</p>` : ''}
+      <label class="f" style="margin-top:4px">Who gave it to ${mine ? 'you' : esc(nameOf(pid))}?</label>
+      <div class="togs" style="margin-top:4px">${e.givers.map(g => `<button type="button" class="tog" data-to="${g.id}">${esc(g.emoji)} ${esc(g.name)}</button>`).join('')}</div>
+      <label class="f" for="tnote">Write your own message</label>
+      <textarea class="in" id="tnote" maxlength="500" rows="4" placeholder="${item ? 'Tell them why you love it' : 'Say it in your own words'}"></textarea>
+      <div class="sub" style="font-size:14px;margin:10px 0 6px">Need a start? Tap one, then add to it.</div>
+      <div class="togs" style="margin:0">${QUICK.map(q => `<button type="button" class="tog" data-quick="${esc(q)}">${esc(q)}</button>`).join('')}</div>`,
+    foot: `<button type="button" class="btn ghost" id="tback">Back</button><button type="button" class="btn primary wide" id="tsend">Send thanks</button>`,
+  });
+  const note = s.querySelector('#tnote'), send = s.querySelector('#tsend');
+  s.querySelectorAll('[data-to]').forEach(b => b.onclick = () => { const id = b.dataset.to; to.has(id) ? to.delete(id) : to.add(id); b.classList.toggle('on', to.has(id)); });
+  s.querySelectorAll('[data-quick]').forEach(b => b.onclick = () => { note.value = (note.value.trim() ? note.value.trim() + ' ' : '') + b.dataset.quick; note.focus(); });
+  s.querySelector('#tback').onclick = () => back ? back() : closeSheet();
+  send.onclick = async () => {
+    if (!to.size) return toast('Tap who gave it to you first.', true);
+    send.disabled = true;
+    try {
+      await attempt(() => rpc('wl_thank', { p_from: pid, p_item: item?.id || null, p_to: [...to], p_note: note.value }), S.home?.quiet ? 'Sent 💛 Their phone will buzz in the morning.' : 'Thank-you sent 💛');
+      flushPush();
+      back ? await back() : closeSheet();
+      refresh(true);
+    } catch { send.disabled = false; }
+  };
+}
+
+/* ----- gifts given ----- */
+async function gaveSheet() {
+  let H;
+  try { H = await attempt(() => rpc('wl_history', { p_person: S.me.id })); } catch { return; }
+  openSheet({
+    title: '💛 Gifts & messages',
+    body: (H.thanks.length ? `<div class="section-label" style="margin-top:4px">Messages for you</div>${H.thanks.map(t => `<div class="thx"><strong>${esc(t.emoji)} ${esc(t.from)}</strong>${t.kind === 'birthday' ? ' · 🎂' : ''}${t.title ? ` · ${esc(t.title)}` : ''}${t.note ? `<div>“${esc(t.note)}”</div>` : '<div>Thank you!</div>'}</div>`).join('')}` : '')
+      + (H.gave.length ? `<div class="section-label">Given</div><div class="list">${H.gave.map(g => `<div class="row" style="cursor:default">${thumb(g)}
+        <div class="rt"><div class="r1">${esc(g.title)}${g.qty > 1 ? ` ×${g.qty}` : ''}</div><div class="r2">For ${esc(g.to)}${g.got ? ' · They got it ✓' : ''}</div>
+        ${g.given && !g.got ? `<button type="button" class="textbtn mini" data-act="ungive" data-claim="${g.claim_id}">Not given yet</button>` : ''}</div></div>`).join('')}</div>` : '')
+      || empty('💛', 'Nothing here yet', 'Gifts you give show up here, along with any thank-yous.'),
+    foot: `<button class="btn ghost" data-act="close">Close</button>`,
+  });
+}
+
+/* ----- questions nobody has to sign ----- */
+const questionsFor = itemId => (S.home?.questions || []).filter(x => x.item_id === itemId);
+const toAnswer = pid => (S.home?.questions || []).filter(x => x.to_answer && x.owner_id === pid);
+function qaBox(itemId) {
+  return questionsFor(itemId).map(x => `<div class="qa"><div class="q">${x.mine ? 'You asked' : 'Someone asked'}: ${esc(x.q)}</div><div class="a">${x.a ? esc(x.a) : '<span style="font-weight:500">No answer yet</span>'}</div></div>`).join('');
+}
+function questionRows(pid) {
+  return toAnswer(pid).map(x => infoRow('answer', '🙋', `Someone asked about ${esc(x.title)}`, `“${esc(x.q)}”`, x.id, 'gold')).join('');
+}
+function askSheet(it, ownerName) {
+  const who = esc(first(ownerName)), QUICK = ['What size?', 'What color?', 'Which one exactly?', 'Is a different brand OK?'];
+  const s = openSheet({
+    title: '🤫 Ask in secret',
+    body: `<p class="d-title" style="font-size:18px">${esc(it.title)}</p>
+      <p class="sub" style="margin:0 0 8px">${who} will see the question, but <strong>not who asked</strong>. The answer shows here for everyone shopping.</p>
+      <textarea class="in" id="qtext" maxlength="300" rows="3" placeholder="What do you want to know?"></textarea>
+      <div class="togs" style="margin-top:10px">${QUICK.map(x => `<button type="button" class="tog" data-quick="${x}">${x}</button>`).join('')}</div>`,
+    foot: `<button type="button" class="btn ghost" data-act="close">Cancel</button><button type="button" class="btn primary wide" id="qsend">Ask</button>`,
+  });
+  const box = s.querySelector('#qtext'), send = s.querySelector('#qsend');
+  s.querySelectorAll('[data-quick]').forEach(b => b.onclick = () => { box.value = b.dataset.quick; });
+  send.onclick = async () => {
+    if (!box.value.trim()) return toast('Type your question first.', true);
+    send.disabled = true;
+    try { await attempt(() => rpc('wl_ask', { p_item: it.id, p_text: box.value }), "Asked 🤫 We'll tell you when there's an answer."); closeSheet(); flushPush(); refresh(true); }
+    catch { send.disabled = false; }
+  };
+}
+function answerSheet(id) {
+  const x = (S.home?.questions || []).find(q => q.id === id);
+  if (!x) return toast('That one is already taken care of ✓');
+  const s = openSheet({
+    title: '🙋 Someone asked',
+    body: `<p class="d-title" style="font-size:18px">${esc(x.title)}</p><div class="qa"><div class="a">“${esc(x.q)}”</div></div>
+      <label class="f" for="atext">Your answer</label><textarea class="in" id="atext" maxlength="300" rows="3" placeholder="Everyone shopping will see this">${esc(x.a || '')}</textarea>`,
+    foot: `<button type="button" class="btn ghost" data-act="close">Later</button><button type="button" class="btn primary wide" id="asend">Send answer</button>`,
+  });
+  const box = s.querySelector('#atext'), send = s.querySelector('#asend');
+  send.onclick = async () => {
+    if (!box.value.trim()) return toast('Type your answer first.', true);
+    send.disabled = true;
+    try { await attempt(() => rpc('wl_answer', { p_question: id, p_text: box.value }), 'Answered ✓'); closeSheet(); flushPush(); refresh(true); }
+    catch { send.disabled = false; }
+  };
+}
+
+/* ----- birthdays ----- */
+function bdayAgo(pid) {                  // 0 = today, up to 3 days ago; otherwise null
+  const b = S.home?.birthdays?.[pid];
+  if (!b) return null;
+  const [y, m, d] = S.home.today.split('-').map(Number), [bm, bd] = b.split('-').map(Number);
+  for (const yr of [y, y - 1]) {
+    const leap = new Date(yr, 1, 29).getMonth() === 1;
+    const n = Math.round((Date.UTC(y, m - 1, d) - Date.UTC(yr, bm - 1, bm === 2 && bd === 29 && !leap ? 28 : bd)) / 864e5);
+    if (n >= 0 && n <= 3) return n;
+  }
+  return null;
+}
+function confetti() {
+  const box = document.createElement('div'); box.className = 'confetti'; box.setAttribute('aria-hidden', 'true');
+  const colors = ['#F2B632', '#FF7A50', '#7FD8C3', '#F7A8C4', '#5B8DEF', '#FFFFFF'];
+  box.innerHTML = Array.from({ length: 110 }, (_, i) => `<i style="left:${Math.random() * 100}%;background:${colors[i % 6]};--dx:${Math.random() * 120 - 60}px;--r:${Math.random() * 1400 - 700}deg;animation-duration:${2.6 + Math.random() * 2.6}s;animation-delay:${Math.random() * 1.4}s"></i>`).join('');
+  document.body.appendChild(box);
+  setTimeout(() => box.remove(), 7000);
+}
+function wishSheet(pid) {
+  const p = person(pid);
+  if (!p || isMeId(pid) || bdayAgo(pid) === null) return;
+  const late = bdayAgo(pid) > 0;
+  const s = openSheet({
+    title: `🎂 For ${esc(p.name)}`,
+    body: `<label class="f" style="margin-top:0" for="wtext">Write your own message</label>
+      <textarea class="in" id="wtext" maxlength="500" rows="4" placeholder="Say happy birthday in your own words"></textarea>
+      <div class="sub" style="font-size:14px;margin:10px 0 6px">Need a start? Tap one, then add to it.</div>
+      <div class="togs" style="margin:0">${[late ? 'Happy belated birthday!' : 'Happy birthday!', 'Hope your day is great!', 'We love you!'].map(x => `<button type="button" class="tog" data-quick="${x}">${x}</button>`).join('')}</div>`,
+    foot: `<button type="button" class="btn ghost" data-act="close">Cancel</button><button type="button" class="btn primary wide" id="wsend">Send</button>`,
+  });
+  const box = s.querySelector('#wtext'), send = s.querySelector('#wsend');
+  s.querySelectorAll('[data-quick]').forEach(b => b.onclick = () => { box.value = (box.value.trim() ? box.value.trim() + ' ' : '') + b.dataset.quick; box.focus(); });
+  send.onclick = async () => {
+    if (!box.value.trim()) return toast('Type a message first.', true);
+    send.disabled = true;
+    try { await attempt(() => rpc('wl_wish', { p_to: pid, p_note: box.value }), 'Sent 🎂'); lsSet(bdayFlag(pid), '1'); closeSheet(); flushPush(); }
+    catch { send.disabled = false; }
+  };
+}
+const bdayFlag = pid => `dibs.bday.${pid}.${S.home.today.slice(0, 4)}.by.${S.me.id}`;
+
+/* ----- did you buy these? ----- */
+function buyCheckSheet(ids) {
+  const rows = (S.shopping?.rows || []).filter(r => r.mine && r.status === 'claimed' && !r.removed && (!ids?.length || ids.includes(r.recipient.id)));
+  if (!rows.length) { S.tab = 'shopping'; render(); return toast('Everything is marked bought ✓'); }
+  checkSheet(rows.map(r => ({ ...r, ask: 'bought' })));
+}
+function forgotten() {                   // claims that look forgotten, minus any they already answered lately
+  const ask = new Map((S.home?.check || []).map(c => [c.claim_id, c.ask]));
+  return (S.shopping?.rows || []).filter(r => r.mine && ask.has(r.claim_id) && !snoozed('claim.' + r.claim_id)).map(r => ({ ...r, ask: ask.get(r.claim_id) }))
+    .sort((x, y) => (y.ask === 'given') - (x.ask === 'given'));
+}
+function checkSheet(rows) {
+  const given = rows.every(r => r.ask === 'given'), bought = rows.every(r => r.ask === 'bought'), these = rows.length === 1 ? 'this' : 'these';
+  const s = openSheet({
+    title: given ? `Did you give ${these}?` : bought ? `Did you buy ${these}?` : "Let's catch up",
+    body: `<p class="sub" style="margin:0 0 10px">Changed your mind on one? Put it back so someone else can get it.</p>
+      ${rows.length > 2 && (given || bought) ? `<button type="button" class="btn outline block" id="allofem" style="margin-bottom:12px">✓ I ${given ? 'gave' : 'bought'} all ${rows.length} of these</button>` : ''}
+      <div class="list">${rows.map(r => `<div class="row col" data-row="${r.claim_id}" data-ask="${r.ask}"><div class="rt"><div class="r1">${esc(r.item.title)}</div><div class="r2">For ${esc(r.recipient.name)}${r.item.size ? ' · Size ' + esc(r.item.size) : ''}${r.item.color ? ' · ' + esc(r.item.color) : ''}</div></div>
+        <div class="tri"><button data-buy="yes">${r.ask === 'given' ? 'Gave it' : 'Bought it'}</button><button data-buy="later">Not yet</button><button data-buy="release">Put it back</button></div></div>`).join('')}</div>`,
+    foot: `<button class="btn primary" data-act="close">Done</button>`,
+  });
+  const answer = async (row, what) => {
+    const id = row.dataset.row, gave = row.dataset.ask === 'given';
+    if (what === 'yes') await rpc(...(gave ? ['wl_give', { p_claim: id, p_given: true }] : ['wl_claim_action', { p_claim: id, p_action: 'bought' }]));
+    else if (what === 'release') await rpc('wl_claim_action', { p_claim: id, p_action: 'release' });
+    else snooze('claim.' + id, gave ? 21 : 10);
+    row.querySelector('.tri').innerHTML = `<span class="pill ${what === 'yes' ? 'bought' : 'taken'}">${{ yes: gave ? 'Given 💛' : 'Bought ✓', later: gave ? 'Still to give' : 'Still to buy', release: 'Put back' }[what]}</span>`;
+    row.dataset.done = '1';
+  };
+  s.querySelectorAll('[data-buy]').forEach(b => b.onclick = async () => {
+    if (b.dataset.buy === 'release' && !confirm('Put this back so someone else can get it?')) return;
+    try { await attempt(() => answer(b.closest('[data-row]'), b.dataset.buy)); } catch { return; }
+    refresh(true);
+  });
+  const all = s.querySelector('#allofem');
+  if (all) all.onclick = async () => {
+    all.disabled = true; all.textContent = 'Saving…';
+    try { await attempt(async () => { for (const row of s.querySelectorAll('[data-row]:not([data-done])')) await answer(row, 'yes'); }, 'All caught up ✓'); all.remove(); }
+    catch { all.disabled = false; all.textContent = 'Try again'; }
+    refresh(true);
+  };
+}
+
+/* ----- where a reminder takes you ----- */
+async function goTo(go) {
+  if (!go || typeof go !== 'object') return;
+  closeSheet();
+  if (go.tab === 'mine' && !S.me.guest) { S.tab = 'mine'; S.listFor = editable(go.person) ? go.person : S.me.id; S.list = null; }
+  if (go.tab === 'shop') { S.tab = 'shop'; S.shopPerson = person(go.person) && !isMeId(go.person) ? go.person : null; S.shopList = null; }
+  if (go.tab === 'shopping') { S.tab = 'shopping'; S.shopScope = 'me'; }
+  render(); window.scrollTo(0, 0);
+  await refresh(true);
+  if (go.wish) wishSheet(go.wish);
+  else if (go.question) answerSheet(go.question);
+  else if (go.item && S.shopList?.items.some(i => i.id === go.item)) openShopDetail(go.item);
+  else if (go.wrapup && editable(go.person)) wrapupSheet(go.person);
+  else if (go.buycheck) buyCheckSheet(go.buycheck);
+  else if (go.history) gaveSheet();
+}
+
+/* ----- popups: never more than one each time Dibs is opened ----- */
+let promptedAt = 0;
+function runPrompts() {
+  const H = S.home;
+  if (!H || tourStep >= 0 || document.querySelector('.scrim, .tour') || Date.now() - promptedAt < 30 * 60000) return;
+  const pop = (o, wire) => { promptedAt = Date.now(); const s = popOver(o); wire?.(s); };
+  const seen = ns => rpc('wl_seen', { p_ids: ns.map(n => n.id) }).catch(() => {});
+
+  // birthdays come first
+  if (bdayAgo(S.me.id) === 0 && !lsGet(bdayFlag(S.me.id))) {
+    const w = H.notices.filter(n => n.kind === 'wish');
+    lsSet(bdayFlag(S.me.id), '1');
+    confetti();
+    return pop({ title: `🎉 Happy birthday, ${esc(first(S.me.name))}!`,
+      body: w.length ? w.map(n => `<div class="thx"><strong>${esc(n.title.replace('🎂 ', ''))}</strong><div style="white-space:pre-line">${esc(n.body)}</div></div>`).join('') : '<p style="margin:0">Hope it\'s a great one. Messages from the family will show up here today.</p>',
+      foot: '<button class="btn primary" data-over-close>Thanks!</button>' }, () => w.length && seen(w));
+  }
+  const cake = S.people.find(p => !isMeId(p.id) && bdayAgo(p.id) === 0 && !lsGet(bdayFlag(p.id)));
+  if (cake) {
+    lsSet(bdayFlag(cake.id), '1');
+    return pop({ title: `🎂 It's ${esc(cake.name)}'s birthday!`, body: '<p style="margin:0">Send a quick message? It pops up in Dibs with everyone else\'s.</p>',
+      foot: '<button class="btn ghost" data-over-close>Not now</button><button class="btn primary wide" data-over-close id="pgo">Send a message</button>' },
+      s => { s.querySelector('#pgo').onclick = () => setTimeout(() => wishSheet(cake.id), 20); });
+  }
+
+  const thanks = H.notices.filter(n => n.kind === 'thanks' || n.kind === 'wish');
+  if (thanks.length) return pop({
+    title: thanks.length > 1 ? `💛 ${thanks.length} messages for you!` : esc(thanks[0].title),
+    body: thanks.map(n => `<div class="thx">${thanks.length > 1 ? `<strong>${esc(n.title.replace(/^(💛|🎂) /u, ''))}</strong>` : ''}<div style="white-space:pre-line">${esc(n.body || 'Thank you!')}</div></div>`).join(''),
+    foot: `<button class="btn primary" data-over-close>Close</button>`,
+  }, () => seen(thanks));
+
+  const talk = H.notices.filter(n => n.kind === 'question' || n.kind === 'answer');
+  if (talk.length) return pop({
+    title: esc(talk[0].title), body: `<p style="margin:0;white-space:pre-line">${esc(talk[0].body)}</p>`,
+    foot: `<button class="btn ghost" data-over-close>${talk[0].kind === 'question' ? 'Later' : 'OK'}</button><button class="btn primary wide" data-over-close id="pgo">${talk[0].kind === 'question' ? 'Answer' : 'See the item'}</button>`,
+  }, s => { seen([talk[0]]); s.querySelector('#pgo').onclick = () => setTimeout(() => goTo(talk[0].go), 20); });
+
+  const wrap = H.editable.find(e => e.wrapup && !snoozed('wrap.' + e.id) && (isMeId(e.id) || !person(e.id)?.has_link));
+  if (wrap) return pop({
+    title: `🎁 What did ${isMeId(wrap.id) ? 'you' : esc(nameOf(wrap.id))} get?`,
+    body: `<p style="margin:0">Let's clean up ${isMeId(wrap.id) ? 'your' : 'the'} list so nobody buys something twice. You can send thank-yous too.</p>`,
+    foot: `<button class="btn ghost" data-over-close>Not now</button><button class="btn primary wide" data-over-close id="pgo">Let's do it</button>`,
+  }, s => { snooze('wrap.' + wrap.id, 1); s.querySelector('#pgo').onclick = () => setTimeout(() => wrapupSheet(wrap.id), 20); });
+
+  const rem = H.notices.filter(n => ['prep', 'shop', 'buycheck'].includes(n.kind));
+  if (rem.length) return pop({
+    title: rem.length > 1 ? '📅 Coming up' : esc(rem[0].title),
+    body: rem.length > 1 ? `<div class="list">${rem.map((n, i) => `<div class="row" data-n="${i}" data-over-close role="button" tabindex="0"><div class="rt"><div class="r1">${esc(n.title)}</div><div class="r2">${esc(n.body)}</div></div><span class="chev">›</span></div>`).join('')}</div>`
+      : `<p style="margin:0">${esc(rem[0].body)}</p>`,
+    foot: rem.length > 1 ? `<button class="btn ghost" data-over-close>Close</button>`
+      : `<button class="btn ghost" data-over-close>OK</button><button class="btn primary wide" data-n="0" data-over-close>${{ prep: 'Check the list', shop: 'Take a look', buycheck: 'Go through them' }[rem[0].kind] || 'Open'}</button>`,
+  }, s => { seen(rem); s.querySelectorAll('[data-n]').forEach(b => b.onclick = () => setTimeout(() => goTo(rem[+b.dataset.n].go), 20)); });
+
+  const old = forgotten();
+  if (old.length && !snoozed('check')) {
+    const g = old.filter(r => r.ask === 'given').length, n = g || old.length;
+    return pop({
+      title: g ? `💛 Did you give ${n === 1 ? 'this' : 'these'}?` : `🛍️ Did you buy ${n === 1 ? 'this' : 'these'}?`,
+      body: `<p style="margin:0">${n} gift${n === 1 ? '' : 's'} you claimed ${n === 1 ? "isn't" : "aren't"} marked ${g ? 'given' : 'bought'} yet. It only takes a second, and it keeps the lists right for everyone.</p>`,
+      foot: `<button class="btn ghost" data-over-close>Not now</button><button class="btn primary wide" data-over-close id="pgo">Go through ${n === 1 ? 'it' : 'them'}</button>`,
+    }, s => { snooze('check', 3); s.querySelector('#pgo').onclick = () => setTimeout(() => checkSheet(g ? old.filter(r => r.ask === 'given') : old), 20); });
+  }
+
+  const bday = H.editable.find(e => !e.month && !snoozed('bday.' + e.id) && (isMeId(e.id) || !person(e.id)?.has_link));
+  if (bday) return pop({
+    title: isMeId(bday.id) ? '🎂 When\'s your birthday?' : `🎂 When's ${esc(nameOf(bday.id))}'s birthday?`,
+    body: `<p style="margin:0">Dibs works all year now. Add ${isMeId(bday.id) ? 'your' : 'the'} birthday and everyone gets a reminder in time to shop.</p>`,
+    foot: `<button class="btn ghost" data-over-close>Not now</button><button class="btn primary wide" data-over-close id="pgo">Add it</button>`,
+  }, s => { snooze('bday.' + bday.id, 4); s.querySelector('#pgo').onclick = () => setTimeout(() => birthdayForm(bday.id), 20); });
+
+  if (!lsGet('dibs.icons.' + S.me.id)) return pop({
+    title: '✨ Pick a new icon',
+    body: `<p style="margin:0">There are lots more to choose from, for any time of year. Yours is ${esc(S.me.emoji)} right now.</p>`,
+    foot: `<button class="btn ghost" data-over-close>Keep mine</button><button class="btn primary wide" data-over-close id="pgo">Show me</button>`,
+  }, s => { lsSet('dibs.icons.' + S.me.id, '1'); s.querySelector('#pgo').onclick = () => setTimeout(() => iconSheet(S.me.id), 20); });
+
+  if (pushReady() && !S.pushOn && Notification.permission === 'default' && !snoozed('push')) return pop({
+    title: '🔔 Want reminders?',
+    body: `<p style="margin:0">Dibs can let you know when a birthday is coming up, or when someone says thank you. It's only a few a month at most.</p>`,
+    foot: `<button class="btn ghost" data-over-close>Not now</button><button class="btn primary wide" data-over-close id="pgo">Turn on</button>`,
+  }, s => { snooze('push', 14); s.querySelector('#pgo').onclick = () => { enablePush(); }; });
+}
+
+/* ----- pick an icon ----- */
+const ICONS = [
+  ['Animals', '🐶 🐕 🐩 🐱 🐈 🐴 🦄 🐮 🐷 🐔 🐥 🦆 🦉 🦅 🦜 🦩 🦚 🐧 🐸 🐢 🦎 🐍 🦖 🦕 🐳 🐬 🦈 🐙 🦀 🐠 🦋 🐝 🐞 🦊 🐻 🐼 🐨 🐯 🦁 🐵 🦥 🦦 🦔 🐿️ 🐰 🐺 🦌 🦬 🐘 🦒 🦓'],
+  ['Sports & games', '⛳ 🏌️ 🏌️‍♀️ 🏈 🏀 ⚽ ⚾ 🥎 🎾 🏐 🏒 🥊 🎳 🏓 🏸 🥋 🤸‍♀️ 🏊 🚴 🏃 🏋️ 🤠 🎣 🏹 🛹 🛼 ⛷️ 🏂 ⛸️ 🏆 🥇 🎯 🎮 🕹️ 🎲 ♟️ 🧩 🃏'],
+  ['Outdoors & travel', '✈️ 🛩️ 🚁 🚀 🛸 ⛵ 🚤 🛶 🚗 🏎️ 🛻 🏍️ 🚜 🚂 🚒 🏕️ ⛺ 🏔️ 🏖️ 🏝️ 🌋 🗺️ 🧭 🌎 🔥 🌊 🌈 ☀️ 🌙 ⭐ 🌟 ⚡ 🌪️ ❄️'],
+  ['Flowers & plants', '🌻 🌹 🌷 🌸 🌺 🌼 💐 🪻 🌵 🌴 🌳 🍀 🍁 🍄 🌿'],
+  ['Food & drink', '☕ 🍵 🧋 🥤 🍷 🍺 🍔 🍟 🍕 🌮 🌭 🥩 🍗 🥓 🍣 🍜 🥐 🥨 🥞 🧇 🍩 🍪 🎂 🧁 🥧 🍦 🍫 🍭 🍿 🍓 🍒 🍉 🍍 🍌 🍑 🍋 🥑 🌶️ 🌽'],
+  ['Music, art & hobbies', '🎸 🎹 🥁 🎷 🎺 🎻 🎤 🎧 🎨 🖍️ 🎭 🎬 📷 📚 ✏️ 🧵 🧶 🪡 💄 💅 👗 👠 👑 💎 🕶️ 🎩 🧢 👟 🔧 🔨 🧰 💻 📱 🔭 🔬 🧪 🪴 🛠️'],
+  ['Faces & fun', '😀 😎 🤓 🥳 😂 😍 🤩 😜 😇 🤗 🤖 👽 👻 🤡 🦸 🦸‍♀️ 🥷 🧙 🧚 🧜‍♀️ 🧞 🏴‍☠️ 💪 ✌️ 🤘 👍 🙌 ❤️ 🧡 💛 💚 💙 💜 🩷 🖤 🎁 🎈 🎉 🎀 🔔 💯 ✨'],
+  ['Holidays', '🎄 🎅 ⛄ ☃️ 🎃 🦃 🐣 🇺🇸 🎆 🧨 💝'],
+].map(([n, l]) => [n, l.split(' ')]);
+function iconSheet(pid) {
+  const mine = isMeId(pid), now = mine ? S.me.emoji : person(pid)?.emoji;
+  const s = openSheet({
+    title: mine ? 'Pick your icon' : `Pick ${esc(nameOf(pid))}'s icon`,
+    body: `<div class="iconnow"><span class="big">${esc(now)}</span><div style="flex:1"><label class="f" style="margin-top:0" for="anyicon">Or type any emoji</label><input class="in" id="anyicon" maxlength="20" placeholder="Use your emoji keyboard"></div></div>
+      ${ICONS.map(([n, l]) => `<div class="iconcat">${n}</div><div class="icongrid">${l.map(e => `<button type="button" data-icon="${e}" class="${e === now ? 'on' : ''}">${e}</button>`).join('')}</div>`).join('')}`,
+    foot: `<button type="button" class="btn ghost" data-act="close">Cancel</button><button type="button" class="btn primary wide" id="iconsave">Save</button>`,
+  });
+  let pick = now;
+  const choose = e => { pick = e; s.querySelector('.big').textContent = e; s.querySelectorAll('[data-icon]').forEach(x => x.classList.toggle('on', x.dataset.icon === e)); };
+  s.querySelectorAll('[data-icon]').forEach(b => b.onclick = () => choose(b.dataset.icon));
+  s.querySelector('#anyicon').oninput = ev => {
+    const m = ev.target.value.match(/\p{Regional_Indicator}{2}|\p{Extended_Pictographic}[\u{1F3FB}-\u{1F3FF}\uFE0F]*(?:\u200D\p{Extended_Pictographic}[\u{1F3FB}-\u{1F3FF}\uFE0F]*)*/gu);
+    if (m) choose(m[m.length - 1]);
+  };
+  s.querySelector('#iconsave').onclick = async ev => {
+    ev.target.disabled = true;
+    try {
+      const L = await rpc('wl_list', { p_owner: pid });          // keep their sizes exactly as they are
+      await attempt(() => rpc('wl_save_profile', { p_person: pid, p_card: L.person.card || {}, p_emoji: pick }), 'Saved ✓');
+      closeSheet(); await refresh();
+    } catch (e) { ev.target.disabled = false; }
+  };
+}
+
+/* ----- the bell in the top bar ----- */
+function bellTap() {
+  if (!S.pushOn) return enablePush();
+  popOver({ title: '🔔 Reminders are on', body: '<p style="margin:0">This phone gets a heads-up before birthdays and holidays, and when someone says thank you. Never between 9 at night and 9 in the morning.</p>',
+    foot: '<button class="btn ghost" data-over-close id="belloff">Turn off</button><button class="btn primary wide" data-over-close>Keep them on</button>' })
+    .querySelector('#belloff').onclick = () => setTimeout(disablePush, 20);
+}
+
+/* ----- first time opening the new version: point at the bell, then clean up the list ----- */
+const newKey = () => 'dibs.new.2027.' + S.me.id;
+function welcomeBack() {
+  if (!S.home || lsGet(newKey())) return false;
+  const finish = () => { lsSet(newKey(), '1'); document.querySelectorAll('.tour').forEach(t => t.remove()); };
+  const next = () => { promptedAt = 0; if (!document.querySelector('.scrim')) runPrompts(); };
+  if (S.pushOn || !S.home.push?.key || !document.querySelector('.bellbtn') || (!pushReady() && !homeScreenStep())) {
+    if (S.pushOn) finish();
+    return false;
+  }
+  const ready = pushReady();
+  window.scrollTo(0, 0);
+  const t = document.createElement('div');
+  t.className = 'tour';
+  t.innerHTML = `<div class="tour-ring"></div>
+    <svg class="tour-arrow up big" viewBox="0 0 48 64" aria-hidden="true"><path d="M24 4v46M8 36l16 18 16-18" fill="none" stroke="#FFD25E" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="tour-bubble" role="dialog" aria-live="polite">
+      <div class="tour-title">🔔 New! Turn on reminders</div>
+      <div class="tour-text">Dibs works all year now. Tap the bell and it will tell you when a birthday or holiday is coming up.${ready ? '<br><br>When your phone asks, tap <strong>Allow</strong>.' : '<br><br>Dibs needs to be on your Home Screen first. We\'ll show you how.'}</div>
+      <div class="tour-btns" style="margin-top:16px"><button class="btn ghost" data-w="skip">Not now</button><button class="btn primary wide" data-w="on">${ready ? 'Turn on' : 'Show me how'}</button></div>
+    </div>`;
+  document.body.appendChild(t);
+  const place = () => {
+    const el = document.querySelector('.bellbtn'); if (!el) return;
+    const r = el.getBoundingClientRect(), vw = innerWidth, w = Math.min(360, vw - 32), cx = r.left + r.width / 2;
+    Object.assign(t.querySelector('.tour-ring').style, { display: 'block', left: r.left - 7 + 'px', top: r.top - 7 + 'px', width: r.width + 14 + 'px', height: r.height + 14 + 'px', borderRadius: '50%' });
+    Object.assign(t.querySelector('.tour-arrow').style, { display: 'block', left: cx - 34 + 'px', top: r.bottom + 14 + 'px' });
+    Object.assign(t.querySelector('.tour-bubble').style, { width: w + 'px', left: Math.min(Math.max(cx - w / 2, 16), vw - w - 16) + 'px', top: r.bottom + 122 + 'px' });
+  };
+  place(); addEventListener('resize', place);
+  t.addEventListener('click', async e => {
+    const r = document.querySelector('.bellbtn')?.getBoundingClientRect();
+    const onBell = r && e.clientX > r.left - 10 && e.clientX < r.right + 10 && e.clientY > r.top - 10 && e.clientY < r.bottom + 10;
+    const what = e.target.closest('[data-w]')?.dataset.w || (onBell ? 'on' : '');
+    if (!what) return;
+    removeEventListener('resize', place);
+    if (what === 'on') { const p = enablePush(); finish(); await p; } else finish();
+    setTimeout(next, what === 'on' ? 1200 : 50);
+  });
+  return true;
+}
+
+/* ----- phone notifications ----- */
+const REMIND_FUNCTION = 'remind';
+const pushReady = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window && deviceKind() !== 'ios-safari' && deviceKind() !== 'ios-other';
+const keyBytes = k => Uint8Array.from(atob((k + '='.repeat((4 - k.length % 4) % 4)).replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+async function flushPush() {            // send anything waiting right now
+  try {
+    const r = await fetch(`${SUPABASE_URL}/functions/v1/${REMIND_FUNCTION}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key: S.key }) });
+    return r.ok ? await r.json() : null;
+  } catch { return null; }
+}
+async function initPush() {
+  if (!('serviceWorker' in navigator)) return;
+  try {
+    await navigator.serviceWorker.register('sw.js');
+    const reg = await navigator.serviceWorker.ready;
+    reg.active?.postMessage({ url: myLink() });
+    navigator.serviceWorker.addEventListener('message', e => { if (e.data?.go) goTo(e.data.go); });
+    const sub = await reg.pushManager?.getSubscription();
+    S.pushOn = !!sub && Notification.permission === 'granted';
+    if (S.pushOn && S.home) await savePush(sub);
+    if (S.pushOn) render();
+  } catch {}
+}
+async function savePush(sub) {
+  const j = sub.toJSON();
+  await rpc('wl_push_on', { p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth });
+}
+async function enablePush() {
+  if (!pushReady()) {
+    const step = homeScreenStep();
+    if (!step) return toast("This device can't show Dibs reminders.", true);
+    return openSheet({ title: 'First, one quick step', body: `<p style="margin:0 0 10px">Reminders work once Dibs is on your Home Screen. Then open it from there and tap this again.</p>${step.text}`, foot: `<button class="btn ghost" data-act="close">Close</button>` });
+  }
+  try {
+    const p = await Notification.requestPermission();   // must come first, straight from the tap
+    if (p !== 'granted') return toast('Reminders are off. You can allow them in your phone\'s Settings, under Notifications.', true);
+    const key = S.home?.push?.key || (await flushPush())?.public;
+    if (!key) throw 0;
+    const reg = await navigator.serviceWorker.ready;
+    const sub = await reg.pushManager.getSubscription() || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes(key) });
+    await savePush(sub);
+    S.pushOn = true; render(); toast('Reminders are on ✓');
+    flushPush();
+  } catch { toast('Reminders couldn\'t be turned on. Try again in a minute.', true); }
+}
+async function disablePush() {
+  if (!confirm('Turn off reminders on this phone?')) return;
+  try {
+    const sub = await (await navigator.serviceWorker.ready).pushManager.getSubscription();
+    if (sub) { await rpc('wl_push_off', { p_endpoint: sub.endpoint }); await sub.unsubscribe(); }
+    S.pushOn = false; render(); toast('Reminders are off');
+  } catch (e) { toast('That didn\'t work. Try again.', true); }
+}
+async function yearAct(act, b) {         // taps on any of the buttons above
+  const id = b.dataset.id;
+  switch (act) {
+    case 'coming': return comingSheet();
+    case 'answer': return answerSheet(id);
+    case 'wish': return wishSheet(id);
+    case 'bell': return bellTap();
+    case 'icon': return iconSheet(id || S.me.id);
+    case 'goperson': return goTo({ tab: 'shop', person: id });
+    case 'birthday': return birthdayForm(id);
+    case 'wrapup': return wrapupSheet(id);
+    case 'received': return receivedSheet(id);
+    case 'gave': return gaveSheet();
+    case 'reminders': return S.pushOn ? disablePush() : enablePush();
+    case 'thank': {
+      const { pid, items } = S.received, fresh = !!b.closest('.scrim')?.dataset.fresh;
+      return thankSheet(pid, items.find(i => i.id === id), () => receivedSheet(pid, fresh));
+    }
+    case 'ungot': {
+      const pid = S.received.pid;
+      try { await attempt(() => rpc('wl_got', { p_item: id, p_got: false }), 'Back on the list ✓'); await receivedSheet(pid); refresh(true); } catch {}
+      return;
+    }
+    case 'gotitem': {
+      const it = S.list.items.find(x => x.id === id), pid = S.listFor;
+      try { await attempt(() => rpc('wl_got', { p_item: id, p_got: true }), 'Moved to gifts received 🎁'); closeSheet(); await refresh(); thankSheet(pid, it); } catch {}
+      return;
+    }
+    case 'give': try { await attempt(() => rpc('wl_give', { p_claim: b.dataset.claim, p_given: true }), 'Moved to Gifts I gave 💛'); closeSheet(); await refresh(); } catch {} return;
+    case 'ungive': try { await attempt(() => rpc('wl_give', { p_claim: b.dataset.claim, p_given: false }), 'Back in My Shopping'); await gaveSheet(); refresh(true); } catch {} return;
+  }
 }
 
 /* ----- claim ----- */
@@ -1108,8 +1827,50 @@ function startClaim(id) {
 }
 async function doClaim(id, qty) {
   closeSheet();
-  try { await attempt(() => rpc('wl_claim', { p_item: id, p_qty: qty }), "You've got it! Added to My Shopping 🎁"); } catch {}
-  await refresh();
+  let it;
+  try { it = await attempt(() => rpc('wl_claim', { p_item: id, p_qty: qty })); } catch { return refresh(); }
+  refresh();
+  const c = it?.claims?.find(x => x.mine);
+  if (c) askBought(c.id, it.title, "🎁 It's yours to get!"); else toast("You've got it! Added to My Shopping 🎁");
+}
+/* ----- small questions at the moment they matter ----- */
+function askBought(claimId, title, head) {
+  const s = popOver({
+    title: head,
+    body: `<p style="margin:0 0 6px"><strong>${esc(title)}</strong></p><p style="margin:0">Have you bought it yet?</p>`,
+    foot: `<button class="btn ghost" data-over-close id="notyet">Not yet</button><button class="btn primary wide" data-over-close id="didbuy">Yes, bought it</button>`,
+  });
+  s.querySelector('#notyet').onclick = () => toast('Saved in My Shopping. Mark it bought when you do.');
+  s.querySelector('#didbuy').onclick = async () => {
+    try { await attempt(() => rpc('wl_claim_action', { p_claim: claimId, p_action: 'bought' }), 'Bought ✓'); } catch {}
+    refresh(true);
+  };
+}
+// They tapped a store link. This is waiting for them when they come back.
+function askAfterStore({ it, mine, open, claimId }) {
+  setTimeout(() => {
+    if (mine?.status === 'claimed' && claimId && !mine.label) { closeSheet(); askBought(claimId, it.title, '🛍️ Back from the store?'); }
+    else if (!mine && open) {
+      closeSheet();
+      popOver({
+        title: '🛍️ Are you getting it?',
+        body: `<p style="margin:0 0 6px"><strong>${esc(it.title)}</strong></p><p style="margin:0">Claim it so nobody else buys it too.</p>`,
+        foot: `<button class="btn ghost" data-over-close>Just looking</button><button class="btn claim" data-over-close id="getit">I'll get it</button>`,
+      }).querySelector('#getit').onclick = () => setTimeout(() => startClaim(it.id), 20);
+    }
+  }, 500);
+}
+function askRemove(id) {
+  const it = S.list.items.find(x => x.id === id), mine = isMeId(S.listFor);
+  const s = popOver({
+    title: `Did ${mine ? 'you' : esc(nameOf(S.listFor))} get it?`,
+    body: `<p style="margin:0 0 14px"><strong>${esc(it?.title)}</strong></p><div class="stack">
+      <button class="btn primary" data-over-close id="rgot">🎁 Yes, got it</button>
+      <button class="btn outline" data-over-close id="rno">No, just take it off the list</button></div>`,
+    foot: `<button class="btn ghost" data-over-close>Cancel</button>`,
+  });
+  s.querySelector('#rgot').onclick = () => yearAct('gotitem', { dataset: { id } });
+  s.querySelector('#rno').onclick = async () => { try { await attempt(() => rpc('wl_remove_item', { p_item: id }), 'Removed'); closeSheet(); await refresh(); } catch {} };
 }
 
 /* ---------------- actions ---------------- */
@@ -1142,6 +1903,7 @@ document.addEventListener('click', async e => {
       itemForm(it, { ownerId: o.id, ownerName: o.name, secret: true }); break;
     }
     case 'removeitem':
+      if (S.home && !S.list?.items.find(x => x.id === b.dataset.id)?.secret && S.tab === 'mine') { askRemove(b.dataset.id); break; }
       if (!confirm('Remove this from the list?')) return;
       try { await attempt(() => rpc('wl_remove_item', { p_item: b.dataset.id }), 'Removed'); closeSheet(); await refresh(); } catch {}
       break;
@@ -1156,6 +1918,7 @@ document.addEventListener('click', async e => {
       try { await attempt(() => rpc('wl_claim_action', { p_claim: b.dataset.claim, p_action: what }), msg); } catch {}
       closeSheet(); await refresh(); break;
     }
+    default: yearAct(act, b); break;
     case 'close': closeSheet(); break;
     case 'tour': startTour(); break;
     case 'mylink': linkSheet(); break;

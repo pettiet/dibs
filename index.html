@@ -627,27 +627,28 @@ function viewShopPerson() {
 
   const items = L.items.slice().sort(byStar);
   const yours = items.filter(it => shopState(it).mine);
-  const open = items.filter(it => !shopState(it).mine && shopState(it).open);
+  const open = items.filter(it => shopState(it).open);     // includes ones I'm already getting, if they'd like more
   const taken = items.filter(it => !shopState(it).mine && !shopState(it).open);
 
-  const rowFor = it => {
+  const rowFor = (it, more) => {
     const { mine, open } = shopState(it);
     let right;
-    if (it.removed) right = `<span class="pill warn">Removed</span>`;
+    if (more === true && mine) right = `<button class="getbtn" data-act="claim" data-id="${it.id}">Get more</button>`;
+    else if (it.removed) right = `<span class="pill warn">Removed</span>`;
     else if (mine && mine.changed) right = `<span class="pill warn">⚠️ Changed</span>`;
-    else if (mine) right = mine.status === 'bought' ? `<span class="pill bought">Bought ✓</span>` : `<span class="pill mine">Yours</span>`;
+    else if (mine) right = mine.status === 'bought' ? `<span class="pill bought">Bought ✓${mine.qty > 1 ? ' ×' + mine.qty : ''}</span>` : `<span class="pill mine">Yours${mine.qty > 1 ? ' ×' + mine.qty : ''}</span>`;
     else if (open) right = `<button class="getbtn" data-act="claim" data-id="${it.id}">I'll get it</button>`;
     else right = `<span class="pill taken">Taken</span>`;
     return rowShell(it, 'detail', right, !open && !mine ? 'dim' : '');
   };
 
   if (!items.length) html += empty('🕯️', `${p.name} hasn't added anything yet`, '');
-  if (yours.length) html += `<div class="section-label">You're getting</div><div class="list">${yours.map(rowFor).join('')}</div>`;
-  if (open.length) html += `<div class="section-label">Still open</div><div class="list">${open.map(rowFor).join('')}</div>`;
+  if (yours.length) html += `<div class="section-label">You're getting</div><div class="list">${yours.map(it => rowFor(it)).join('')}</div>`;
+  if (open.length) html += `<div class="section-label">Still open</div><div class="list">${open.map(it => rowFor(it, true)).join('')}</div>`;
   else if (items.length && !yours.length) html += `<p class="sub" style="margin-top:16px">Everything on ${esc(p.name)}'s list is taken.</p>`;
   if (taken.length) {
     html += S.showTaken
-      ? `<div class="section-label">Already taken</div><div class="list">${taken.map(rowFor).join('')}</div>
+      ? `<div class="section-label">Already taken</div><div class="list">${taken.map(it => rowFor(it)).join('')}</div>
          <button class="morebtn" data-act="toggletaken">Hide taken items</button>`
       : `<button class="morebtn" data-act="toggletaken">Show ${taken.length} already taken ›</button>`;
   }
@@ -1924,17 +1925,19 @@ function startClaim(id) {
   const sp = specifics(it);
   if (!multi && !sp.length) return doClaim(id, 1);
   const max = it.remaining ?? 99;
+  const have = it.claims.find(c => c.mine);
+  const ask = have ? 'How many more will you get?' : 'How many will you get?';
   let q = 1;
   const howMany = !multi ? '' : `
       <p class="sub" style="text-align:center;margin-bottom:0">${
         it.remaining === null ? `${who} would be happy with any number of these.`
         : it.remaining < it.qty ? `${who} wants ${it.qty}. ${it.remaining} still needed.`
         : `${who} wants ${it.qty}. Get one, some, or all of them.`}</p>
-      ${sp.length ? `<p style="text-align:center;font-weight:800;font-size:18px;margin:10px 0 0">How many will you get?</p>` : ''}
+      ${sp.length ? `<p style="text-align:center;font-weight:800;font-size:18px;margin:10px 0 0">${ask}</p>` : ''}
       <div class="stepper"><button type="button" data-step="-1" aria-label="Fewer">−</button><span class="num" id="cq">1</span><button type="button" data-step="1" aria-label="More">＋</button></div>
       ${it.remaining === null ? '' : `<p class="sub" style="text-align:center;margin:0" id="cqleft"></p>`}`;
   const s = openSheet({
-    title: sp.length ? 'Check the details first' : 'How many will you get?',
+    title: sp.length ? 'Check the details first' : ask,
     body: `<p class="d-title" style="font-size:18px">${esc(it.title)}</p>${wantsBox(it, owner.name)}${howMany}`,
     foot: `<button class="btn ghost" data-act="close">Cancel</button><button class="btn claim wide" id="cqgo">${sp.length ? "Yes, I'll get it" : "I'll get it"}</button>`,
   });
@@ -1951,10 +1954,17 @@ function startClaim(id) {
 async function doClaim(id, qty) {
   closeSheet();
   let it;
-  try { it = await attempt(() => rpc('wl_claim', { p_item: id, p_qty: qty })); } catch { return refresh(); }
+  try {
+    it = await attempt(() => rpc('wl_claim', { p_item: id, p_qty: qty }));
+    const c = it?.claims?.find(x => x.mine);
+    // one was already bought, and now there's another to buy: put it back on the to-buy list
+    if (c?.status === 'bought') await attempt(async () => {
+      await rpc('wl_give', { p_claim: c.id, p_given: false });
+      await rpc('wl_claim_action', { p_claim: c.id, p_action: 'unbought' });
+    });
+    toast(c?.qty > qty ? `You're getting ${c.qty} now. Mark it bought when you have them all.` : "It's yours! Mark it bought in My Shopping when you buy it.");
+  } catch {}
   refresh();
-  const c = it?.claims?.find(x => x.mine);
-  if (c) askBought(c.id, it.title, "🎁 It's yours to get!"); else toast("You've got it! Added to My Shopping 🎁");
 }
 /* ----- small questions at the moment they matter ----- */
 function askBought(claimId, title, head) {

@@ -56,7 +56,7 @@ header.top .wrap { position: relative; display: flex; align-items: center; gap: 
 .brand { font-family: "Bricolage Grotesque", -apple-system, system-ui, sans-serif; font-weight: 800; font-size: 26px; line-height: 1; }
 .brand small { display: block; font: 600 13px/1.3 -apple-system, system-ui, sans-serif; opacity: .75; margin-top: 3px; }
 .helpbtn { width: 38px; height: 38px; border-radius: 50%; border: 0; background: #fff; color: var(--header); font-size: 20px; font-weight: 900; cursor: pointer; flex: 0 0 auto; }
-.me-chip { margin-left: auto; background: rgba(255,255,255,.14); border-radius: 999px; padding: 6px 12px; font-weight: 600; font-size: 15px; white-space: nowrap; }
+.me-chip { margin-left: auto; background: #3D68AD; border-radius: 999px; padding: 6px 12px; font-weight: 600; font-size: 15px; white-space: nowrap; }
 
 nav.tabs {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
@@ -275,7 +275,7 @@ ol.how li { margin-bottom: 10px; }
 .me-chip .lk { font-size: 13px; opacity: .85; margin-left: 2px; }
 .linkbox { width: 100%; margin: 12px 0; padding: 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); font-size: 14px; color: var(--ink); }
 /* year-round pieces */
-.bellbtn { position: relative; width: 38px; height: 38px; border-radius: 50%; border: 0; background: rgba(255,255,255,.16); font-size: 19px; line-height: 1; cursor: pointer; flex: 0 0 auto; margin-left: -4px; }
+.bellbtn { position: relative; width: 38px; height: 38px; border-radius: 50%; border: 0; background: #3D68AD; font-size: 19px; line-height: 1; cursor: pointer; flex: 0 0 auto; margin-left: -4px; }
 .bellbtn.off::after { content: ""; position: absolute; top: -1px; right: -1px; width: 13px; height: 13px; border-radius: 50%; background: var(--gold-line); border: 2px solid var(--header); }
 .req { color: var(--claim); font-weight: 700; font-size: 13px; }
 .in.miss { border-color: var(--claim); background: var(--claim-soft); }
@@ -310,6 +310,7 @@ button.brand { cursor: pointer; flex: 0 1 auto; }
 .qa .q { color: var(--muted); font-size: 15px; }
 .qa .a { font-weight: 700; }
 .confetti { position: fixed; inset: 0; z-index: 80; pointer-events: none; overflow: hidden; }
+.confetti i.dot { width: 11px; height: 11px; border-radius: 50%; } .confetti i.strip { width: 6px; height: 24px; border-radius: 3px; }
 .confetti i { position: absolute; top: -24px; width: 10px; height: 16px; border-radius: 2px; animation: fall linear forwards; }
 @keyframes fall { to { transform: translate(var(--dx), 108vh) rotate(var(--r)); } }
 @media (prefers-reduced-motion: reduce) { .confetti { display: none; } }
@@ -339,6 +340,43 @@ button.brand { cursor: pointer; flex: 0 1 auto; }
 .anyamt[hidden] { display: none; }
 .tog.anyamt.on { border-color: var(--brand); background: var(--brand-soft); color: var(--brand); }
 .in:disabled { opacity: .65; background: var(--surface-2); }
+.bits { position: absolute; left: 138px; right: 4px; bottom: 0; height: 70px; overflow: hidden; pointer-events: none; }
+.bits svg { position: absolute; width: 14px; height: 14px; overflow: visible; animation: wiggle 3s ease-in-out infinite alternate; }
+@keyframes wiggle { from { transform: rotate(calc(var(--r) - 22deg)) translateY(-1.5px); } to { transform: rotate(calc(var(--r) + 22deg)) translateY(1.5px); } }
+@media (prefers-reduced-motion: reduce) { .bits svg { animation: none; transform: rotate(var(--r)); } }
+.face { display: inline-block; width: 1.35em; height: 1.35em; border-radius: 50%; object-fit: cover; vertical-align: -.34em; }
+.person .em .face { width: 60px; height: 60px; vertical-align: top; }
+.me-chip .face { width: 26px; height: 26px; vertical-align: -7px; margin: -3px 0 -3px -4px; }
+h2 .face { width: 42px; height: 42px; vertical-align: -10px; margin-right: 2px; }
+.section-label .face { width: 26px; height: 26px; }
+.msg-e .face { width: 32px; height: 32px; vertical-align: middle; }
+.mk-top { position: sticky; top: -1px; z-index: 2; background: var(--surface); padding: 2px 0 10px; }
+.mk-big { width: 132px; height: 132px; margin: 0 auto; border-radius: 50%; overflow: hidden; background: var(--surface-2); display: grid; place-items: center; }
+.mk-big[hidden] { display: none; }
+.mk-big svg, .mk-big img { width: 100%; height: 100%; display: block; }
+.mk-big .big { font-size: 70px; line-height: 1; }
+.mk-modes button { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 7px 4px; }
+.mk-modes button span { font-size: 20px; line-height: 1.2; }
+.mk-parts { display: flex; gap: 6px; overflow-x: auto; margin: 0 -18px 12px; padding: 2px 18px; scrollbar-width: none; }
+.mk-parts::-webkit-scrollbar { display: none; }
+.mk-parts button { flex: 0 0 auto; min-height: 42px; padding: 8px 13px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); font-weight: 700; font-size: 15px; cursor: pointer; white-space: nowrap; }
+.mk-parts button.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+.mk-colors { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.mk-colors button { width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid rgba(24,34,58,.22); cursor: pointer; padding: 0; }
+.mk-colors button.on { box-shadow: 0 0 0 3px var(--surface), 0 0 0 6px var(--brand); }
+.mk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 8px; }
+.mk-grid button { border: 2.5px solid transparent; border-radius: 16px; background: var(--surface-2); padding: 7px 4px 5px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.mk-grid button.on { border-color: var(--brand); background: var(--brand-soft); }
+.mk-grid svg { width: 60px; height: 60px; border-radius: 50%; display: block; }
+.mk-grid small { font-size: 12px; font-weight: 700; }
+.mk-canvas { display: block; width: min(260px, 100%); aspect-ratio: 1; margin: 0 auto 12px; touch-action: none; cursor: crosshair; box-shadow: 0 0 0 2px var(--line); }
+.mk-canvas.round { border-radius: 50%; }
+.mk-tools { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 6px; }
+.mk-tools .tog { min-height: 42px; }
+.mk-tools .tog.on { border-color: var(--brand); background: var(--brand-soft); color: var(--brand); }
+#mkzoom { width: 100%; height: 34px; margin: 0 0 12px; accent-color: var(--brand); }
+.mk-file { position: relative; overflow: hidden; }
+.mk-file input { position: absolute; inset: 0; opacity: 0; font-size: 60px; cursor: pointer; }
 .stack { display: flex; flex-direction: column; gap: 10px; }
 .stack .btn { width: 100%; text-align: center; text-decoration: none; }
 .tour-btns { display: flex; gap: 10px; }
@@ -424,6 +462,7 @@ async function boot() {
   if (!lsGet('dibs.tour.' + S.me.id)) startTour();
   else if (go) { promptedAt = Date.now(); goTo(go); }
   else if (!welcomeBack()) runPrompts();
+  if (tourStep < 0 && lsGet('dibs.party') !== new Date().toDateString()) { lsSet('dibs.party', new Date().toDateString()); if (!document.querySelector('.confetti')) confetti(60); }      // once a day, just for fun
   document.addEventListener('visibilitychange', () => { if (!document.hidden && !document.querySelector('.scrim')) refresh(true).then(runPrompts); });
   setInterval(() => { if (!document.hidden && !document.querySelector('.scrim, .tour') && tourStep < 0) refresh(true); }, 60000);
 }
@@ -437,6 +476,7 @@ async function refresh(quiet) {
     await loadMe();
     const jobs = [rpc('wl_home').then(d => S.home = d, () => {}),   // quietly skipped if not installed
       rpc('wl_messages').then(d => S.messages = d, () => {}),
+      loadPics().catch(() => {}),
       rpc('wl_shopping', { p_scope: S.shopScope }).then(d => S.shopping = d)];
     if (S.tab === 'mine' && !S.me.guest) jobs.push(rpc('wl_list', { p_owner: S.listFor }).then(d => S.list = d));
     if (S.tab === 'shop' && S.shopPerson) jobs.push(rpc('wl_list', { p_owner: S.shopPerson }).then(d => S.shopList = d));
@@ -458,9 +498,9 @@ function render() {
   const tab = (id, ico, label, badge) =>
     `<button class="${S.tab === id ? 'on' : ''}" data-act="tab" data-tab="${id}"><span class="ico">${ico}</span><span>${label}</span>${badge ? `<span class="badge">${badge}</span>` : ''}</button>`;
   $app.innerHTML = `
-    <header class="top"><div class="wrap">
+    <header class="top">${partyBits()}<div class="wrap">
       <button class="brand" ${S.home ? 'data-act="coming"' : ''} aria-label="Dibs. See what's coming up">Dibs<small>${nextUp() ? `${nextUp().emoji} ${esc(nextUp().mine ? 'You' : nextUp().kind === 'birthday' ? nextUp().label.replace(/'s birthday$/, '') : nextUp().label)}: ${nextUp().days === 0 ? 'today!' : nextUp().days === 1 ? 'tomorrow' : nextUp().days + ' days'}` : esc(S.home ? 'Family wish list' : S.event?.name || 'Family wish list')}</small></button>
-      <button class="me-chip" data-act="mylink" aria-label="${esc(S.me.name)}: get my personal link">${esc(S.me.emoji)} ${esc(S.me.name)} <span class="lk">🔗</span></button>
+      <button class="me-chip" data-act="mylink" aria-label="${esc(S.me.name)}: get my personal link"><span class="who">${face(S.me.id, S.me.emoji)}</span> ${esc(S.me.name)} <span class="lk">🔗</span></button>
       ${S.home ? `<button class="bellbtn ${S.pushOn ? '' : 'off'}" data-act="bell" aria-label="Reminders are ${S.pushOn ? 'on' : 'off'}">🔔</button>` : ''}
       <button class="helpbtn" data-act="tour" aria-label="Show me how this works">?</button>
     </div></header>
@@ -551,8 +591,8 @@ function viewMine() {
   let html = '';
   if (managed.length) {
     html += `<div class="seg">
-      <button class="${isMe ? 'on' : ''}" data-act="listfor" data-id="${S.me.id}">${esc(S.me.emoji)} Mine</button>
-      ${managed.map(p => `<button class="${S.listFor === p.id ? 'on' : ''}" data-act="listfor" data-id="${p.id}">${esc(p.emoji)} ${esc(p.name)}'s</button>`).join('')}
+      <button class="${isMe ? 'on' : ''}" data-act="listfor" data-id="${S.me.id}">${face(S.me.id, S.me.emoji)} Mine</button>
+      ${managed.map(p => `<button class="${S.listFor === p.id ? 'on' : ''}" data-act="listfor" data-id="${p.id}">${face(p.id, p.emoji)} ${esc(p.name)}'s</button>`).join('')}
     </div>`;
   }
   html += `<h2>${isMe ? 'My wish list' : esc(owner.name) + "'s wish list"}</h2>
@@ -608,7 +648,7 @@ function viewShop() {
     for (const p of g.people) {
       const self = p.id === S.me.id;
       html += `<button class="person ${self ? 'self' : ''}" data-act="${self ? 'tab' : 'shopperson'}" data-tab="mine" data-id="${p.id}">
-        <div class="em">${esc(p.emoji)}</div><div class="nm">${esc(p.name)}</div>
+        <div class="em">${face(p.id, p.emoji)}</div><div class="nm">${esc(p.name)}</div>
         ${S.home?.birthdays?.[p.id] ? `<div class="ct">🎂 ${MONTHS[S.home.birthdays[p.id].split('-')[0] - 1].slice(0, 3)} ${S.home.birthdays[p.id].split('-')[1]}</div>` : ''}
         <div class="ct">${self ? "That's you" : !p.count ? 'No wishes yet' : p.open ? `${p.open} still open` : 'All taken'}</div>
       </button>`;
@@ -628,7 +668,7 @@ function shopState(it) {
 function viewShopPerson() {
   const p = person(S.shopPerson);
   let html = `<button class="textbtn back" data-act="shopback">‹ Everyone</button>
-    <h2>${esc(p?.emoji || '')} ${esc(p?.name || '')}</h2>`;
+    <h2>${face(p?.id, p?.emoji)} ${esc(p?.name || '')}</h2>`;
   if (p && bdayAgo(p.id) !== null) html += infoRow('wish', '🎂', bdayAgo(p.id) ? `${esc(p.name)} just had a birthday` : `It's ${esc(p.name)}'s birthday!`, 'Send a birthday message', p.id, 'gold');
   const L = S.shopList;
   if (!L || L.person.id !== S.shopPerson) return html + `<div class="spinner"></div>`;
@@ -699,7 +739,7 @@ function viewShopping() {
     const rc = list[0].recipient;
     const sub = list.reduce((a, r) => a + (r.item.price && !(r.removed && r.status !== 'bought') ? Number(r.item.price) * r.qty : 0), 0);
     list.sort((a, b) => (a.status === 'bought') - (b.status === 'bought'));
-    html += `<div class="section-label">${esc(rc.emoji)} For ${esc(rc.name)}<span class="sum">${sub ? money(sub) : ''}</span></div><div class="list">`;
+    html += `<div class="section-label">${face(rc.id, rc.emoji)} For ${esc(rc.name)}<span class="sum">${sub ? money(sub) : ''}</span></div><div class="list">`;
     html += list.map(r => {
       const bought = r.status === 'bought';
       const flag = r.removed ? `<span class="pill warn">Removed</span>` : r.changed ? `<span class="pill warn">⚠️ Changed</span>` : '';
@@ -818,7 +858,7 @@ function tourSteps() {
   const names = S.people.map(p => String(p.name || '').split(' ')[0]);
   const whose = names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] : (names[0] || 'the family');
   return [
-    { title: `Hi ${esc(S.me.name)}! ${esc(S.me.emoji)}`,
+    { title: `Hi ${esc(S.me.name)}! ${face(S.me.id, S.me.emoji)}`,
       text: guest
         ? `Welcome to Dibs. This is where you can see what <strong>${esc(whose)}</strong> would like, and claim the gifts you'll buy so nobody doubles up. Here's a quick tour.`
         : `Welcome to Dibs, our family wish list. Here's a quick tour. It only takes a few seconds.` },
@@ -1227,14 +1267,14 @@ function linkSheet() {
   const url = myLink();
   const mail = 'mailto:?subject=' + encodeURIComponent('My Dibs link') + '&body=' + encodeURIComponent('My private Dibs link (just for me):\n\n' + url);
   const s = openSheet({
-    title: `${esc(S.me.emoji)} ${esc(first(S.me.name))}'s link`,
+    title: `${face(S.me.id, S.me.emoji)} ${esc(first(S.me.name))}'s link`,
     body: `<p style="margin:0">This web address is <strong>yours</strong>. Open it on a computer, a tablet or another phone and you'll see your same lists.</p>
       <input class="linkbox" id="mylink" readonly value="${esc(url)}" aria-label="My personal link">
       <div class="stack">
         <button type="button" class="btn primary" id="lcopy">Copy my link</button>
         ${navigator.share ? `<button type="button" class="btn outline" id="lshare">Email or text it to myself</button>`
                           : `<a class="btn outline" id="lmail" href="${esc(mail)}">Email it to myself</a>`}
-        <button type="button" class="btn outline" data-act="icon">${esc(S.me.emoji)} Change my icon</button>
+        <button type="button" class="btn outline" data-act="icon">${face(S.me.id, S.me.emoji)} Change my icon</button>
       </div>
       <p class="sub" style="margin:14px 0 0">🔒 Keep it to yourself. Anyone with this link can use Dibs as you.</p>`,
     foot: `<button type="button" class="btn ghost" data-act="close">Done</button>`,
@@ -1290,7 +1330,7 @@ function yearRows(pid) {                 // bottom of My List
       extra || (e.month ? 'Tap to change' : 'So everyone gets a reminder'), pid)
     + infoRow('received', '🎁', mine ? 'Gifts I got' : `Gifts ${esc(nameOf(pid))} got`, e.received ? `${e.received} so far. Say thank you here.` : 'Nothing here yet', pid)
     + infoRow('wrapup', '🧹', mine ? 'Clean up my list' : 'Clean up this list', 'Clear out gifts received and things not wanted anymore', pid)
-    + infoRow('icon', esc(person(pid)?.emoji || S.me.emoji), mine ? 'Change my icon' : `Change ${esc(nameOf(pid))}'s icon`, 'Lots of new ones to pick from', pid)
+    + infoRow('icon', face(pid, person(pid)?.emoji || S.me.emoji), mine ? 'Change my icon' : `Change ${esc(nameOf(pid))}'s icon`, S.picsOn ? 'Make a face, use a photo, or draw one' : 'Lots to pick from', pid)
     + (mine ? remindRow() : '');
 }
 function remindRow() {
@@ -1410,7 +1450,7 @@ function thankSheet(pid, item, back, first_) {
     title: '💛 Say thank you',
     body: `${item ? `<p class="d-title" style="font-size:18px">${esc(item.title)}</p>` : ''}
       <label class="f" style="margin-top:4px">${first_ ? 'Send to' : `Who gave it to ${mine ? 'you' : esc(nameOf(pid))}?`}</label>
-      <div class="togs" style="margin-top:4px">${e.givers.map(g => `<button type="button" class="tog ${to.has(g.id) ? 'on' : ''}" data-to="${g.id}">${esc(g.emoji)} ${esc(g.name)}</button>`).join('')}</div>
+      <div class="togs" style="margin-top:4px">${e.givers.map(g => `<button type="button" class="tog ${to.has(g.id) ? 'on' : ''}" data-to="${g.id}">${face(g.id, g.emoji)} ${esc(g.name)}</button>`).join('')}</div>
       <label class="f" for="tnote">Write your own message</label>
       <textarea class="in" id="tnote" maxlength="500" rows="4" placeholder="${item ? 'Tell them why you love it' : 'Say it in your own words'}"></textarea>
       <div class="sub" style="font-size:14px;margin:10px 0 6px">Need a start? Tap one, then add to it.</div>
@@ -1426,7 +1466,7 @@ function thankSheet(pid, item, back, first_) {
     send.disabled = true;
     try {
       await attempt(() => rpc('wl_thank', { p_from: pid, p_item: item?.id || null, p_to: [...to], p_note: note.value }), S.home?.quiet ? 'Sent 💛 Their phone will buzz in the morning.' : 'Thank-you sent 💛');
-      flushPush();
+      confetti(50); flushPush();
       back ? await back() : closeSheet();
       refresh(true);
     } catch { send.disabled = false; }
@@ -1550,7 +1590,7 @@ function messageCard(m) {
   const forOther = !isMeId(m.to_id), who = esc(m.from), to = esc(m.to);
   const head = m.kind === 'birthday' ? `${who} says happy birthday${forOther ? ' to ' + to : ''}` : m.kind === 'answer' ? `${who} answered your question` : `${who} says thank you${forOther ? ' to ' + to : ''}`;
   return `<div class="msg ${S.fresh.has(m.id) || !m.read ? 'new' : ''}">
-    <div class="msg-h"><span class="msg-e">${esc(m.emoji)}</span><strong>${head}</strong><span class="msg-d">${S.fresh.has(m.id) || !m.read ? '<span class="newtag">New</span>' : shortDay(m.day)}</span></div>
+    <div class="msg-h"><span class="msg-e">${face(m.from_id, m.emoji)}</span><strong>${head}</strong><span class="msg-d">${S.fresh.has(m.id) || !m.read ? '<span class="newtag">New</span>' : shortDay(m.day)}</span></div>
     ${m.title ? `<div class="msg-t">${esc(m.title)}</div>` : ''}${m.question ? `<div class="msg-t">You asked: ${esc(m.question)}</div>` : ''}
     <div class="msg-b">${esc(m.note || (m.kind === 'birthday' ? 'Happy birthday!' : 'Thank you!'))}</div>
     ${m.kind === 'birthday' && editable(m.to_id) ? `<button type="button" class="textbtn mini" data-act="thankback" data-id="${m.from_id}" data-pid="${m.to_id}">Say thanks</button>` : ''}${'heart' in m && m.kind !== 'answer' ? heartBtn(m) : ''}</div>`;
@@ -1563,7 +1603,7 @@ function viewMessages() {
     ${m.title ? `<div class="msg-t">${esc(m.title)}</div>` : ''}<div class="msg-b">${esc(m.note || 'Thank you!')}</div></div>`).join('');
   html += inbox.map(messageCard).join('');
   if (!qs.length && !inbox.length && !sent.some(m => S.fresh.has('h' + m.id))) html += empty('💬', 'No messages yet', 'Thank-yous and birthday messages from the family will show up here.');
-  if (sent.length) html += `<div class="section-label">Sent</div>` + sent.map(m => `<div class="msg sent"><div class="msg-h"><span class="msg-e">${esc(m.emoji)}</span><strong>${isMeId(m.from_id) ? 'To' : esc(m.from) + ' to'} ${esc(m.to)}</strong><span class="msg-d">${shortDay(m.day)}</span></div>
+  if (sent.length) html += `<div class="section-label">Sent</div>` + sent.map(m => `<div class="msg sent"><div class="msg-h"><span class="msg-e">${face(idOf(m.to), m.emoji)}</span><strong>${isMeId(m.from_id) ? 'To' : esc(m.from) + ' to'} ${esc(m.to)}</strong><span class="msg-d">${shortDay(m.day)}</span></div>
     ${m.title ? `<div class="msg-t">${esc(m.title)}</div>` : ''}<div class="msg-b">${esc(m.note || 'Thank you!')}</div>${m.heart ? `<div class="hearted">❤️ ${esc(m.to)} loved this</div>` : ''}</div>`).join('');
   return html;
 }
@@ -1626,10 +1666,20 @@ function bdayAgo(pid) {                  // 0 = today, up to 3 days ago; otherwi
   }
   return null;
 }
-function confetti() {
+// The bits in the top bar. They stay out from behind the words, and keep wiggling in time when the page redraws.
+const BITS = [      // how far across (0 to 1), how far down, shape, color, turn
+  [.0, 9, 'strip', 0, 25], [.05, 50, 'dot', 1, 0], [.1, 24, 'star', 2, 10], [.15, 56, 'strip', 3, -40], [.19, 6, 'dot', 4, 0], [.25, 57, 'squig', 5, 12], [.31, 5, 'strip', 1, 65], [.37, 58, 'star', 0, 0],
+  [.43, 4, 'squig', 2, -10], [.49, 60, 'dot', 3, 0], [.55, 6, 'star', 4, 20], [.6, 57, 'strip', 2, 35], [.66, 4, 'dot', 0, 0], [.71, 58, 'squig', 1, 8], [.77, 5, 'strip', 5, -30], [.83, 59, 'star', 3, 0], [.89, 4, 'squig', 0, 14], [.95, 58, 'dot', 2, 0], [.985, 9, 'strip', 4, 50]];
+function partyBits() {
+  const C = ['#FFC93C', '#FF7A50', '#5EE0BE', '#FF9CC2', '#A9CCFF', '#FFFFFF'], t = performance.now() / 1000;
+  const shape = { strip: c => `<rect x="1" y="5" width="13" height="5.500" rx="1.800" fill="${c}"/>`, dot: c => `<circle cx="7.500" cy="7.500" r="4" fill="${c}"/>`,
+    star: c => `<path d="M7.500.8l2 4.400 4.800.5-3.600 3.200 1 4.700-4.200-2.400-4.200 2.400 1-4.700L.7 5.700l4.800-.5z" fill="${c}"/>`, squig: c => `<path d="M1 9q2.200-5 4.400 0t4.400 0 4.400 0" stroke="${c}" stroke-width="2.600" fill="none" stroke-linecap="round"/>` };
+  return `<div class="bits" aria-hidden="true">${BITS.map(([x, y, k, c, r], i) => `<svg viewBox="0 0 15 15" style="left:${x * 100}%;top:${y - 4}px;--r:${r}deg;animation-duration:${2.4 + i % 5 * .5}s;animation-delay:-${(t + i * .7).toFixed(2)}s">${shape[k](C[c])}</svg>`).join('')}</div>`;
+}
+function confetti(n = 110) {
   const box = document.createElement('div'); box.className = 'confetti'; box.setAttribute('aria-hidden', 'true');
   const colors = ['#F2B632', '#FF7A50', '#7FD8C3', '#F7A8C4', '#5B8DEF', '#FFFFFF'];
-  box.innerHTML = Array.from({ length: 110 }, (_, i) => `<i style="left:${Math.random() * 100}%;background:${colors[i % 6]};--dx:${Math.random() * 120 - 60}px;--r:${Math.random() * 1400 - 700}deg;animation-duration:${2.6 + Math.random() * 2.6}s;animation-delay:${Math.random() * 1.4}s"></i>`).join('');
+  box.innerHTML = Array.from({ length: n }, (_, i) => `<i class="${['', 'dot', 'strip', ''][i % 4]}" style="left:${Math.random() * 100}%;background:${colors[i % 6]};--dx:${Math.random() * 120 - 60}px;--r:${Math.random() * 1400 - 700}deg;animation-duration:${2.6 + Math.random() * 2.6}s;animation-delay:${Math.random() * 1.4}s"></i>`).join('');
   document.body.appendChild(box);
   setTimeout(() => box.remove(), 7000);
 }
@@ -1795,11 +1845,11 @@ function runPrompts() {
     foot: `<button class="btn ghost" data-over-close>Not now</button><button class="btn primary wide" data-over-close id="pgo">Add it</button>`,
   }, s => { snooze('bday.' + bday.id, 4); s.querySelector('#pgo').onclick = () => setTimeout(() => birthdayForm(bday.id), 20); });
 
-  if (!lsGet('dibs.icons.' + S.me.id)) return pop({
-    title: '✨ Pick a new icon',
-    body: `<p style="margin:0">There are lots more to choose from, for any time of year. Yours is ${esc(S.me.emoji)} right now.</p>`,
+  if (S.picsOn && !S.pics?.[S.me.id] && !lsGet('dibs.icons2.' + S.me.id)) return pop({
+    title: '✨ New! Make your own icon',
+    body: `<p style="margin:0">Build a face that looks like you, use a photo, or draw your own. Everyone in the family will see it.</p>`,
     foot: `<button class="btn ghost" data-over-close>Keep mine</button><button class="btn primary wide" data-over-close id="pgo">Show me</button>`,
-  }, s => { lsSet('dibs.icons.' + S.me.id, '1'); s.querySelector('#pgo').onclick = () => setTimeout(() => iconSheet(S.me.id), 20); });
+  }, s => { lsSet('dibs.icons2.' + S.me.id, '1'); s.querySelector('#pgo').onclick = () => setTimeout(() => iconSheet(S.me.id), 20); });
 
   if (pushReady() && !S.pushOn && Notification.permission === 'default' && !snoozed('push')) return pop({
     title: '🔔 Want reminders?',
@@ -1819,28 +1869,303 @@ const ICONS = [
   ['Faces & fun', '😀 😎 🤓 🥳 😂 😍 🤩 😜 😇 🤗 🤖 👽 👻 🤡 🦸 🦸‍♀️ 🥷 🧙 🧚 🧜‍♀️ 🧞 🏴‍☠️ 💪 ✌️ 🤘 👍 🙌 ❤️ 🧡 💛 💚 💙 💜 🩷 🖤 🎁 🎈 🎉 🎀 🔔 💯 ✨'],
   ['Holidays', '🎄 🎅 ⛄ ☃️ 🎃 🦃 🐣 🇺🇸 🎆 🧨 💝'],
 ].map(([n, l]) => [n, l.split(' ')]);
+/* ----- make-your-own face: every part is drawn here, nothing downloaded ----- */
+const SKINS = ['#FFE3CF', '#FBD0B0', '#F1BC94', '#DDA06F', '#C48250', '#A0653A', '#7B4A29', '#563219'];
+const HAIRS = ['#1F1A1C', '#40291D', '#6B4226', '#97602F', '#C08A45', '#E9C46F', '#F5E3A9', '#B5472A', '#8E939E', '#ECEDF1', '#E9609B', '#7C5CE0', '#2F9BD8', '#2FB48E'];
+const TINTS = ['#1F56B3', '#E4572E', '#F2B632', '#2A9D74', '#E8528A', '#7C5CE0', '#19212F', '#FFFFFF', '#8FB8F2', '#F6A9C5', '#8A5A34', '#B3202C'];
+const BACKS = ['#BFE0FF', '#FFD9C7', '#FFE79A', '#C9F0D9', '#FAC9DC', '#DCD0FF', '#FFFFFF', '#1D4E9E', '#FF7A50', '#2FB48E', '#F06292', '#7C5CE0', '#F2B632', '#26304A'];
+const dark = (hex, k = .78) => '#' + [1, 3, 5].map(i => Math.round(parseInt(hex.slice(i, i + 2), 16) * k).toString(16).padStart(2, '0')).join('');
+const blobs = (c, pts) => `<g fill="${c}">${pts.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g>`;
+const flip = d => d + `<g transform="translate(200 0) scale(-1 1)">${d}</g>`;
+const CAP = 'M54 94C48 52 72 36 100 36s52 16 46 58c-4-17-14-27-26-30-14-3-28-3-40 0-12 3-22 13-26 30z';
+const PART = 'M54 104C46 54 72 37 100 38c28-1 54 16 46 66-3-22-22-31-46-48-24 17-43 26-46 48z';
+const SWEEP = 'M54 98C46 52 74 33 104 34c32 1 48 24 42 64-3-14-8-23-16-30-18 5-40 2-54-9-6 12-17 20-22 39z';
+const HAIR = [      // [behind the head, in front]
+  ['None', () => '', () => ''],
+  ['Short', () => '', c => `<path fill="${c}" d="${SWEEP}"/>`],
+  ['Buzz', () => '', c => `<path fill="${c}" opacity=".85" d="M56 88C53 54 74 41 100 41s47 13 44 47c-5-15-14-22-22-24-14-3-30-3-44 0-8 2-17 9-22 24z"/>`],
+  ['Spiky', () => '', c => `<path fill="${c}" d="M54 94c-4-18-1-32 5-41l-4-14 16 4 5-17 14 11 11-17 10 16 15-11 4 17 16-5-4 16c6 10 7 25 4 41-4-17-13-26-22-29l-10 7-9-9-10 9-10-9-9 8c-9 4-18 10-22 23z"/>`],
+  ['Curly', () => '', c => blobs(c, [[60, 74, 13], [66, 56, 15], [82, 45, 15], [100, 41, 16], [118, 45, 15], [134, 56, 15], [140, 74, 13], [90, 56, 12], [110, 56, 12]])],
+  ['Afro', c => `<circle cx="100" cy="76" r="62" fill="${c}"/>`, c => `<path fill="${c}" d="M52 92C48 44 76 32 100 32s52 12 48 60c-6-16-16-24-26-27-14-4-30-4-44 0-10 3-20 11-26 27z"/>`],
+  ['Bob', c => `<path fill="${c}" d="M46 92C40 30 160 30 154 92l3 44c1 13-14 17-24 12H67c-10 5-25 1-24-12z"/>`, c => `<path fill="${c}" d="${SWEEP}"/>`],
+  ['Bangs', c => `<path fill="${c}" d="M46 92C40 28 160 28 154 92l5 78H41z"/>`, c => `<path fill="${c}" d="M53 100C46 52 72 36 100 36s54 16 47 64c-2-8-4-13-7-17-24 5-56 5-80 0-3 4-5 9-7 17z"/>`],
+  ['Long', c => `<path fill="${c}" d="M46 92C40 28 160 28 154 92l6 84H40z"/>`, c => `<path fill="${c}" d="${PART}"/>`],
+  ['Wavy', c => `<path fill="${c}" d="M46 88C42 26 158 26 154 88c0 12 10 16 7 30-2 10 8 16 5 30-3 16-16 26-30 24H64c-14 2-27-8-30-24-3-14 7-20 5-30-3-14 7-18 7-30z"/>`, c => `<path fill="${c}" d="${SWEEP}"/>`],
+  ['Long curls', c => blobs(c, [[52, 76, 18], [46, 98, 18], [43, 120, 18], [48, 142, 18], [58, 158, 16], [148, 76, 18], [154, 98, 18], [157, 120, 18], [152, 142, 18], [142, 158, 16], [100, 100, 52]]), c => blobs(c, [[60, 70, 14], [70, 54, 15], [86, 45, 15], [103, 43, 15], [120, 48, 15], [134, 60, 14], [141, 74, 11]])],
+  ['Ponytail', c => `<path fill="${c}" d="M126 44c34-14 54 18 46 56-4 20-8 34-20 40 4-14 3-30-2-44-4-12-10-22-24-30z"/>`, c => `<path fill="${c}" d="${CAP}"/><rect x="134" y="48" width="9" height="16" rx="4" transform="rotate(38 138 56)" fill="#E8528A"/>`],
+  ['Bun', c => `<circle cx="100" cy="28" r="19" fill="${c}"/>`, c => `<path fill="${c}" d="${CAP}"/><path d="M84 38q16-6 32 0" stroke="${dark(c)}" stroke-width="4" fill="none" stroke-linecap="round"/>`],
+  ['Space buns', c => flip(`<circle cx="62" cy="40" r="19" fill="${c}"/>`), c => `<path fill="${c}" d="${PART}"/>`],
+  ['Pigtails', c => flip(`<path fill="${c}" d="M56 100c-22-6-34 10-30 34 2 14 8 24 16 28 0-12 6-18 10-28 4-12 6-22 4-34z"/>`), c => `<path fill="${c}" d="${PART}"/>` + flip('<circle cx="51" cy="106" r="6" fill="#E8528A"/>')],
+  ['Mohawk', () => '', c => `<path fill="${c}" d="M84 62c-6-20-4-40 6-50 4 5 6 8 8 12 4-6 8-10 14-12 8 14 10 32 4 50-10-4-22-4-32 0z"/>`],
+  ['Thinning', () => '', c => flip(`<path fill="${c}" d="M53 106c-5-16-3-32 7-40 2 8 1 14 0 20-2 7-3 12-3 20z"/>`)],
+];
+const ink = '#2A2030';
+const EYES = [
+  ['Dots', () => flip(`<circle cx="82" cy="100" r="5.5" fill="${ink}"/><circle cx="84" cy="98" r="1.7" fill="#fff"/>`)],
+  ['Bright', () => flip(`<ellipse cx="82" cy="100" rx="9" ry="9.5" fill="#fff"/>`) + [82, 118].map(x => `<circle cx="${x}" cy="101" r="6" fill="${ink}"/><circle cx="${x + 2}" cy="98.5" r="2.1" fill="#fff"/>`).join('')],
+  ['Lashes', () => flip(`<ellipse cx="82" cy="101" rx="6.5" ry="7.5" fill="${ink}"/><circle cx="84" cy="98" r="2.2" fill="#fff"/><path d="M75 97l-6-4M76 93l-4-6M81 91l-1-6" stroke="${ink}" stroke-width="2.6" stroke-linecap="round"/>`)],
+  ['Happy', () => flip(`<path d="M74 102q8-10 16 0" stroke="${ink}" stroke-width="4" fill="none" stroke-linecap="round"/>`)],
+  ['Wink', () => `<circle cx="82" cy="100" r="5.5" fill="${ink}"/><circle cx="84" cy="98" r="1.7" fill="#fff"/><path d="M110 101q8-8 16 0" stroke="${ink}" stroke-width="4" fill="none" stroke-linecap="round"/>`],
+  ['Sleepy', () => flip(`<path d="M74 99q8 8 16 0" stroke="${ink}" stroke-width="4" fill="none" stroke-linecap="round"/>`)],
+  ['Hearts', () => flip(`<path d="M82 109c-14-9-11-19-5-19 3 0 5 3 5 4 0-1 2-4 5-4 6 0 9 10-5 19z" fill="#E33B5C"/>`)],
+  ['Stars', () => flip(`<path d="M82 89l3.4 7.3 8 .9-6 5.4 1.700 7.900-7.100-4-7.100 4 1.700-7.900-6-5.400 8-.9z" fill="#F2B632" stroke="#C98B12" stroke-width="1"/>`)],
+];
+const MOUTHS = [
+  ['Smile', () => `<path d="M86 122q14 13 28 0" stroke="#8C2F39" stroke-width="4" fill="none" stroke-linecap="round"/>`],
+  ['Grin', () => `<path d="M83 120h34c0 12-8 18-17 18s-17-6-17-18z" fill="#fff" stroke="#8C2F39" stroke-width="3" stroke-linejoin="round"/>`],
+  ['Laugh', () => `<path d="M82 119h36c0 14-8 21-18 21s-18-7-18-21z" fill="#7E1F2D"/><path d="M85 119h30v5H85z" fill="#fff"/><path d="M89 135q11-9 22 0-5 5-11 5t-11-5z" fill="#F0788A"/>`],
+  ['Smirk', () => `<path d="M88 126q14 4 24-6" stroke="#8C2F39" stroke-width="4" fill="none" stroke-linecap="round"/>`],
+  ['Lipstick', () => `<path d="M85 124c6-5 11-6 15-3 4-3 9-2 15 3-6 9-24 9-30 0z" fill="#D3264A"/><path d="M86 124q14 3 28 0" stroke="#8E1230" stroke-width="1.800" fill="none"/>`],
+  ['Tongue', () => `<path d="M86 121q14 11 28 0" stroke="#8C2F39" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M98 127h13v6c0 9-13 9-13 0z" fill="#F0788A"/>`],
+  ['Straight', () => `<path d="M88 125h24" stroke="#8C2F39" stroke-width="4" stroke-linecap="round"/>`],
+  ['Wow', () => `<ellipse cx="100" cy="127" rx="7" ry="9" fill="#7E1F2D"/>`],
+];
+const STACHE = 'M100 115c-5-4-17-2-21 7 8 1 16 1 21-3 5 4 13 4 21 3-4-9-16-11-21-7z';
+const BEARDS = [
+  ['None', () => ''],
+  ['Stubble', c => `<path d="M58 108c2 32 18 43 42 43s40-11 42-43c-6 6-14 8-20 5-12-5-32-5-44 0-6 3-14 1-20-5z" fill="${c}" opacity=".28"/>`],
+  ['Mustache', c => `<path d="${STACHE}" fill="${c}"/>`],
+  ['Handlebar', c => `<path d="M100 115c-6-5-16-2-20 4-4 5-10 5-12-1-1 10 9 14 17 10 6-2 11-5 15-9 4 4 9 7 15 9 8 4 18 0 17-10-2 6-8 6-12 1-4-6-14-9-20-4z" fill="${c}"/>`],
+  ['Goatee', c => `<path d="${STACHE}" fill="${c}"/><path d="M84 134c4 5 28 5 32 0 1 12-6 20-16 20s-17-8-16-20z" fill="${c}"/>`],
+  ['Full', (c, s) => `<path d="M55 98c0 40 16 60 45 60s45-20 45-60c-4 12-12 18-20 17-14-5-36-5-50 0-8 1-16-5-20-17z" fill="${c}"/><ellipse cx="100" cy="127" rx="19" ry="10" fill="${s}"/>`],
+];
+const specs = (shape, fill, line = ink) => flip(shape.replace('/>', ` fill="${fill}" stroke="${line}" stroke-width="3.600"/>`)) + `<path d="M95 98q5-4 10 0" stroke="${line}" stroke-width="3.600" fill="none"/>` + flip(`<path d="M67 97l-12-2" stroke="${line}" stroke-width="3.600"/>`);
+const GLASSES = [
+  ['None', () => ''],
+  ['Round', () => specs('<circle cx="81" cy="101" r="14"/>', 'rgba(255,255,255,.22)')],
+  ['Square', () => specs('<rect x="66" y="90" width="29" height="22" rx="5"/>', 'rgba(255,255,255,.22)')],
+  ['Gold', () => specs('<circle cx="81" cy="101" r="14"/>', 'rgba(255,255,255,.22)', '#B9862B')],
+  ['Cat eye', () => specs('<path d="M64 88c10 2 22 2 30 4 2 12-4 20-14 20s-15-10-16-24z"/>', 'rgba(255,255,255,.25)', '#B3204E')],
+  ['Shades', () => specs('<rect x="65" y="90" width="30" height="21" rx="7"/>', '#1B1D28') + flip('<path d="M71 95l8 0" stroke="#fff" opacity=".5" stroke-width="3" stroke-linecap="round"/>')],
+  ['Aviators', () => specs('<path d="M65 91c10-3 22-3 30 1 1 14-5 22-15 22s-16-10-15-23z"/>', '#3E5A48', '#C9A24A')],
+  ['Hearts', () => specs('<path d="M81 115c-21-13-17-27-8-27 4 0 7 3 8 6 1-3 4-6 8-6 9 0 13 14-8 27z"/>', '#F0527C', '#B3204E')],
+];
+const HATS = [      // the third value means it covers the top of the hair
+  ['None', () => ''],
+  ['Ball cap', c => `<path d="M52 74C50 40 74 26 100 26s50 14 48 48z" fill="${c}"/><path d="M50 74h92c18 0 32 4 36 12-20 0-46-3-78-3-24 0-42 1-50-1z" fill="${dark(c)}"/><circle cx="100" cy="27" r="4" fill="${dark(c)}"/><path d="M100 28v46" stroke="${dark(c)}" stroke-width="1.600" opacity=".6"/>`, 1],
+  ['Visor', c => `<path d="M52 78c0-8 2-14 5-19 26-7 60-7 86 0 3 5 5 11 5 19z" fill="${c}"/><path d="M50 76h92c18 0 32 4 36 12-20 0-46-3-78-3-24 0-42 1-50-1z" fill="${dark(c)}"/>`],
+  ['Beanie', c => `<circle cx="100" cy="20" r="11" fill="${dark(c, .88)}"/><path d="M50 72C48 40 72 24 100 24s52 16 50 48z" fill="${c}"/><rect x="46" y="62" width="108" height="19" rx="9" fill="${dark(c)}"/>`, 1],
+  ['Cowboy', c => `<path d="M58 66c2-32 10-46 22-46 8 0 12 5 20 5s12-5 20-5c12 0 20 14 22 46z" fill="${c}"/><path d="M57 58h86l1 10H56z" fill="${dark(c, .55)}"/><path d="M14 62c22 8 52 6 86 6s64 2 86-6c-6 20-40 24-86 24S20 82 14 62z" fill="${dark(c, .88)}"/>`, 1],
+  ['Crown', () => `<path d="M60 66l-6-40 24 18 22-28 22 28 24-18-6 40z" fill="#F6C544" stroke="#C98B12" stroke-width="2.500" stroke-linejoin="round"/><circle cx="100" cy="54" r="5" fill="#E33B5C"/><circle cx="78" cy="56" r="4" fill="#2F9BD8"/><circle cx="122" cy="56" r="4" fill="#2FB48E"/>`],
+  ['Party', c => `<path d="M72 60L100 4l28 56c-16 7-40 7-56 0z" fill="${c}"/><g fill="#FFD25E"><circle cx="93" cy="40" r="4"/><circle cx="108" cy="50" r="4"/><circle cx="102" cy="26" r="3.500"/><circle cx="84" cy="55" r="3.500"/></g><circle cx="100" cy="6" r="7" fill="#FF7A50"/>`],
+  ['Santa', () => `<path d="M52 66C54 30 84 16 112 20c30 4 46 26 50 56-10-14-20-20-28-18z" fill="#D2232F"/><circle cx="163" cy="80" r="11" fill="#fff"/><rect x="45" y="58" width="110" height="20" rx="10" fill="#fff"/>`, 1],
+  ['Bow', c => `<g transform="translate(132 48) rotate(18)"><path d="M0 0C-8-14-28-20-30-10v20c2 10 22 4 30-10zM0 0C8-14 28-20 30-10v20c-2 10-22 4-30-10z" fill="${c}"/><path d="M-6 0l-14 3M6 0l14 3" stroke="${dark(c)}" stroke-width="2.500" stroke-linecap="round"/><rect x="-7" y="-8" width="14" height="16" rx="5" fill="${dark(c)}"/></g>`],
+  ['Headband', c => `<path d="M53 74c12-14 82-14 94 0l1 11c-14-13-82-13-96 0z" fill="${c}"/>`],
+];
+const EXTRAS = [
+  ['None', () => ''],
+  ['Rosy', () => flip('<ellipse cx="69" cy="115" rx="9" ry="6" fill="#F2647E" opacity=".45"/>')],
+  ['Freckles', s => flip(`<g fill="${dark(s, .68)}" opacity=".75"><circle cx="66" cy="112" r="1.800"/><circle cx="73" cy="115" r="1.800"/><circle cx="69" cy="119" r="1.800"/><circle cx="79" cy="113" r="1.800"/></g>`)],
+  ['Earrings', () => flip('<circle cx="54" cy="116" r="4.500" fill="#F6C544" stroke="#C98B12" stroke-width="1.200"/>')],
+  ['Hoops', () => flip('<circle cx="53" cy="121" r="9" fill="none" stroke="#E2AC34" stroke-width="3.200"/>')],
+  ['Headphones', () => `<path d="M52 98C44 20 156 20 148 98" stroke="#2A2F3D" stroke-width="8" fill="none"/>` + flip('<rect x="41" y="86" width="19" height="32" rx="9" fill="#E4572E"/>')],
+  ['Flower', () => `<g transform="translate(140 62)">${[0, 72, 144, 216, 288].map(a => `<circle cx="0" cy="-9" r="7.500" fill="#FF8FB5" transform="rotate(${a})"/>`).join('')}<circle r="5.500" fill="#FFD25E"/></g>`],
+];
+const TOPS = [
+  ['T-shirt', (c, s) => `<path d="M22 204c2-34 26-44 56-47 8 14 36 14 44 0 30 3 54 13 56 47z" fill="${c}"/>`],
+  ['Polo', c => `<path d="M22 204c2-34 26-44 56-47l22 18 22-18c30 3 54 13 56 47z" fill="${c}"/><path d="M78 154l-9 7 17 20 14-9zM122 154l9 7-17 20-14-9z" fill="${dark(c, .85)}"/><path d="M100 174v28" stroke="${dark(c, .7)}" stroke-width="2"/>`],
+  ['Hoodie', c => `<path d="M22 204c2-34 26-44 56-47 8 14 36 14 44 0 30 3 54 13 56 47z" fill="${c}"/><path d="M66 158c8-6 14-7 16-5 6 16 30 16 36 0 2-2 8-1 16 5-4 18-18 27-34 27s-30-9-34-27z" fill="${dark(c, .84)}"/><path d="M88 182v18M112 182v18" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/>`],
+  ['V-neck', (c, s) => `<path d="M22 204c2-34 26-44 54-47l24 32 24-32c28 3 52 13 54 47z" fill="${c}"/>`],
+  ['Suit', c => `<path d="M22 204c2-34 26-44 56-47l22 16 22-16c30 3 54 13 56 47z" fill="${c}"/><path d="M78 156l22 44 22-44-22 14z" fill="#fff"/><path d="M96 172h8l4 28-8 6-8-6z" fill="#B3202C"/><path d="M78 156l-12 8 32 40zM122 156l12 8-32 40z" fill="${dark(c, .82)}"/>`],
+  ['Dress', c => `<path d="M34 204c2-26 16-38 34-42 8 24 56 24 64 0 18 4 32 16 34 42z" fill="${c}"/><g fill="#fff" stroke="#D9DCE6" stroke-width=".8">${[[74, 160], [81, 168], [90, 173], [100, 175], [110, 173], [119, 168], [126, 160]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4.200"/>`).join('')}</g>`],
+];
+const PARTS = [      // key, tab label, choices, colors, color key
+  ['skin', '🖐️ Skin', null, SKINS, 'skin'], ['hair', '💇 Hair', HAIR, HAIRS, 'hairC'], ['eyes', '👀 Eyes', EYES], ['mouth', '👄 Mouth', MOUTHS], ['glasses', '👓 Glasses', GLASSES],
+  ['hat', '🧢 Hats', HATS, TINTS, 'hatC'], ['beard', '🧔 Beard', BEARDS], ['extra', '✨ Extras', EXTRAS], ['top', '👕 Clothes', TOPS, TINTS, 'topC'], ['back', '🎨 Background', null, BACKS, 'back'],
+];
+const FACE0 = { skin: 1, hair: 1, hairC: 2, eyes: 0, mouth: 0, glasses: 0, hat: 0, hatC: 0, beard: 0, extra: 0, top: 0, topC: 0, back: 0 };
+function faceSvg(f, size = 200) {
+  const at = (a, i) => a[i] || a[0], skin = at(SKINS, f.skin), hc = at(HAIRS, f.hairC), H = at(HAIR, f.hair), hat = at(HATS, f.hat), hatC = at(TINTS, f.hatC);
+  const cut = h => hat[2] && h ? `<svg x="0" y="64" width="200" height="136" viewBox="0 64 200 136">${h}</svg>` : h;      // tucked under the hat
+  const brow = f.hairC === 9 ? '#A9ABB5' : dark(hc, .8);
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 200 200"><rect width="200" height="200" fill="${at(BACKS, f.back)}"/>
+<g transform="translate(-7 7) scale(1.07)">${cut(H[1](hc))}<path d="M83 134h34v26c0 12-34 12-34 0z" fill="${dark(skin, .88)}"/><path d="M36 204c4-30 24-40 47-45 6 12 28 12 34 0 23 5 43 15 47 45z" fill="${skin}"/>${at(TOPS, f.top)[1](at(TINTS, f.topC), skin)}
+${flip(`<circle cx="55" cy="101" r="10" fill="${skin}"/><circle cx="55" cy="101" r="5" fill="${dark(skin, .86)}"/>`)}<path d="M56 92c0-30 20-48 44-48s44 18 44 48c0 36-18 60-44 60S56 128 56 92z" fill="${skin}"/>
+${f.extra === 1 || f.extra === 2 ? EXTRAS[f.extra][1](skin) : ''}${at(BEARDS, f.beard)[1](hc, skin)}<path d="M97 109q4 5 7 0" stroke="${dark(skin, .68)}" stroke-width="3" fill="none" stroke-linecap="round"/>${at(MOUTHS, f.mouth)[1]()}
+${at(EYES, f.eyes)[1]()}${flip(`<path d="M73 86q8-6 17-2" stroke="${brow}" stroke-width="4" fill="none" stroke-linecap="round"/>`)}${cut(H[2](hc))}${f.extra > 2 && f.extra !== 6 ? at(EXTRAS, f.extra)[1](skin) : ''}${at(GLASSES, f.glasses)[1]()}${hat[1](hatC)}${f.extra === 6 ? EXTRAS[6][1]() : ''}</g></svg>`;
+}
+/* ----- icons: a face, a photo, a drawing or an emoji ----- */
+function face(id, emoji) {                // someone's own picture if they made one, or their emoji
+  const p = S.pics?.[id]?.p;
+  return p && /^data:image\/(jpeg|png);base64,[A-Za-z0-9+/=]+$/.test(p) ? `<img class="face" src="${p}" alt="">` : esc(emoji || '');
+}
+const idOf = name => S.people.find(p => p.name === name)?.id;
+async function loadPics() {
+  const k = 'dibs.pics.' + S.me.id;
+  if (!S.pics) { try { const c = JSON.parse(lsGet(k)); S.pics = c.pics; S.picTag = c.tag; } catch {} }
+  const d = await rpc('wl_pics', { p_known: S.pics ? S.picTag : null });
+  S.picsOn = true;
+  if (d.pics) { S.pics = d.pics; S.picTag = d.tag; lsSet(k, JSON.stringify(d)); }
+}
+const PIC = 192;
+const toPic = c => { for (const q of [.88, .75, .6]) { const u = c.toDataURL('image/jpeg', q); if (u.length < 78000) return u; } return c.toDataURL('image/jpeg', .4); };
+const newCanvas = n => Object.assign(document.createElement('canvas'), { width: n, height: n });
+const loadImg = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
+async function faceToPic(f) {
+  const i = await loadImg('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(faceSvg(f, PIC * 2))), c = newCanvas(PIC);
+  c.getContext('2d').drawImage(i, 0, 0, PIC, PIC);
+  return toPic(c);
+}
+const anyFace = () => {                   // surprise me: mostly sensible, sometimes silly
+  const r = n => Math.floor(Math.random() * n), odds = (p, n) => Math.random() < p ? 1 + r(n - 1) : 0;
+  return { skin: r(SKINS.length), hair: 1 + r(HAIR.length - 1), hairC: r(HAIRS.length), eyes: r(EYES.length), mouth: r(MOUTHS.length), glasses: odds(.4, GLASSES.length),
+    hat: odds(.4, HATS.length), hatC: r(TINTS.length), beard: odds(.2, BEARDS.length), extra: odds(.5, EXTRAS.length), top: r(TOPS.length), topC: r(TINTS.length), back: r(BACKS.length) };
+};
 function iconSheet(pid) {
-  const mine = isMeId(pid), now = mine ? S.me.emoji : person(pid)?.emoji;
+  const mine = isMeId(pid), now = mine ? S.me.emoji : person(pid)?.emoji, own = S.pics?.[pid], who = mine ? 'your' : esc(nameOf(pid)) + "'s";
+  const f = { ...FACE0, ...(own?.r?.k === 'face' ? own.r : {}) };
+  let mode = !S.picsOn ? 'emoji' : own ? (own.r?.k === 'face' ? 'face' : 'keep') : 'face', part = 'hair', pick = now, photo = null, strokes = [], pen = { c: '#19212F', w: 9 }, paper = '#FFFFFF', touched = false;
   const s = openSheet({
-    title: mine ? 'Pick your icon' : `Pick ${esc(nameOf(pid))}'s icon`,
-    body: `<div class="iconnow"><span class="big">${esc(now)}</span><div style="flex:1"><label class="f" style="margin-top:0" for="anyicon">Or type any emoji</label><input class="in" id="anyicon" maxlength="20" placeholder="Use your emoji keyboard"></div></div>
-      ${ICONS.map(([n, l]) => `<div class="iconcat">${n}</div><div class="icongrid">${l.map(e => `<button type="button" data-icon="${e}" class="${e === now ? 'on' : ''}">${e}</button>`).join('')}</div>`).join('')}`,
+    title: mine ? 'Make your icon' : `Make ${esc(nameOf(pid))}'s icon`,
+    body: `<div class="mk-top"><div class="mk-big" id="mkbig"></div></div>
+      ${S.picsOn ? `<div class="seg mk-modes" role="tablist">${[['face', '🎨', 'Face'], ['photo', '📷', 'Photo'], ['draw', '✏️', 'Draw'], ['emoji', '😀', 'Emoji']].map(([m, i, l]) => `<button type="button" data-mode="${m}"><span>${i}</span>${l}</button>`).join('')}</div>` : ''}
+      <div id="mkbody"></div>`,
     foot: `<button type="button" class="btn ghost" data-act="close">Cancel</button><button type="button" class="btn primary wide" id="iconsave">Save</button>`,
   });
-  let pick = now;
-  const choose = e => { pick = e; s.querySelector('.big').textContent = e; s.querySelectorAll('[data-icon]').forEach(x => x.classList.toggle('on', x.dataset.icon === e)); };
-  s.querySelectorAll('[data-icon]').forEach(b => b.onclick = () => choose(b.dataset.icon));
-  s.querySelector('#anyicon').oninput = ev => {
-    const m = ev.target.value.match(/\p{Regional_Indicator}{2}|\p{Extended_Pictographic}[\u{1F3FB}-\u{1F3FF}\uFE0F]*(?:\u200D\p{Extended_Pictographic}[\u{1F3FB}-\u{1F3FF}\uFE0F]*)*/gu);
-    if (m) choose(m[m.length - 1]);
+  const $ = q => s.querySelector(q), big = $('#mkbig'), body = $('#mkbody'), save = $('#iconsave');
+  const bigPic = u => { big.innerHTML = `<img src="${u}" alt="">`; };
+  const showBig = () => {
+    save.disabled = mode === 'photo' ? !photo : mode === 'draw' ? !strokes.length : mode === 'keep';
+    big.hidden = mode === 'draw' || (mode === 'photo' && !!photo);
+    if (mode === 'face') big.innerHTML = faceSvg(f);
+    else if (mode === 'keep') bigPic(own.p);
+    else if (mode === 'emoji') big.innerHTML = `<span class="big">${esc(pick)}</span>`;
+    else if (mode === 'photo' && !photo) big.innerHTML = '<span class="big">📷</span>';
   };
-  s.querySelector('#iconsave').onclick = async ev => {
-    ev.target.disabled = true;
+
+  s.addEventListener('click', e => { if (e.target === s && touched) e.stopImmediatePropagation(); }, true);      // a stray tap outside shouldn't lose a drawing
+
+  // ---- face
+  function drawFace() {
+    const [key, , list, colors, ck] = PARTS.find(p => p[0] === part);
+    const keepX = $('.mk-parts')?.scrollLeft || 0, sc = $('.sh-body'), keepY = sc.scrollTop;
+    body.innerHTML = `<div class="mk-parts">${PARTS.map(([k, l]) => `<button type="button" data-part="${k}" class="${k === part ? 'on' : ''}">${l}</button>`).join('')}</div>
+      ${colors ? `<div class="mk-colors" role="group" aria-label="Color">${colors.map((c, i) => `<button type="button" data-col="${i}" class="${f[ck] === i ? 'on' : ''}" style="background:${c}" aria-label="Color ${i + 1}"></button>`).join('')}</div>` : ''}
+      ${list ? `<div class="mk-grid">${list.map(([n], i) => `<button type="button" data-opt="${i}" class="${f[key] === i ? 'on' : ''}">${faceSvg({ ...f, [key]: i }, 64)}<small>${n}</small></button>`).join('')}</div>` : ''}
+      <button type="button" class="btn outline block" id="mkluck" style="margin-top:14px">🎲 Surprise me</button>`;
+    $('.mk-parts').scrollLeft = keepX; sc.scrollTop = keepY;
+    body.querySelectorAll('[data-part]').forEach(b => b.onclick = () => { part = b.dataset.part; drawFace(); });
+    body.querySelectorAll('[data-col]').forEach(b => b.onclick = () => { f[ck] = +b.dataset.col; touched = true; drawFace(); });
+    body.querySelectorAll('[data-opt]').forEach(b => b.onclick = () => { f[key] = +b.dataset.opt; touched = true; drawFace(); });
+    $('#mkluck').onclick = () => { Object.assign(f, anyFace()); touched = true; drawFace(); };
+    showBig();
+  }
+
+  // ---- photo: drag to move, pinch or slide to zoom
+  function drawPhoto() {
+    body.innerHTML = photo ? `<canvas class="mk-canvas round" id="mkphoto" width="480" height="480" aria-label="Drag to move the photo"></canvas>
+        <p class="sub" style="text-align:center;margin:8px 0">Drag to move it. Pinch or slide to zoom.</p>
+        <input type="range" id="mkzoom" min="100" max="500" value="${photo.z * 100}" aria-label="Zoom">
+        <label class="btn outline block mk-file">Pick a different one<input type="file" accept="image/*" id="mkfile"></label>`
+      : `<p class="sub" style="text-align:center;margin:0 0 12px">A selfie, a pet, a favorite golf hole. Anything works.</p>
+        <label class="btn primary block mk-file">Choose a photo<input type="file" accept="image/*" id="mkfile"></label>
+        <p class="sub" style="font-size:14px;text-align:center;margin:12px 0 0">Only a tiny cropped copy is saved, and only people with a Dibs link can see it.</p>`;
+    $('#mkfile').onchange = async e => {
+      const file = e.target.files[0]; if (!file) return;
+      const u = URL.createObjectURL(file);
+      try { const i = await loadImg(u); if (!i.naturalWidth) throw 0; photo = { i, z: 1, x: 0, y: 0 }; touched = true; drawPhoto(); }
+      catch { toast("That photo couldn't be opened. Try another one.", true); }
+      setTimeout(() => URL.revokeObjectURL(u), 60000);
+    };
+    if (photo) {
+      const c = $('#mkphoto'), zoom = $('#mkzoom'), pts = new Map();
+      paintPhoto(c);
+      const setZ = z => { photo.z = Math.min(5, Math.max(1, z)); zoom.value = photo.z * 100; paintPhoto(c); };
+      zoom.oninput = () => setZ(zoom.value / 100);
+      const gap = () => { const [a, b] = [...pts.values()]; return Math.hypot(a[0] - b[0], a[1] - b[1]); };
+      c.onpointerdown = e => { c.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); };
+      c.onpointermove = e => {
+        const was = pts.get(e.pointerId); if (!was) return;
+        const before = pts.size === 2 ? gap() : 0, k = 1 / c.clientWidth;
+        pts.set(e.pointerId, [e.clientX, e.clientY]);
+        if (pts.size === 2) return setZ(photo.z * gap() / (before || 1));
+        photo.x += (e.clientX - was[0]) * k; photo.y += (e.clientY - was[1]) * k; paintPhoto(c);
+      };
+      c.onpointerup = c.onpointercancel = e => pts.delete(e.pointerId);
+    }
+    showBig();
+  }
+  function paintPhoto(c) {               // x and y are how far it's moved, as a share of the circle
+    const { i, z } = photo, n = c.width, k = n / Math.min(i.naturalWidth, i.naturalHeight) * z, w = i.naturalWidth * k, h = i.naturalHeight * k;
+    const mx = (w - n) / 2 / n, my = (h - n) / 2 / n;
+    photo.x = Math.min(mx, Math.max(-mx, photo.x)); photo.y = Math.min(my, Math.max(-my, photo.y));
+    const g = c.getContext('2d');
+    g.fillStyle = '#BFE0FF'; g.fillRect(0, 0, n, n); g.imageSmoothingQuality = 'high';
+    g.drawImage(i, (n - w) / 2 + photo.x * n, (n - h) / 2 + photo.y * n, w, h);
+  }
+
+  // ---- draw
+  const INKS = ['#19212F', '#E33B5C', '#FF7A50', '#F2B632', '#2FB48E', '#2F9BD8', '#7C5CE0', '#FF8FB5', '#8A5A34', '#FFFFFF'];
+  function drawDraw() {
+    body.innerHTML = `<canvas class="mk-canvas round" id="mkdraw" width="480" height="480" aria-label="Draw here with your finger"></canvas>
+      <div class="mk-colors" role="group" aria-label="Pen color">${INKS.map(c => `<button type="button" data-ink="${c}" class="${pen.c === c ? 'on' : ''}" style="background:${c}" aria-label="Pen color"></button>`).join('')}</div>
+      <div class="mk-tools">${[[5, 'Thin'], [9, 'Medium'], [22, 'Fat']].map(([w, l]) => `<button type="button" class="tog ${pen.w === w ? 'on' : ''}" data-w="${w}">${l}</button>`).join('')}<button type="button" class="tog" id="mkundo">↩︎ Undo</button><button type="button" class="tog" id="mkclear">Start over</button></div>
+      <label class="f">Background</label><div class="mk-colors" role="group" aria-label="Background">${BACKS.map(c => `<button type="button" data-paper="${c}" class="${paper === c ? 'on' : ''}" style="background:${c}" aria-label="Background color"></button>`).join('')}</div>`;
+    const c = $('#mkdraw'); let line = null;
+    paintDraw(c);
+    const at = e => { const r = c.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; };
+    c.onpointerdown = e => { if (line) return; c.setPointerCapture(e.pointerId); line = { ...pen, id: e.pointerId, p: [at(e)] }; strokes.push(line); touched = true; paintDraw(c); showBig(); };
+    c.onpointermove = e => { if (!line || line.id !== e.pointerId) return; line.p.push(at(e)); paintDraw(c); };
+    c.onpointerup = c.onpointercancel = () => { line = null; };
+    body.querySelectorAll('[data-ink]').forEach(b => b.onclick = () => { pen.c = b.dataset.ink; drawDraw(); });
+    body.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { pen.w = +b.dataset.w; drawDraw(); });
+    body.querySelectorAll('[data-paper]').forEach(b => b.onclick = () => { paper = b.dataset.paper; drawDraw(); });
+    $('#mkundo').onclick = () => { strokes.pop(); paintDraw(c); showBig(); };
+    $('#mkclear').onclick = () => { strokes = []; paintDraw(c); showBig(); };
+    showBig();
+  }
+  function paintDraw(c) {
+    const n = c.width, g = c.getContext('2d');
+    g.fillStyle = paper; g.fillRect(0, 0, n, n); g.lineCap = g.lineJoin = 'round';
+    for (const l of strokes) {
+      g.strokeStyle = g.fillStyle = l.c; g.lineWidth = l.w * n / 260;
+      const P = l.p.map(([x, y]) => [x * n, y * n]);
+      g.beginPath();
+      if (P.length < 3) { g.moveTo(...P[0]); g.lineTo(P[P.length - 1][0] + .1, P[P.length - 1][1]); }
+      else { g.moveTo(...P[0]); for (let i = 1; i < P.length - 1; i++) g.quadraticCurveTo(P[i][0], P[i][1], (P[i][0] + P[i + 1][0]) / 2, (P[i][1] + P[i + 1][1]) / 2); g.lineTo(...P[P.length - 1]); }
+      g.stroke();
+    }
+  }
+
+  // ---- emoji
+  function drawEmoji() {
+    body.innerHTML = `<label class="f" style="margin-top:0" for="anyicon">Type any emoji, or tap one below</label><input class="in" id="anyicon" maxlength="20" placeholder="Use your emoji keyboard">
+      ${ICONS.map(([n, l]) => `<div class="iconcat">${n}</div><div class="icongrid">${l.map(e => `<button type="button" data-icon="${e}" class="${e === pick ? 'on' : ''}">${e}</button>`).join('')}</div>`).join('')}`;
+    const choose = e => { pick = e; touched = true; showBig(); body.querySelectorAll('[data-icon]').forEach(x => x.classList.toggle('on', x.dataset.icon === e)); };
+    body.querySelectorAll('[data-icon]').forEach(b => b.onclick = () => choose(b.dataset.icon));
+    $('#anyicon').oninput = ev => {
+      const m = ev.target.value.match(/\p{Regional_Indicator}{2}|\p{Extended_Pictographic}[\u{1F3FB}-\u{1F3FF}\uFE0F]*(?:\u200D\p{Extended_Pictographic}[\u{1F3FB}-\u{1F3FF}\uFE0F]*)*/gu);
+      if (m) choose(m[m.length - 1]);
+    };
+    showBig();
+  }
+
+  const go = m => {
+    mode = m;
+    s.querySelectorAll('[data-mode]').forEach(b => { b.classList.toggle('on', b.dataset.mode === m); b.setAttribute('aria-pressed', b.dataset.mode === m); });
+    if (m === 'keep') { body.innerHTML = `<p class="sub" style="text-align:center">This is ${who} icon now. Tap one above to make a new one.</p>`; return showBig(); }
+    ({ face: drawFace, photo: drawPhoto, draw: drawDraw, emoji: drawEmoji })[m]();
+  };
+  s.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => go(b.dataset.mode));
+  go(mode);
+
+  save.onclick = async () => {
+    save.disabled = true;
     try {
-      const L = await rpc('wl_list', { p_owner: pid });          // keep their sizes exactly as they are
-      await attempt(() => rpc('wl_save_profile', { p_person: pid, p_card: L.person.card || {}, p_emoji: pick }), 'Saved ✓');
+      if (mode === 'emoji') {
+        const L = await rpc('wl_list', { p_owner: pid });          // keep their sizes exactly as they are
+        await attempt(async () => {
+          await rpc('wl_save_profile', { p_person: pid, p_card: L.person.card || {}, p_emoji: pick });
+          if (own) await rpc('wl_set_pic', { p_person: pid, p_pic: null });
+        }, 'Saved ✓');
+      } else {
+        const small = c => { const t = newCanvas(PIC), g = t.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(c, 0, 0, PIC, PIC); return toPic(t); };
+        const pic = mode === 'face' ? await faceToPic(f) : small($(mode === 'photo' ? '#mkphoto' : '#mkdraw'));
+        await attempt(() => rpc('wl_set_pic', { p_person: pid, p_pic: pic, p_recipe: mode === 'face' ? { ...f, k: 'face' } : { k: mode } }), 'Looking good! ✓');
+        confetti(70);
+      }
       closeSheet(); await refresh();
-    } catch (e) { ev.target.disabled = false; }
+    } catch (e) { save.disabled = false; if (!(e instanceof Error) || !e.message) toast("That didn't save. Try again.", true); }
   };
 }
 
@@ -1997,7 +2322,7 @@ async function yearAct(act, b) {         // taps on any of the buttons above
         .querySelector('#gaveit').onclick = () => yearAct('give', { dataset: { claim: b.dataset.claim, sure: '1' } });
       return;
     }
-      try { await attempt(() => rpc('wl_give', { p_claim: b.dataset.claim, p_given: true }), 'Moved to Gifts I gave 💛'); closeSheet(); await refresh(); } catch {} return;
+      try { await attempt(() => rpc('wl_give', { p_claim: b.dataset.claim, p_given: true }), 'Moved to Gifts I gave 💛'); confetti(70); closeSheet(); await refresh(); } catch {} return;
     case 'ungive': try { await attempt(() => rpc('wl_give', { p_claim: b.dataset.claim, p_given: false }), 'Back in My Shopping'); await gaveSheet(); refresh(true); } catch {} return;
   }
 }
@@ -2049,6 +2374,7 @@ async function doClaim(id, qty) {
       await rpc('wl_give', { p_claim: c.id, p_given: false });
       await rpc('wl_claim_action', { p_claim: c.id, p_action: 'unbought' });
     });
+    confetti(50);
     toast(c?.qty > qty ? `You're getting ${c.qty} now. Mark it bought when you have them all.` : "It's yours! Mark it bought in My Shopping when you buy it.");
   } catch {}
   refresh();

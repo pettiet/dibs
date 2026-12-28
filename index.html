@@ -327,6 +327,12 @@ button.brand { cursor: pointer; flex: 0 1 auto; }
 .badge { background: #D92D20; }
 @media (max-width: 819px) { nav.tabs button { min-width: 0; padding: 6px 2px; } nav.tabs button span:nth-child(2) { white-space: nowrap; } }
 @media (max-width: 374px) { nav.tabs button { font-size: 11.5px; } nav.tabs { padding-left: 4px; padding-right: 4px; } }
+.todobar { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 10px 14px; margin: 14px 0; border: 1.5px solid var(--gold-line); border-radius: 14px; background: var(--gold-soft); color: var(--ink); font-weight: 800; text-align: left; cursor: pointer; }
+.todo-n { flex: 0 0 auto; min-width: 28px; height: 28px; line-height: 28px; padding: 0 7px; border-radius: 999px; background: var(--gold-line); color: #18223A; text-align: center; font-size: 15px; }
+.todo-t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.todo-row { display: flex; align-items: center; gap: 6px; margin-bottom: 10px; }
+.todo-row .inforow { margin-bottom: 0; flex: 1; min-width: 0; }
+.todo-skip { flex: 0 0 auto; padding: 14px 6px; color: var(--muted); }
 .stack { display: flex; flex-direction: column; gap: 10px; }
 .stack .btn { width: 100%; text-align: center; text-decoration: none; }
 .tour-btns { display: flex; gap: 10px; }
@@ -354,7 +360,7 @@ const S = {
   tab: 'mine', listFor: null, list: null,
   shopPerson: null, shopList: null, showTaken: false,
   shopScope: 'me', shopping: null, flags: 0,
-  home: null, pushOn: false, received: null, messages: null, fresh: new Set(),
+  home: null, pushOn: false, received: null, messages: null, fresh: new Set(), own: {}, pushKnown: false,
 };
 
 /* ---------------- helpers ---------------- */
@@ -426,6 +432,9 @@ async function refresh(quiet) {
     if (S.tab === 'mine' && !S.me.guest) jobs.push(rpc('wl_list', { p_owner: S.listFor }).then(d => S.list = d));
     if (S.tab === 'shop' && S.shopPerson) jobs.push(rpc('wl_list', { p_owner: S.shopPerson }).then(d => S.shopList = d));
     await Promise.all(jobs);
+    // my own list (and Owen's, for his parents), so the to-do bar can spot items that need fixing
+    const care = (S.home?.editable || []).filter(e => inMyCare(e.id));
+    await Promise.all(care.map(e => (S.list?.person?.id === e.id && S.tab === 'mine' ? Promise.resolve(S.list) : rpc('wl_list', { p_owner: e.id })).then(d => S.own[e.id] = d, () => {})));
     if (S.shopping && S.home?.given?.length) S.shopping.rows = S.shopping.rows.filter(r => !S.home.given.includes(r.claim_id));
   } catch (e) { if (!quiet) toast(e.message, true); }
   render();
@@ -452,7 +461,7 @@ function render() {
       ${tab('shopping', '🛍️', 'My Shopping', S.flags)}
       ${S.messages ? tab('messages', '💬', 'Messages', unreadCount()) : ''}
     </nav>
-    <main class="wrap">${!S.event ? empty('🎁', 'No wish list is open right now', 'Check back soon.')
+    <main class="wrap">${S.tab === 'shop' && S.shopPerson ? '' : todoBar()}${!S.event ? empty('🎁', 'No wish list is open right now', 'Check back soon.')
       : S.tab === 'mine' ? viewMine() : S.tab === 'shop' ? viewShop() : S.tab === 'messages' && S.messages ? viewMessages() : viewShopping()}</main>`;
   window.scrollTo(0, y);
   appBadge();
@@ -541,7 +550,7 @@ function viewMine() {
   const L = S.list;
   if (!L || L.person.id !== S.listFor) return html + `<div class="spinner"></div>`;
 
-  html += questionRows(S.listFor) + wrapRow(S.listFor);
+  if (!inMyCare(S.listFor)) html += wrapRow(S.listFor);     // everyone else's reminders live in the to-do bar
   html += `<button class="addrow" data-act="add"><span class="plus">＋</span> Add a wish</button>`;
   const items = L.items.slice().sort(byStar);
   if (items.length) {
@@ -1407,6 +1416,47 @@ async function gaveSheet() {
   });
 }
 
+/* ----- things left to do: one bar at the top, instead of boxes all over ----- */
+const inMyCare = id => isMeId(id) || (!!person(id)?.i_manage && !person(id)?.has_link);     // me, or someone with no link of their own
+const skipped = k => lsGet('dibs.skip.' + S.me.id + '.' + k) === '1';
+function todos() {
+  if (!S.home) return [];
+  const out = [], n = (c, one, many) => c === 1 ? one : many.replace('#', c);
+  for (const q of openQuestions().filter(q => inMyCare(q.owner_id)))
+    out.push({ ico: '🙋', act: 'answer', id: q.id, title: `Answer a question about ${q.title}`, sub: `“${q.q}”` });
+  for (const e of S.home.editable.filter(e => inMyCare(e.id))) {
+    const me = isMeId(e.id), nm = nameOf(e.id);
+    if (e.wrapup) out.push({ ico: '🎁', act: 'wrapup', id: e.id, title: me ? 'What did you get?' : `What did ${nm} get?`, sub: 'Clear gifts off the list and say thank you' });
+    const bad = (S.own[e.id]?.items || []).filter(needsFix);
+    if (bad.length) out.push({ ico: '✏️', act: 'fixitem', id: bad[0].id, pid: e.id, title: n(bad.length, `Fix an item on ${me ? 'your' : nm + "'s"} list`, `Fix # items on ${me ? 'your' : nm + "'s"} list`), sub: `“${bad[0].title}” needs a ${badName(bad[0].title, bad[0].url) ? 'name' : 'price'}` });
+    if (!e.month && !skipped('bday.' + e.id)) out.push({ ico: '🎂', act: 'birthday', id: e.id, skip: 'bday.' + e.id, title: me ? 'Add your birthday' : `Add ${nm}'s birthday`, sub: 'So everyone gets a reminder' });
+  }
+  const old = forgotten();
+  if (old.length) { const g = old.filter(r => r.ask === 'given').length;
+    out.push({ ico: '🛍️', act: 'catchup', title: n(old.length, 'Update 1 gift you claimed', 'Update # gifts you claimed'), sub: g === old.length ? 'Did you give them yet?' : g ? 'Bought or given?' : 'Did you buy them yet?' }); }
+  if (S.pushKnown && !S.pushOn && S.home.push?.key && !skipped('push') && (pushReady() ? Notification.permission !== 'denied' : !!homeScreenStep()))
+    out.push({ ico: '🔔', act: 'bell', skip: 'push', title: 'Turn on reminders', sub: 'Know when a birthday is coming up' });
+  return out;
+}
+const needsFix = i => !i.secret && !i.removed && (badName(i.title, i.url) || i.price == null);
+function todoBar() {
+  if (tourStep >= 0) return '';
+  const T = todos();
+  if (!T.length) return '';
+  const one = T.length === 1 ? T[0] : null;
+  return `<button class="todobar" data-act="todos"><span class="todo-n">${T.length}</span><span class="todo-t">${one ? esc(one.title) : `${T.length} things to do`}</span><span class="chev">›</span></button>`;
+}
+function todoSheet() {
+  const T = todos();
+  if (!T.length) { closeSheet(); return toast('All caught up ✓'); }
+  if (T.length === 1 && !T[0].skip) return yearAct(T[0].act, { dataset: { id: T[0].id, pid: T[0].pid } });
+  openSheet({
+    title: T.length === 1 ? 'One thing to do' : `${T.length} things to do`,
+    body: T.map(x => `<div class="todo-row">${infoRow(x.act, x.ico, esc(x.title), esc(x.sub), x.id || '').replace('<button ', `<button data-pid="${x.pid || ''}" `)}${x.skip ? `<button type="button" class="textbtn todo-skip" data-act="skiptodo" data-id="${x.skip}">Skip</button>` : ''}</div>`).join(''),
+    foot: `<button class="btn ghost" data-act="close">Close</button>`,
+  });
+}
+
 /* ----- Messages tab ----- */
 const openQuestions = () => (S.home?.questions || []).filter(x => x.to_answer);
 const unreadCount = () => (S.messages?.inbox || []).filter(m => !m.read).length + openQuestions().length;
@@ -1717,6 +1767,7 @@ function iconSheet(pid) {
 
 /* ----- the bell in the top bar ----- */
 function bellTap() {
+  closeSheet();
   if (!S.pushOn) return enablePush();
   popOver({ title: '🔔 Reminders are on', body: '<p style="margin:0">This phone gets a heads-up before birthdays and holidays, and when someone says thank you. Never between 9 at night and 9 in the morning.</p>',
     foot: '<button class="btn ghost" data-over-close id="belloff">Turn off</button><button class="btn primary wide" data-over-close>Keep them on</button>' })
@@ -1785,8 +1836,9 @@ async function initPush() {
     const sub = await reg.pushManager?.getSubscription();
     S.pushOn = !!sub && Notification.permission === 'granted';
     if (S.pushOn && S.home) await savePush(sub);
-    if (S.pushOn) render();
-  } catch {}
+    S.pushKnown = true;
+    render();
+  } catch { S.pushKnown = true; }
 }
 async function savePush(sub) {
   const j = sub.toJSON();
@@ -1822,6 +1874,15 @@ async function yearAct(act, b) {         // taps on any of the buttons above
   const id = b.dataset.id;
   switch (act) {
     case 'coming': return comingSheet();
+    case 'todos': return todoSheet();
+    case 'catchup': { const rows = forgotten(); return rows.length ? checkSheet(rows) : closeSheet(); }
+    case 'skiptodo': lsSet('dibs.skip.' + S.me.id + '.' + id, '1'); render(); return todoSheet();
+    case 'fixitem': {
+      const pid = b.dataset.pid, L = S.own[pid], it = L?.items.find(x => x.id === id);
+      if (!it) return;
+      S.tab = 'mine'; S.listFor = pid; S.list = L; render(); window.scrollTo(0, 0);
+      return itemForm(it, { ownerId: pid, ownerName: nameOf(pid) });
+    }
     case 'thankback': return thankSheet(b.dataset.pid, null, null, id);
     case 'messages': return goTo({ history: true });
     case 'answer': return answerSheet(id);
